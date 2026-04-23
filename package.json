@@ -1,0 +1,102 @@
+{
+  "name": "@gce/frontend",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.18.2",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "prepare": "husky",
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "build:client": "turbo build --filter=@gce/client",
+    "build:client-h5": "turbo build --filter=@gce/client-h5",
+    "build:gce-console": "turbo build --filter=@gce/gce-console",
+    "build:model-console": "turbo build --filter=@gce/model-console",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:deploy": "gh-pages --dist docs/.vitepress/dist",
+    "ui:add": "pnpm --filter @gce/ui ui:add",
+    "ui:list": "pnpm --filter @gce/ui ui:list",
+    "ui:update": "pnpm --filter @gce/ui ui:update",
+    "ui:essentials": "pnpm --filter @gce/ui ui:essentials",
+    "generate:types": "bun wrangler types --config apps/api/wrangler.jsonc --include-runtime=false apps/api/types/cloudflare-env.d.ts && bun prettier --write apps/api/types/*-env.d.ts"
+  },
+  "devDependencies": {
+    "@emotion/babel-plugin": "^11.13.5",
+    "@emotion/eslint-plugin": "^11.12.0",
+    "@eslint-react/eslint-plugin": "^1.53.1",
+    "@eslint/js": "^9.37.0",
+    "@tanstack/eslint-plugin-query": "^5.91.0",
+    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+    "@types/eslint": "^9.6.1",
+    "@typescript-eslint/eslint-plugin": "^8.46.0",
+    "@typescript-eslint/parser": "^8.46.0",
+    "eslint": "^9.37.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "gh-pages": "^6.3.0",
+    "globals": "^16.4.0",
+    "graphql": "^16.11.0",
+    "happy-dom": "^18.0.1",
+    "husky": "^9.1.7",
+    "jiti": "^2.6.1",
+    "lint-staged": "^16.2.3",
+    "mermaid": "^11.12.0",
+    "npm-check": "^6.0.1",
+    "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.6.14",
+    "react": "^19.2.0",
+    "relay-config": "^12.0.1",
+    "turbo": "^2.6.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "typescript-language-server": "^4.4.1",
+    "vite": "~7.1.9",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17",
+    "vitest": "~3.2.4",
+    "wrangler": "^4.42.2"
+  },
+  "prettier": {
+    "printWidth": 80,
+    "tabWidth": 2,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": false,
+    "quoteProps": "as-needed",
+    "jsxSingleQuote": false,
+    "trailingComma": "all",
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    "arrowParens": "always",
+    "endOfLine": "lf",
+    "overrides": [
+      {
+        "files": "*.jsonc",
+        "options": {
+          "trailingComma": "none"
+        }
+      }
+    ]
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "pnpm exec eslint --max-warnings=0 --report-unused-disable-directives"
+    ],
+    "*": [
+      "pnpm exec prettier --check --ignore-unknown"
+    ]
+  }
+}

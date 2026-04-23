@@ -1,0 +1,12 @@
+{
+  "prompt": "提示词",
+  "generate": "生成",
+  "promptGenerate": "提示词生成",
+  "promptFunctionDescription": "生成和优化提示词,当提示词为空时为生成，不为空时为优化。",
+  "promptRequirementDescription": "请输入您的需求",
+  "optimization": "优化",
+  "promptContent": "提示词内容",
+  "cancel": "取消",
+  "replace": "替换",
+  "deepThinking": "深度思考"
+}

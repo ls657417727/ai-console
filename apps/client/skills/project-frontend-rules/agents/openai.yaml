@@ -1,0 +1,11 @@
+<<<<<<< ours
+﻿interface:
+  display_name: "Project Frontend Rules"
+  short_description: "项目前端实现规范：接口、i18n、Loading、表单、弹窗与反馈"
+  default_prompt: "Use $project-frontend-rules to implement this frontend change and keep every rule enforced."
+=======
+﻿interface:
+  display_name: "Project Frontend Rules"
+  short_description: "项目前端实现规范：接口、i18n、Loading、表单、弹窗与反馈"
+  default_prompt: "Use $project-frontend-rules to implement this frontend change and keep every rule enforced."
+>>>>>>> theirs

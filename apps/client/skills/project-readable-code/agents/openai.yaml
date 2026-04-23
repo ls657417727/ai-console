@@ -1,0 +1,11 @@
+<<<<<<< ours
+interface:
+  display_name: "Project Readable Code"
+  short_description: "代码可读性规范：少函数定义、直写流程、关键逻辑中文注释"
+  default_prompt: "Use $project-readable-code for this change. Keep logic straightforward, avoid over-splitting into many functions, and add concise Chinese comments for key business branches."
+=======
+interface:
+  display_name: "Project Readable Code"
+  short_description: "代码可读性规范：少函数定义、直写流程、关键逻辑中文注释"
+  default_prompt: "Use $project-readable-code for this change. Keep logic straightforward, avoid over-splitting into many functions, and add concise Chinese comments for key business branches."
+>>>>>>> theirs

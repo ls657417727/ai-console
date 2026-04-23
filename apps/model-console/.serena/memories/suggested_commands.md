@@ -1,0 +1,10 @@
+- 安装依赖：`pnpm install`
+- 本地开发：`pnpm dev`
+- 打包：`pnpm build`
+- 预览：`pnpm preview`
+- Lint：`pnpm lint`
+- 类型检查：`pnpm typecheck`
+- 格式化检查：`pnpm format:check`
+- 格式化：`pnpm format`
+- API 代码生成：`pnpm orval`
+- 其他：`pnpm knip`

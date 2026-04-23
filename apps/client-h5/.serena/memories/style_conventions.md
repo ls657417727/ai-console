@@ -1,0 +1,4 @@
+- 代码以 TypeScript + React 函数组件为主。
+- 样式主要使用 Tailwind 原子类，常用 cn 合并 className。
+- UI 组件集中在 src/components/ui，优先复用现有 Button、Drawer、Input、Calendar 等组件。
+- 页面和组件命名偏向语义化，文件名常用 kebab-case，导出组件使用 PascalCase。

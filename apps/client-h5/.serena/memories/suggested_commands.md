@@ -1,0 +1,5 @@
+- 开发：pnpm --filter @gce/client-h5 dev
+- 构建：pnpm --filter @gce/client-h5 build
+- 类型检查：pnpm --filter @gce/client-h5 typecheck
+- Lint：pnpm --filter @gce/client-h5 lint
+- 单文件/定向 ESLint：pnpm --filter @gce/client-h5 exec eslint <paths> --max-warnings=0

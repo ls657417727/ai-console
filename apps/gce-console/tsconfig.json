@@ -1,0 +1,47 @@
+{
+  "extends": "../../packages/typescript-config/react.jsonc",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "tsBuildInfoFile": "../../.cache/tsconfig/web.tsbuildinfo",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@gce/ui": [
+        "../../packages/ui"
+      ],
+      "@gce/ui/*": [
+        "../../packages/ui/*"
+      ],
+      "@gce/sso-utils": [
+        "../../packages/sso-utils"
+      ],
+      "@gce/sso-utils/*": [
+        "../../packages/sso-utils/*"
+      ]
+    },
+    "verbatimModuleSyntax": true // 导入类型是否添加type关键字
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    // "**/*.json",
+    "./global.d.ts",
+    "orval.config.ts",
+    "src/components/Grid/typests"
+  ],
+  "exclude": [
+    "**/dist/**/*",
+    "**/node_modules/**/*"
+  ],
+  "references": [
+    {
+      "path": "../../packages/ui"
+    },
+    {
+      "path": "../../packages/sso-utils"
+    }
+  ]
+}

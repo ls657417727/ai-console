@@ -1,0 +1,198 @@
+{
+  "agent": {
+    "title": "Agents",
+    "all": "All",
+    "hotCommon": "Hot & Common",
+    "selected": "Featured",
+    "my": "My",
+    "recentUsed": "Recently Used",
+    "hotRanking": "Hot Ranking",
+    "visitCount": "Visits",
+    "creator": "Creator",
+    "createAgent": "Create Agent",
+    "emptyTitle": "Nothing here yet",
+    "empty": "No agents available yet",
+    "emptyRecent": "No recent usage records yet",
+    "emptyHot": "No hot agents yet",
+    "tabTag": "Tag",
+    "search": {
+      "placeholder": "Search keywords",
+      "cancel": "Cancel",
+      "history": "Search history",
+      "historyEmpty": "No search history yet",
+      "clear": "Clear history",
+      "deleteTitle": "Delete search record",
+      "deleteDescription": "Delete this search record?",
+      "clearTitle": "Clear search history",
+      "clearDescription": "Clear all search history?",
+      "empty": "No matching agents found",
+      "collect": "Collect",
+      "cancelCollect": "Remove from collection",
+      "addWorkbench": "Add to workspace",
+      "removeWorkbench": "Remove from workspace",
+      "addWorkbenchSuccess": "Added to workspace successfully!",
+      "removeWorkbenchSuccess": "Removed from workspace successfully!",
+      "confirm": "Confirm",
+      "keep": "Keep"
+    }
+  },
+  "home": {
+    "title": "AI App Portal",
+    "historyDrawer": {
+      "conversation": "historical dialogue",
+      "empty": "No record yet",
+      "loading": "loading...",
+      "recentUsed": "Recently used",
+      "unnamed": "unnamed session",
+      "viewAll": "View all"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "workspace": "Workspace",
+    "chat": "Chat",
+    "agent": "Agents",
+    "knowledge": "Knowledge",
+    "my": "My"
+  },
+  "requestAPI": {
+    "loginExpired": "Login expired, please login again",
+    "serverError": "Server error, please try again later"
+  },
+  "chatChart": {
+    "fileName": "Chart",
+    "download": "Download",
+    "views": {
+      "bar": "Bar Chart",
+      "line": "Line Chart",
+      "pie": "Pie Chart"
+    },
+    "tabs": {
+      "chart": "Chart",
+      "sql": "SQL",
+      "data": "Data"
+    }
+  },
+  "page": {
+    "login": {
+      "title": "Welcome",
+      "welcomeUse": "Welcome aboard",
+      "subtitle": "Please login with your SSO account",
+      "adminLogin": "Admin Login",
+      "adminLoginHint": "Use your administrator account and password, or continue with SSO.",
+      "accountPlace": "Enter your account",
+      "passwordPlace": "Enter your password",
+      "rememberMe": "Remember me",
+      "loginButton": "Login",
+      "otherMethods": "Other methods",
+      "ssoLogin": "SSO Login",
+      "casHint": "Click the button above to redirect to the SSO platform",
+      "success": "Login successful",
+      "tokenInvalid": "Invalid login token, please login again",
+      "loginFailed": "Login failed, please try again later",
+      "copyright": "漏 2025 AI App Portal"
+    },
+    "workspace": {
+      "feedback": {
+        "reasons": {
+          "generatedContentError": "Generated content is incorrect",
+          "expressionUnclear": "Expression is unclear",
+          "intentMisunderstood": "Intent is misunderstood",
+          "noContextAssociation": "Context is not connected",
+          "tooVerbose": "Too verbose",
+          "tooConcise": "Too concise",
+          "tooSlow": "Too slow"
+        }
+      }
+    },
+    "history": {
+      "clear": {
+        "buttonAria": "Clear",
+        "dialogContentAgent": "Are you sure you want to clear all recently used records?",
+        "dialogContentConversation": "Are you sure you want to clear all historical conversation records?",
+        "dialogTitleAgent": "Clear recently used",
+        "dialogTitleConversation": "Clear conversation history",
+        "failed": "Clearing failed, please try again later",
+        "success": "Cleared"
+      },
+      "create": {
+        "buttonAria": "Create new conversation",
+        "buttonText": "Create new conversation"
+      },
+      "delete": {
+        "actionText": "delete",
+        "dialogContent": "Are you sure you want to delete this history record?",
+        "dialogTitle": "Delete session",
+        "failed": "Deletion failed, please try again later",
+        "success": "Delete successfully"
+      },
+      "record": {
+        "unnamed": "unnamed session"
+      },
+      "rename": {
+        "dialogTitle": "Rename",
+        "emptyError": "Please enter a conversation name",
+        "failed": "Rename failed, please try again later",
+        "maxLengthError": "Name cannot exceed {{max}} characters",
+        "nameLabel": "Conversation name",
+        "nameLimitText": "No more than {{max}} characters",
+        "placeholder": "Please enter a conversation name",
+        "success": "Rename successful",
+        "unchangedError": "Name has not changed"
+      },
+      "routeTypeError": "Routing parameter error",
+      "section": {
+        "earlier": "earlier",
+        "last7Days": "last 7 days",
+        "today": "today"
+      },
+      "time": {
+        "dayBeforeYesterday": "the day before yesterday",
+        "today": "today",
+        "yesterday": "yesterday"
+      },
+      "detail": {
+        "actionText": "Details"
+      }
+    }
+  },
+  "common": {
+    "settings": "Settings",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "submitSuccess": "Submitted successfully",
+    "inputFileName": "Enter file name",
+    "chart": "Chart",
+    "code": "Code",
+    "scrollToBottom": "Scroll to bottom",
+    "other": "Other"
+  },
+  "my": {
+    "collections": "My Collections",
+    "frequentUsed": "My Frequent",
+    "usageRecords": "Usage Records",
+    "collection": {
+      "agents": "Agents",
+      "chats": "Chats",
+      "empty": "No collections yet",
+      "noData": "--"
+    }
+  },
+  "chat": {
+    "source": "Source",
+    "noAccess": "No access"
+  },
+  "uploadFile": {
+    "download": "Download"
+  },
+  "notfound": {
+    "title": "Page does not exist",
+    "back": "Back"
+  },
+  "unauthorized": {
+    "title": "Unauthorized Access",
+    "description": "Please log in with the appropriate credentials to access this resource.",
+    "back": "Go Back",
+    "home": "Back to Home"
+  }
+}

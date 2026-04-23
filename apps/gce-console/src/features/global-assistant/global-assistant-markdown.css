@@ -1,0 +1,275 @@
+.global-assistant-markdown .bs-mkdown {
+  font-size: 13px;
+  line-height: 1.7;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.global-assistant-markdown
+  .bs-mkdown
+  :where(p, li, ol, ul, blockquote, pre, table, td, th) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.global-assistant-markdown .bs-mkdown :where(pre, .codeblock) {
+  max-width: 100%;
+}
+
+.global-assistant-markdown .bs-mkdown pre {
+  overflow-x: auto;
+}
+
+.global-assistant-markdown .bs-mkdown :where(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.45;
+}
+
+.global-assistant-markdown .bs-mkdown :where(h1) {
+  font-size: 1.35em;
+}
+
+.global-assistant-markdown .bs-mkdown :where(h2) {
+  font-size: 1.2em;
+}
+
+.global-assistant-markdown .bs-mkdown :where(h3, h4) {
+  font-size: 1.08em;
+}
+
+.global-assistant-panel {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.global-assistant-panel.is-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.global-assistant-history-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.global-assistant-history-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.global-assistant-launcher {
+  transform: translate3d(0, 0, 0);
+  transition:
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+  backface-visibility: hidden;
+  will-change: left, top, transform, box-shadow;
+}
+
+.global-assistant-launcher.is-dragging {
+  transition: none !important;
+}
+
+.global-assistant-launcher .global-assistant-launcher-body {
+  transition: border-radius 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.global-assistant-launcher.dock-left,
+.global-assistant-launcher.dock-right,
+.global-assistant-launcher.dock-top,
+.global-assistant-launcher.dock-bottom {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.global-assistant-launcher.dock-left {
+  transform: translate3d(-30%, 0, 0);
+}
+
+.global-assistant-launcher.dock-left .global-assistant-launcher-body {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.global-assistant-launcher.dock-left:hover {
+  transform: translate3d(0, 0, 0);
+  transition-duration: 0.26s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.global-assistant-launcher.dock-right {
+  transform: translate3d(30%, 0, 0);
+}
+
+.global-assistant-launcher.dock-right .global-assistant-launcher-body {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.global-assistant-launcher.dock-right:hover {
+  transform: translate3d(0, 0, 0);
+  transition-duration: 0.26s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.global-assistant-launcher.dock-top {
+  transform: translate3d(0, -30%, 0);
+}
+
+.global-assistant-launcher.dock-top .global-assistant-launcher-body {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.global-assistant-launcher.dock-top:hover {
+  transform: translate3d(0, 0, 0);
+  transition-duration: 0.26s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.global-assistant-launcher.dock-bottom {
+  transform: translate3d(0, 30%, 0);
+}
+
+.global-assistant-launcher.dock-bottom .global-assistant-launcher-body {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.global-assistant-launcher.dock-bottom:hover {
+  transform: translate3d(0, 0, 0);
+  transition-duration: 0.26s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.global-assistant-launcher::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.global-assistant-launcher.dock-left::after {
+  top: -10px;
+  right: -14px;
+  bottom: -10px;
+  left: 0;
+}
+
+.global-assistant-launcher.dock-right::after {
+  top: -10px;
+  right: 0;
+  bottom: -10px;
+  left: -14px;
+}
+
+.global-assistant-launcher.dock-top::after {
+  top: 0;
+  right: -10px;
+  bottom: -14px;
+  left: -10px;
+}
+
+.global-assistant-launcher.dock-bottom::after {
+  top: -14px;
+  right: -10px;
+  bottom: 0;
+  left: -10px;
+}
+
+.global-assistant-thinking {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.global-assistant-thinking-wave {
+  display: inline-block;
+  position: relative;
+  color: #434553;
+  letter-spacing: 0.01em;
+}
+
+.global-assistant-thinking-wave[data-wave-text]::after {
+  content: attr(data-wave-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background-image: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0) 43%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0) 57%
+  );
+  background-size: 260% 100%;
+  background-position: 220% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: global-assistant-thinking-wave 3.8s linear infinite;
+  pointer-events: none;
+  will-change: background-position, opacity;
+}
+
+.global-assistant-thinking-dots {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 1em;
+}
+
+.global-assistant-thinking-dot {
+  display: inline-block;
+  min-width: 0.2em;
+  color: #222;
+  transform-origin: center bottom;
+  animation: global-assistant-thinking-dot 1.05s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.global-assistant-thinking-dot:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.global-assistant-thinking-dot:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes global-assistant-thinking-wave {
+  0%,
+  18% {
+    background-position: 220% 0;
+    opacity: 0;
+  }
+  30%,
+  62% {
+    opacity: 1;
+  }
+  74%,
+  100% {
+    background-position: -120% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes global-assistant-thinking-dot {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.84;
+  }
+  35% {
+    transform: translateY(-1px);
+    opacity: 0.96;
+  }
+}

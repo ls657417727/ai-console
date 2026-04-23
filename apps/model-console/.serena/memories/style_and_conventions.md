@@ -1,0 +1,5 @@
+- 语言：TypeScript + TSX。
+- 前端约定：优先复用 `src/components` 与 `src/features` 下既有模式；表单通常使用 React Hook Form。
+- 国际化：文案通过 i18next key 管理，避免硬编码。
+- 组件风格：Tailwind class + 现有 UI 组件（Select、Table、Form、Dialog 等）。
+- 本仓协作规则：优先增量改动，不破坏现有 UI 与逻辑；工具函数按目录规则放在 `utils.ts`。

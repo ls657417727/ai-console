@@ -1,0 +1,201 @@
+{
+  "agent": {
+    "title": "智能体",
+    "all": "全部",
+    "hotCommon": "热门常用",
+    "selected": "精选",
+    "my": "我的",
+    "recentUsed": "最近使用",
+    "hotRanking": "热门排行",
+    "visitCount": "访问量",
+    "creator": "创建人",
+    "createAgent": "创建智能体",
+    "emptyTitle": "暂无内容",
+    "empty": "暂时没有可展示的智能体",
+    "emptyRecent": "还没有最近使用记录",
+    "emptyHot": "暂无热门智能体",
+    "tabTag": "标签",
+    "search": {
+      "placeholder": "搜索关键词",
+      "cancel": "取消",
+      "history": "搜索历史",
+      "historyEmpty": "还没有搜索记录",
+      "clear": "清空历史",
+      "deleteTitle": "删除搜索记录",
+      "deleteDescription": "确认删除这条搜索记录吗？",
+      "clearTitle": "清空搜索记录",
+      "clearDescription": "确认清空全部搜索记录吗？",
+      "empty": "没有找到相关智能体",
+      "collect": "收藏",
+      "cancelCollect": "取消收藏",
+      "addWorkbench": "添加到工作台",
+      "removeWorkbench": "从工作台移除",
+      "addWorkbenchSuccess": "已成功添加到工作台！",
+      "removeWorkbenchSuccess": "已从工作台移除！",
+      "confirm": "确认",
+      "keep": "保留"
+    },
+    "create": {
+      "title": "创建智能体"
+    }
+  },
+  "home": {
+    "title": "AI应用门户",
+    "historyDrawer": {
+      "recentUsed": "最近使用",
+      "conversation": "历史对话",
+      "loading": "加载中...",
+      "empty": "暂无记录",
+      "viewAll": "查看全部",
+      "unnamed": "未命名会话"
+    }
+  },
+  "nav": {
+    "home": "首页",
+    "workspace": "工作台",
+    "chat": "对话",
+    "agent": "智能体",
+    "knowledge": "知识库",
+    "my": "我的"
+  },
+  "requestAPI": {
+    "loginExpired": "登录已过期，请重新登录",
+    "serverError": "服务器错误，请稍后重试"
+  },
+  "chatChart": {
+    "fileName": "图表",
+    "download": "下载",
+    "views": {
+      "bar": "柱状图",
+      "line": "折线图",
+      "pie": "饼图"
+    },
+    "tabs": {
+      "chart": "图表",
+      "sql": "SQL",
+      "data": "数据"
+    }
+  },
+  "page": {
+    "login": {
+      "title": "欢迎登录",
+      "welcomeUse": "欢迎使用",
+      "subtitle": "请使用您的统一身份认证账号登录",
+      "adminLogin": "管理员登录",
+      "adminLoginHint": "支持管理员账号密码登录，也可继续使用统一身份认证。",
+      "accountPlace": "请输入账号",
+      "passwordPlace": "请输入密码",
+      "rememberMe": "记住密码",
+      "loginButton": "登录",
+      "otherMethods": "其他方式",
+      "ssoLogin": "统一身份认证登录",
+      "casHint": "点击上方按钮跳转至统一身份认证平台",
+      "success": "登录成功",
+      "tokenInvalid": "登录令牌无效，请重新登录",
+      "loginFailed": "登录失败，请稍后重试",
+      "copyright": "© 2025 AI应用门户"
+    },
+    "workspace": {
+      "feedback": {
+        "reasons": {
+          "generatedContentError": "内容有误",
+          "expressionUnclear": "表达不清晰",
+          "intentMisunderstood": "理解偏差",
+          "noContextAssociation": "上下文关联不足",
+          "tooVerbose": "回答太长",
+          "tooConcise": "回答太短",
+          "tooSlow": "回答太慢"
+        }
+      }
+    },
+    "history": {
+      "routeTypeError": "路由参数错误",
+      "section": {
+        "today": "今天",
+        "last7Days": "近7天",
+        "earlier": "更早"
+      },
+      "time": {
+        "today": "今天",
+        "yesterday": "昨天",
+        "dayBeforeYesterday": "前天"
+      },
+      "record": {
+        "unnamed": "未命名会话"
+      },
+      "rename": {
+        "dialogTitle": "重命名",
+        "nameLabel": "对话名称",
+        "nameLimitText": "不超过{{max}}个字符",
+        "placeholder": "请输入对话名称",
+        "emptyError": "请输入对话名称",
+        "maxLengthError": "名称不能超过{{max}}个字符",
+        "unchangedError": "名称未发生变化",
+        "success": "重命名成功",
+        "failed": "重命名失败，请稍后重试"
+      },
+      "delete": {
+        "actionText": "删除",
+        "dialogTitle": "删除会话",
+        "dialogContent": "确定删除该条历史记录吗？",
+        "success": "删除成功",
+        "failed": "删除失败，请稍后重试"
+      },
+      "clear": {
+        "buttonAria": "清空",
+        "dialogTitleConversation": "清空历史对话",
+        "dialogTitleAgent": "清空最近使用",
+        "dialogContentConversation": "确定要清空所有历史对话记录吗？",
+        "dialogContentAgent": "确定要清空所有最近使用记录吗？",
+        "success": "已清空",
+        "failed": "清空失败，请稍后重试"
+      },
+      "create": {
+        "buttonAria": "创建新对话",
+        "buttonText": "创建新对话"
+      },
+      "detail": {
+        "actionText": "详情"
+      }
+    }
+  },
+  "common": {
+    "settings": "设置",
+    "cancel": "取消",
+    "submit": "提交",
+    "submitSuccess": "提交成功",
+    "inputFileName": "输入文件名",
+    "chart": "图表",
+    "code": "代码",
+    "scrollToBottom": "滚动到底部",
+    "other": "其它"
+  },
+  "my": {
+    "collections": "我的收藏",
+    "frequentUsed": "我的常用",
+    "usageRecords": "使用记录",
+    "collection": {
+      "agents": "智能体",
+      "chats": "对话",
+      "empty": "暂无收藏",
+      "noData": "--"
+    }
+  },
+  "chat": {
+    "source": "来源",
+    "noAccess": "暂无权限"
+  },
+  "uploadFile": {
+    "download": "下载"
+  },
+  "notfound": {
+    "title": "页面不存在",
+    "back": "返回"
+  },
+  "unauthorized": {
+    "title": "无权访问",
+    "description": "请使用具有相应权限的账号登录后访问该资源。",
+    "back": "返回上一页",
+    "home": "返回主入口"
+  }
+}

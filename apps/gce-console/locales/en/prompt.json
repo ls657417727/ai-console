@@ -1,0 +1,12 @@
+{
+  "prompt": "Prompt",
+  "generate": "Generate",
+  "promptGenerate": "Prompt generate",
+  "promptFunctionDescription": "Generate and optimize prompt words. When the prompt words are empty, they are generated, and when they are not empty, they are optimized.",
+  "promptRequirementDescription": "Please enter your requirements",
+  "optimization": "Optimization",
+  "promptContent": "Prompt word content",
+  "cancel": "Cancel",
+  "replace": "Replace",
+  "deepThinking": "DeepThinking"
+}

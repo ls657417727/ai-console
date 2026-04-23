@@ -1,0 +1,60 @@
+ {
+		"charts": {
+			"trainLoss": [
+				{ "epoch": {}, "step": 1, "value": 5 },
+				{ "epoch": {}, "step": 2, "value": 4 },
+				{ "epoch": {}, "step": 3, "value": 1 },
+				{ "epoch": {}, "step": 4, "value": 2 }
+			],
+			"valLoss": [
+				{ "epoch": {}, "step": 1, "value": 0 },
+				{ "epoch": {}, "step": 2, "value": 4 },
+				{ "epoch": {}, "step": 3, "value": 6 },
+				{ "epoch": {}, "step": 4, "value": 2 }
+			],
+			"valAcc": [
+				{ "epoch": {}, "step": 1, "value": 2 },
+				{ "epoch": {}, "step": 2, "value": 4 },
+				{ "epoch": {}, "step": 3, "value": 2 },
+				{ "epoch": {}, "step": 4, "value": 2 }
+			]
+		},
+		"table": [
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			},
+			{
+				"epoch": 1, "step": 2, "trainLoss": 3, "valLoss": 4,"trainAcc": 5,"valAcc": 6,"learningRate": 7
+			}
+		]
+	}

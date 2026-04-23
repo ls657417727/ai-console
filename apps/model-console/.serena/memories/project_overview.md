@@ -1,0 +1,3 @@
+- 项目：`@gce/model-console`，是基于 React + TypeScript + Vite 的管理控制台前端应用。
+- 主要用途：模型/空间/系统等后台管理页面开发，包含列表、表单、详情、图表等。
+- 关键栈：React 19、TanStack Router、TanStack Query、React Hook Form + Zod、Tailwind + Radix + 项目自定义组件、i18next 国际化、Recharts 图表。

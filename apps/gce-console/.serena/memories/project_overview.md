@@ -1,0 +1,5 @@
+- 项目名称：gce-console（前端控制台应用）
+- 主要用途：提供控制台/工作台类 Web UI，包括 AI 助手与流程相关功能。
+- 技术栈：React 19 + TypeScript + Vite；Tailwind CSS；TanStack Router/React Query；i18next。
+- 组件与库：@gce/ui、Radix UI、react-hook-form、zod 等。
+- 目录结构（核心）：`src/` 业务代码，`locales/` 多语言，`public/` 静态资源，`scripts/` 脚本。

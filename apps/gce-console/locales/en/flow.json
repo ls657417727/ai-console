@@ -1,0 +1,1321 @@
+{
+  "addBranch": "Add Branch",
+  "addCondition": "Add Condition",
+  "addFormItem": "Add Form Item",
+  "addNewParameter": "Add Parameter",
+  "addOption": "Add Option",
+  "addSimilarQuestion": "Add Similar Question",
+  "markSimilarQuestion": "Mark as Similar Question",
+  "allowMultipleSelect": "Allow Multiple Selection",
+  "allowUploadMultipleFiles": "Allow Multiple File Uploads",
+  "atLeastOneFormItem": "Add at least one form item",
+  "basicNodes": "Basic Nodes",
+  "assistant": "Assistant",
+  "assistantAvatar": "Assistant avatar",
+  "uploadIconFailed": "Failed to upload icon",
+  "editAssistantTitle": "Edit assistant",
+  "assistantIcon": "Assistant icon",
+  "assistantName": "Assistant name",
+  "assistantDesc": "Assistant description",
+  "assistantNamePlaceholder": "Please enter assistant name",
+  "assistantDescPlaceholder": "Please enter assistant description",
+  "workflow": "Workflow",
+  "workflowAvatar": "Workflow avatar",
+  "workflowAvatarRequired": "Please upload workflow avatar",
+  "assistantAvatarRequired": "Please upload assistant avatar",
+  "build_assistantName": "Assistant name",
+  "giveAssistantAName": "Give the assistant a name",
+  "giveWorkflowAName": "Give the workflow a name",
+  "build_roleAndTasks": "Role and tasks",
+  "build_forExample": "e.g., You are a travel planning assistant who helps users plan itineraries.",
+  "name": "Name",
+  "description": "Description",
+  "enterWorkflowDescription": "Enter workflow description",
+  "maxNameLengthAssistant": "Assistant name cannot exceed 50 characters",
+  "maxNameLengthWorkflow": "Workflow name cannot exceed 50 characters",
+  "minDescLengthAssistant": "Role and tasks must be at least 20 characters",
+  "build": {
+    "autoReplyContent": "Auto-reply content",
+    "builtinWordList": "Built-in word list",
+    "contentSecurityDesc": "Review content for sensitive words; auto-reply when triggered.",
+    "contentSecurityR": "Content security review",
+    "contentSecuritySettings": "Content security settings",
+    "customWordList": "Custom word list",
+    "defaultAutoReply": "Default auto-reply",
+    "enableContentSecurityReview": "Enable content security review",
+    "errors": {
+      "autoReplyNotEmpty": "Auto-reply content cannot be empty",
+      "selectAtLeastOneWordType": "Select at least one word list type"
+    },
+    "modelReview": "Model review",
+    "reviewType": "Review type",
+    "saveSuccess": "Saved successfully",
+    "searchBaseName": "Search knowledge base",
+    "selectKnowledgeBase": "Select knowledge base",
+    "sensitiveWordListMatch": "Sensitive word list matching",
+    "sensitiveWordMatch": "Sensitive word matching",
+    "txtFile": "TXT file",
+    "useNewlineToSeparate": "Use new lines to separate",
+    "wordListType": "Word list type",
+    "assistantPortrait": "Assistant Portrait",
+    "portraitOptimization": "Assistant portrait optimization",
+    "automaticOptimization": "Automatic optimization",
+    "automaticallyConfigurations": "Automatically select relevant configurations for you",
+    "openingRemarks": "Opening remarks",
+    "guidingQuestions": "Guiding Questions",
+    "promptReplaced": "Prompt word replaced",
+    "guideReplaced": "Guide word replaced",
+    "openingReplaced": "Opening word replaced",
+    "toolsReplaced": "Tools replaced",
+    "allReplaced": "All replaced",
+    "basicConfiguration": "Basic configuration",
+    "modelConfiguration": "AI Model Configuration",
+    "model": "Model",
+    "temperature": "Temperature",
+    "maxToken": "Max Token",
+    "maxTokenTip": "The maximum number of tokens to generate in the completion. The token length of the input text is automatically calculated and cannot exceed the model's context length. Increasing the value will increase the cost",
+    "openingIntroduction": "Opening Introduction",
+    "openingStatement": "Opening Statement",
+    "assistantMessageFormat": "The assistant will send this message at the beginning of each conversation, supports Markdown format",
+    "maximumPromptLength": "The remarks can be up to 1000 characters",
+    "recommendQuestionsForUsers": "Provide recommended questions for users to guide them to ask. When there are more than 3, 3 will be randomly selected.",
+    "enterGuidingQuestions": "Please enter guiding questions",
+    "knowledge": "Knowledge",
+    "knowledgeBase": "Knowledge Base",
+    "createNewKnowledge": "Create Knowledge Base",
+    "refresh": "Refresh",
+    "abilities": "Abilities",
+    "tools": "Tools",
+    "interactionSettings": "Interaction Settings",
+    "deepThinking": "Deep Thinking",
+    "deepThinkingTip": "When enabled, the conversation output shows the thinking process. When disabled, thinking details are hidden.",
+    "webSearch": "Web Search",
+    "webSearchTip": "When enabled, responses can retrieve public information from the internet. When disabled, no web retrieval is performed.",
+    "fileUpload": "File Upload",
+    "fileUploadTip": "When enabled, the file upload button is shown and file upload is supported. When disabled, the upload button is hidden.",
+    "multiTurn": "Multi-turn Dialogue",
+    "multiTurnTip": "When enabled, the conversation can continue across multiple turns. When disabled, each round ends without continuing context.",
+    "voiceInput": "Voice Input",
+    "voiceInputTip": "When enabled, the voice input button is shown and voice input is supported. When disabled, the voice input button is hidden.",
+    "interactionOn": "On",
+    "interactionOff": "Off",
+    "debugPreview": "Debug Preview",
+    "retry": "Retry",
+    "use": "Use",
+    "useAll": "Use All"
+  },
+  "databaseConfig": {
+    "title": "Configure Database",
+    "configure": "Configure Database",
+    "database": "Database",
+    "table": "Data Table",
+    "view": "View",
+    "allSources": "All Sources",
+    "localDatabase": "Local Database",
+    "directDataSource": "Direct Data Source",
+    "searchPlaceholder": "Please enter",
+    "selectTable": "Database Selection",
+    "selectDatabaseFirst": "Please select a database",
+    "added": "Added",
+    "notAdded": "Not Added",
+    "selectedTableCount": "{{count}} tables selected",
+    "selectedTableTotal": "{{count}} tables selected",
+    "noSelectedTable": "No data table selected",
+    "selectTableHint": "Click the plus icon on the right to select tables",
+    "tableId": "Table ID",
+    "databaseId": "Database ID",
+    "idPrefix": "ID",
+    "unknownDatabase": "Unknown Database"
+  },
+  "buildPage": {
+    "title": "Agent Development",
+    "createAgent": "Create Agent",
+    "createNow": "Create Now",
+    "createSuccess": "Created successfully",
+    "online": "Online",
+    "updatedAt": "Updated at {{time}}",
+    "experienceNow": "Try Now",
+    "freeCopy": "Free Copy",
+    "collect": "Collect",
+    "collected": "Collected",
+    "collectSuccess": "Collected successfully",
+    "cancelCollect": "Remove from Collect",
+    "uncollectSuccess": "Uncollected successfully",
+    "deleteConfirm": "Delete agent \"{{name}}\"? This action cannot be undone.",
+    "deleteConfirmTip": "This action cannot be undone. To confirm deletion, enter the app name ({{name}}) below.",
+    "deleteInputLabel": "App name",
+    "deleteInputPlaceholder": "Enter app name",
+    "deleteInputRequired": "Please enter the app name",
+    "deleteInputMismatch": "App name does not match. Please try again.",
+    "missingAgentId": "Agent ID is missing",
+    "selectSpaceFirst": "Please select a space first",
+    "copySuccessTitle": "Copied successfully",
+    "copySuccessDesc": "The agent square will not show this app immediately, but a duplicate will be created in the current space. The name defaults to the original name plus a copy suffix and timestamp.",
+    "copyNotAllowed": "This agent cannot be copied",
+    "loadMore": "Scroll down to load more",
+    "noMoreApps": "No more apps",
+    "promptCreateTitle": "Create with prompt (assistant)",
+    "promptCreateDesc": "Build the assistant's prompt, model, and instructions",
+    "assistantName": "Assistant name",
+    "assistantNamePlaceholder": "Please enter assistant name",
+    "prompt": "Prompt",
+    "promptPlaceholder": "Please enter prompt",
+    "assistantIcon": "Assistant icon",
+    "quickCreateTitle": "Create with one sentence",
+    "quickCreateDesc": "Describe in one sentence and the system will create an assistant",
+    "assistantDesc": "Assistant description",
+    "assistantDescPlaceholder": "Please enter a description",
+    "workflowCreateTitle": "Create workflow agent",
+    "workflowCreateDesc": "Customize the workflow to define your business logic",
+    "agentName": "Agent name",
+    "agentNamePlaceholder": "Please enter agent name",
+    "agentDesc": "Agent description",
+    "agentDescPlaceholder": "Please enter agent description",
+    "agentIcon": "Agent icon",
+    "flowType": {
+      "skill": "Skill",
+      "workflow": "Workflow",
+      "assistant": "Assistant",
+      "unknown": "Unknown type"
+    },
+    "status": {
+      "draft": "Draft",
+      "online": "Published",
+      "unreleased": "Unreleased",
+      "modified": "Published (Modified)",
+      "offline": "Offline"
+    },
+    "sortBy": {
+      "createdTime": "Created time",
+      "updatedTime": "Updated time"
+    },
+    "search": {
+      "name": "Agent name",
+      "type": "Agent type",
+      "allowCopy": "Copy allowed",
+      "allowCopyYes": "Allowed",
+      "allowCopyNo": "Not allowed",
+      "status": "Release status",
+      "sort": "Sort"
+    },
+    "createMethods": {
+      "quick": {
+        "title": "One-sentence creation",
+        "desc": "Create an agent with one sentence"
+      },
+      "prompt": {
+        "title": "Create by prompt (assistant)",
+        "desc": "Build the assistant's prompt, model, and instructions"
+      },
+      "workflow": {
+        "title": "Create by workflow",
+        "desc": "Customize workflows on the canvas"
+      },
+      "template": {
+        "title": "Create from template",
+        "desc": "Copy an existing agent template quickly"
+      }
+    }
+  },
+  "agentSquare": {
+    "title": "Agent Square",
+    "subtitle": "Curated agent apps to quickly build your own assistant.",
+    "unsupportedType": "Unsupported agent type",
+    "loadDataFailed": "Failed to load app data",
+    "loadInfoFailed": "Failed to load app info",
+    "appInfoLoadFailed": "Failed to load app info",
+    "missingUserInfo": "Not logged in or missing user info",
+    "missingFlowData": "Workflow data is missing or you are not logged in",
+    "appInfoTitle": "App Info",
+    "appDataTitle": "App Data",
+    "creator": "Creator: {{name}}",
+    "updatedTime": "Updated time: {{time}}",
+    "currentVersion": "Current version: {{version}}",
+    "interactionCount": "Interactions",
+    "copyCount": "Copies",
+    "collectCount": "Collections"
+  },
+  "assistantOrchestration": "Assistant Orchestration",
+  "assistantModelRequired": "Model is required",
+  "assistantMaxTokenInvalid": "Max token must be within a valid range",
+  "assistantGuideQuestionTooLong": "Guide questions cannot exceed 50 characters",
+  "assistantGuideWordTooLong": "Opening remarks cannot exceed 1000 characters",
+  "saveSuccess": "Saved successfully",
+  "saveFailed": "Save failed",
+  "update": "Update",
+  "saving": "Saving...",
+  "detailLoadFailed": "Failed to load details. Please try again.",
+  "retryLoad": "Retry loading",
+  "onlineFailed": "Failed to go online",
+  "offlineFailed": "Failed to take offline",
+  "onlineSuccess": "Online successfully",
+  "offlineSuccess": "Offline",
+  "assistantIdInvalid": "Invalid assistant ID",
+  "assistantConfig": "Assistant configuration",
+  "assistantOnlineEditWarning": "Assistant is online. Please take it offline before editing.",
+  "assistantUnsavedChangesConfirm": "You have unsaved changes. Are you sure you want to leave?",
+  "exitWithoutSave": "Exit without saving",
+  "cancel": "Cancel",
+  "cannotBeEmpty": "{{label}} cannot be empty",
+  "categoryExample": "e.g., \"Insurance Category\"",
+  "changesSaved": "Changes saved",
+  "exportDialogSubtitle": "Export the skill as a JSON file.",
+  "settingsDialogSubtitle": "Edit project details.",
+  "codeDialogSubtitle": "Export your skill to use with this code.",
+  "chatFormDialogSubtitle": "Set input variables defined in the prompt template. Interact with agents and chains.",
+  "editDialogSubtitle": "Adjust component configuration. Define parameter visibility in the canvas view. Remember to save when done.",
+  "codePromptDialogSubtitle": "Edit your Python code. This snippet accepts module imports and a function definition. Make sure your function returns a string.",
+  "promptDialogSubtitle": "Create a prompt. Prompts help guide the behavior of the language model.",
+  "chatCannotOpenTitle": "Cannot open chat",
+  "chatCannotOpenDescription": "This is not a chat skill.",
+  "flowNotBuiltTitle": "Skill not built",
+  "flowNotBuiltDescription": "Please build the skill before chatting.",
+  "textDialogSubtitle": "Edit text",
+  "importDialogSubtitle": "Upload a JSON file or choose from available community examples.",
+  "exportCodeDialog": "Generate code to integrate the flow into an external application (build the skill before opening this page).",
+  "chat": {
+    "chatEndMessage": "Chat ended",
+    "clickDownload": "Click to download",
+    "confirm": "Confirm",
+    "confirmed": "Confirmed",
+    "createLinkError": "Failed to create link",
+    "fileExceedRemoved": "File {{name}} exceeds {{size}}MB and was removed",
+    "fileTypeNotAllowed": "File: {{name}} is not an allowed type",
+    "fileParsingShort": "Parsing...",
+    "fileUploadFailed": "Failed to upload {{name}}",
+    "invalidFileType": "Please select a valid file. Only these file types are allowed: {{types}}",
+    "inputPlaceholder": "Please enter your question",
+    "networkError": "Network error",
+    "networkErrorList1": "Check your network connection",
+    "networkErrorList2": "Try again later",
+    "networkErrorList3": "Contact support if the issue persists",
+    "noFileSelected": "No file selected",
+    "attachment": "Attachment",
+    "uploadAttachment": "Upload attachment",
+    "uploadAttachmentHint": "Click or drag files here to upload",
+    "send": "Send",
+    "uploadCompleted": "Done",
+    "download": "Download",
+    "noConversation": "No conversation yet",
+    "viewReasoning": "View reasoning",
+    "stepsTracking": "Step tracking",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "noSteps": "No step data",
+    "workflowRunning": "Workflow running...",
+    "serviceError": "Service error",
+    "invalidFlowType": "Invalid flow type",
+    "uploadFailed": "Failed to upload attachments. Please try again.",
+    "reasoned": "Deeply reasoned",
+    "reasoning": "Thinking",
+    "resend": "Resend",
+    "rerun": "Rerun",
+    "sendMessageFailed": "Failed to send message",
+    "recommendationQuestions": "Recommended questions",
+    "roundOver": "This round is over",
+    "runNewWorkflow": "Run new workflow",
+    "search": "Search",
+    "searchLabels": "Search labels",
+    "sensitiveAuthAuthorizedTag": "Authorized",
+    "sensitiveAuthCancelAuthorization": "Cancel Authorization",
+    "sensitiveAuthConfirmAction": "Authorize",
+    "sensitiveAuthConfirmCancel": "Cancel",
+    "sensitiveAuthConfirmDescription": "This response contains sensitive information. Authorization is required before continuing.",
+    "sensitiveAuthConfirmTitle": "Sensitive Information Authorization",
+    "sensitiveAuthPollingText": "Waiting for authorization result...",
+    "sensitiveAuthQrAlt": "Sensitive information authorization QR code",
+    "sensitiveAuthQrDescription": "Please scan with your mobile device to complete authorization.",
+    "sensitiveAuthQrLoading": "Generating QR code...",
+    "sensitiveAuthQrTitle": "Scan to Authorize",
+    "sensitiveAuthQrUnavailable": "QR code is temporarily unavailable. Please try again later or cancel authorization.",
+    "sensitiveAuthRequestFailedDescription": "Failed to get authorization QR code. Please try again later.",
+    "sensitiveAuthRequestFailedTitle": "Authorization Request Failed",
+    "sensitiveAuthSuccessDescription": "Sensitive information for this session is now authorized.",
+    "sensitiveAuthSuccessTitle": "Authorization Successful",
+    "stop": "Stop",
+    "timeFormat": "MMM dd HH:mm",
+    "uploadingShort": "Uploading"
+  },
+  "chatChart": {
+    "download": "Download",
+    "fileName": "chat-chart",
+    "tabs": {
+      "chart": "Chart",
+      "sql": "SQL",
+      "data": "Data"
+    },
+    "views": {
+      "bar": "Bar chart",
+      "line": "Line chart",
+      "pie": "Pie chart"
+    }
+  },
+  "chatRecords": "chat records",
+  "chooseInteraction": "Choice Interaction",
+  "chooseInteractionTooltip": "User selects from options",
+  "conditionBranchCannotBeEmpty": "Condition branches cannot be empty",
+  "confirm": "Confirm",
+  "confirmImport": "Import this flow? Current flow will be overwritten.",
+  "invalidJsonFile": "The file cannot be recognized. Please import a valid JSON file.",
+  "contains": "Contains",
+  "copySuccess": "Copied successfully",
+  "copy": "Copy",
+  "create": "Create",
+  "edit": "Edit",
+  "currentVersion": "Current version {{versionName}}",
+  "currentVersionLaunched": "Current version is online",
+  "dataType": "Data type",
+  "dbAddress": "Database address",
+  "dbAddressRequired": "Database address is required",
+  "dbAddressTooLong": "Database address must be within 200 characters",
+  "dbName": "Database name",
+  "dbNameRequired": "Database name is required",
+  "dbNameTooLong": "Database name must be within 100 characters",
+  "dbPassword": "Database password",
+  "dbPasswordRequired": "Database password is required",
+  "dbType": "Database type",
+  "dbTypeRequired": "Database type is required",
+  "dbUsername": "Database username",
+  "dbUsernameRequired": "Database username is required",
+  "dbUsernameTooLong": "Database username must be within 100 characters",
+  "defaultWorkflowData": "Workflow data",
+  "delete": "Delete",
+  "deleteSuccess": "Deleted successfully",
+  "noData": "No data",
+  "loading": "Loading...",
+  "noTools": "No tools available",
+  "displayName": "Display name",
+  "displayNameRequired": "Display name is required",
+  "displayNameTooLong": "Display name must be within 50 characters",
+  "displayNameTooltip": "Shown in the UI",
+  "documentKnowledgeBase": "Document knowledge base",
+  "dontSave": "Don't save",
+  "dontSaveAndSwitch": "Don't save and switch",
+  "dropdown": "Dropdown",
+  "duplicateOptionError": "Option already exists",
+  "downloadFullContent": "Download full content",
+  "editFormItem": "Edit form item",
+  "editReportTemplate": "Edit report template",
+  "else": "Else",
+  "emptyOptionError": "Option cannot be empty",
+  "endsWith": "Ends with",
+  "enterVariableName": "Enter variable name",
+  "equals": "Equals",
+  "exportWorkflow": "Export workflow",
+  "externalRelease": "External release",
+  "file": "File",
+  "fileContentMaxLength": "Max file content length",
+  "fileContentVarName": "File content variable name",
+  "fileContentVarTip": "Variable to store file content",
+  "filePathVarName": "File path variable name",
+  "filePathVarTip": "Variable to store file path",
+  "fileTypeAll": "All types",
+  "fileTypeDocument": "Document",
+  "fileTypeDocumentDetail": "Documents (pdf, txt, md, html, xls, xlsx, doc, docx, ppt, pptx)",
+  "fileTypeImage": "Image",
+  "fileTypeImageDetail": "Images (png, jpg, jpeg, bmp)",
+  "flow": {
+    "noNewNotifications": "No new notifications",
+    "notification": "Notifications",
+    "unsavedChangesConfirmation": "You have unsaved changes. Are you sure you want to leave?"
+  },
+  "formType": "Form type",
+  "goOnline": "Go online",
+  "hasBeenLaunched": "has been launched",
+  "hasBeenOffline": "has been taken offline",
+  "if": "If",
+  "importWorkflow": "Import workflow",
+  "input": "Input",
+  "inputInteraction": "Input interaction",
+  "inputInteractionTooltip": "User types input",
+  "inputOptionPlaceholder": "Enter option text",
+  "inputRegexPlaceholder": "Enter regex",
+  "inputValuePlaceholder": "Enter value",
+  "inserVar": "Insert variable",
+  "isEmpty": "Is empty",
+  "isNotEmpty": "Is not empty",
+  "isRequired": "Required",
+  "leaveAndSave": "Save and leave",
+  "lengthOptionError": "Option length cannot exceed 50 characters",
+  "lib": {
+    "fileData": "File data",
+    "qaData": "QA data"
+  },
+  "maxOptionsError": "Up to 30 options",
+  "maxLength50": "Max 50 characters",
+  "missingEndNode": "Missing end node",
+  "nameExample": "e.g., \"Name\"",
+  "notePlaceholder": "Leave your thoughts...",
+  "noInteraction": "No interaction",
+  "nodeErrorMessage": "Variable {{varNameCn}} not found in node {{nodeName}}",
+  "notContains": "Does not contain",
+  "notEquals": "Not equal",
+  "onlineVersionMessage": "Current version is online. Save as a new version to edit.",
+  "options": "Options",
+  "optionsCannotBeEmpty": "Options cannot be empty",
+  "optionsRequired": "Please add options",
+  "parallelInputOutputNodes": "Parallel input/output nodes detected",
+  "parameterName": "Parameter name",
+  "pleaseLinkStartNode": "Please connect the start node",
+  "processOrchestration": "Workflow design",
+  "publish": "Publish",
+  "publishToTags": "Publish to Tags",
+  "selectTags": "Select Tags",
+  "prompt": "Prompt",
+  "requestFailedRetry": "Request failed. Please try again later.",
+  "recent": "Recent",
+  "reference": "Reference",
+  "regex": "Regex",
+  "retrievalResult": "Retrieval result",
+  "retrievalResultLength": "Retrieval result length",
+  "retrievalResultLengthTip": "Controls the length of retrieved text sent to the model. Exceeding the model's maximum context length may cause errors.",
+  "retrievalResultTooLong": "The retrieval result is too long. Please download to view.",
+  "report": {
+    "fileRequired": "File is required",
+    "importButton": "Import template",
+    "newButton": "New template",
+    "reportDescription": "Template used to generate reports",
+    "reportTemplate": "Report template",
+    "requiredField": "{{label}} is required",
+    "start": "Start"
+  },
+  "required": "required",
+  "rerankModel": "Rerank model",
+  "run": "Run",
+  "runError": "Run error",
+  "runFailed": "Run failed",
+  "runNode": "Run node",
+  "runResults": "Run results",
+  "runSuccess": "Run succeeded",
+  "runLogUsed": "Used",
+  "runLogUsing": "Using",
+  "runLogCalledFlow": "Flow called",
+  "runLogCallingFlow": "Calling flow",
+  "runLogToolMissing": "Tool information is unavailable",
+  "runLogSearchedKnowledge": "Knowledge base searched",
+  "runLogSearchingKnowledge": "Searching knowledge base",
+  "runLogDone": "Done",
+  "runLogThinking": "Thinking",
+  "runLogQueryLabel": "Query: ",
+  "runLogInputLabel": "Input",
+  "runLogOutputLabel": "Output",
+  "running": "Running",
+  "runningNode": "Running node: {{nodeName}}",
+  "save": "Save",
+  "saveAsNewVersion": "Save as new version",
+  "selectCondition": "Select condition",
+  "selectDbType": "Select database type",
+  "selectModel": "Select a model",
+  "selectPlaceholder": "Please select",
+  "selectRerankModel": "Please select a rerank model",
+  "selectSpaceFirst": "Please select a space first",
+  "selectTool": "Select tool",
+  "select": "Select",
+  "selected": "Selected",
+  "selectType": "Select type",
+  "selectVariable": "Select variable",
+  "singleNodeRun": "Run single node",
+  "skills": {
+    "createdBy": "Created by",
+    "deleteOrNot": "Delete",
+    "offline": "Offline",
+    "online": "Online",
+    "saveSuccessful": "saved successfully",
+    "saveVersion": "Save as new version",
+    "supportVersions": "Supports multiple versions",
+    "version": "Version"
+  },
+  "startsWith": "Starts with",
+  "storeFilesSentInCurrentSession": "Store files sent in this session",
+  "switchToVersion": "Switched to version {{versionName}}",
+  "previewVersion": "Previewed version {{versionName}}",
+  "previewActionDisabledTip": "This action is unavailable in preview mode. Switch to current version first.",
+  "confirmSwitchOnlineVersion": "This workflow is online. Switch to version {{versionName}} now?",
+  "switchCurrentVersion": "Set as current version",
+  "tagUpdateNoSpace": "No space selected. Unable to update tags.",
+  "tagUpdateInvalidResourceId": "Invalid resource ID. Unable to update tags.",
+  "tagUpdateUnsupportedResourceType": "Resource type does not support tag updates.",
+  "system": {
+    "searchUser": "Search user",
+    "selectUser": "Select user"
+  },
+  "tag": {
+    "addLabel": "Add label",
+    "recommendSceneTags": "Recommended scene tags",
+    "confirmDeleteLabel": "Delete label \"{{label}}\"?",
+    "labelMaxLength": "Label cannot exceed 10 characters"
+  },
+  "takeOffline": "Take offline",
+  "tempKnowledgeBaseName": "Temporary knowledge base name",
+  "tempKnowledgeBaseNameTip": "Stores temporary session files",
+  "temporarySessionFiles": "Temporary session files",
+  "temporaryKbNoSingleDebug": "Temporary knowledge base does not support single-node debugging",
+  "textInput": "Text input",
+  "toolNodes": "Tool nodes",
+  "queryNodes": "Query Nodes",
+  "queryOperators": "Query Operators",
+  "queryNodeSectionInput": "Input",
+  "queryNodeSectionParameter": "Param",
+  "queryNodeSectionOutput": "Output",
+  "searchQueryNodes": "Search nodes",
+  "dbgptOperators": "Operators",
+  "dbgptResources": "Resources",
+  "dbgpt_category_trigger": "Trigger",
+  "dbgpt_category_sender": "Sender",
+  "dbgpt_category_llm": "LLM",
+  "dbgpt_category_prompt_builder": "Prompt Builder",
+  "dbgpt_category_conversion": "Conversion",
+  "dbgpt_category_output_parser": "Output Parser",
+  "dbgpt_category_common": "Common",
+  "dbgpt_category_agent": "Agent",
+  "dbgpt_category_rag": "RAG",
+  "dbgpt_category_database": "Database",
+  "dbgpt_category_type_converter": "Type Converter",
+  "dbgpt_category_code": "Code",
+  "dbgpt_category_llm_client": "LLM Client",
+  "dbgpt_category_prompt": "Prompt",
+  "dbgpt_category_embeddings": "Embeddings",
+  "dbgpt_category_vector_store": "Vector Store",
+  "dbgpt_category_knowledge_graph": "Knowledge Graph",
+  "dbgpt_category_http_body": "HTTP Body",
+  "dbgpt_category_storage": "Storage",
+  "dbgpt_category_serializer": "Serializer",
+  "dbgpt_category_full_text": "Full Text",
+  "dbgpt_category_example": "Example",
+  "type": "Type",
+  "unconnectedConditionNode": "Condition node {{nodeName}} has unconnected branches",
+  "unconnectedNodes": "Unconnected nodes detected",
+  "unnamedCategory": "Unnamed category",
+  "unsavedChangesMessage": "You have unsaved changes. Save before leaving?",
+  "discardChangesAndPreview": "You have unsaved changes. Previewing another version will discard them. Continue?",
+  "updateSuccess": "Updated successfully",
+  "uploadExample": "e.g., \"Please upload last year's report\"",
+  "uploadFileTypes": "Allowed file types",
+  "uploadImageFile": "Image upload variable",
+  "uploadImageFileTip": "Variable to store image file",
+  "userInputLabel": "User input",
+  "userInputPlaceholder": "Enter content",
+  "value": "Value",
+  "variableName": "Variable name",
+  "variableNameCannotBeEmpty": "Variable name cannot be empty",
+  "variableNameCannotStartWithNumber": "Variable name cannot start with a number",
+  "variableNameDuplicate": "Duplicate variable name",
+  "variableNameAllowedChars": "Variable name can only contain letters, numbers, and underscores",
+  "variableNameExists": "Variable name already exists",
+  "variableNameInvalid": "Invalid variable name",
+  "variableNameRequired": "Variable name is required",
+  "variableNameTooLong": "Variable name must be within 50 characters",
+  "variableNameTooltip": "Used to reference this field",
+  "viewLogs": "View logs",
+  "workflowPreview": "Workflow preview",
+  "analysisStatistics": "Analysis Statistics",
+  "last7Days": "Last 7 days",
+  "last30Days": "Last 30 days",
+  "last90Days": "Last 90 days",
+  "allChannels": "All channels",
+  "webChannel": "Web",
+  "apiChannel": "API",
+  "totalUsers": "Total Users",
+  "newUsers": "New Users",
+  "sessionCount": "Sessions",
+  "avgSessionCount": "Avg Sessions",
+  "tokenOutputSpeed": "Token Output Speed",
+  "tokenConsumption": "Token Consumption",
+  "userGrowthTrend": "User Growth Trend",
+  "activeUserAnalysis": "Active User Analysis",
+  "sessionDistribution": "Session Distribution",
+  "avgSessionDistribution": "Avg Session Distribution",
+  "tokenUsageTrend": "Token Usage Trend",
+  "tokenOutputSpeedTrend": "Token Output Speed",
+  "dbgpt": {
+    "section": {
+      "input": "Input",
+      "output": "Output",
+      "parameter": "Parameters"
+    },
+    "node": {
+      "dbgpt_trigger_http": {
+        "name": "Common HTTP Trigger",
+        "desc": "Trigger AWEL workflow via HTTP request, supports common LLM request format."
+      },
+      "dbgpt_trigger_request": {
+        "name": "Request Trigger",
+        "desc": "Receive generic HTTP request and trigger downstream processing."
+      },
+      "dbgpt_llm": {
+        "name": "LLM Operator",
+        "desc": "Invoke LLM for inference, output complete result."
+      },
+      "dbgpt_llm_streaming": {
+        "name": "Streaming LLM Operator",
+        "desc": "Invoke LLM for inference, output result in streaming mode."
+      },
+      "dbgpt_llm_branch": {
+        "name": "LLM Branch Operator",
+        "desc": "Route LLM requests to different downstream branches based on conditions."
+      },
+      "dbgpt_llm_branch_join": {
+        "name": "LLM Branch Join Operator",
+        "desc": "Merge multiple LLM branch results into a single output."
+      },
+      "dbgpt_agent": {
+        "name": "Agent Operator",
+        "desc": "AWEL agent operator, supports tool calling and autonomous task planning."
+      },
+      "dbgpt_agent_branch": {
+        "name": "Agent Branch Operator",
+        "desc": "Route based on Agent output conditions."
+      },
+      "dbgpt_agent_branch_join": {
+        "name": "Agent Branch Join Operator",
+        "desc": "Merge multiple Agent branch results into a single output."
+      },
+      "dbgpt_rag_knowledge": {
+        "name": "Knowledge Retrieval Operator",
+        "desc": "Retrieve relevant document chunks from knowledge space."
+      },
+      "dbgpt_rag_retrieval": {
+        "name": "Knowledge Retrieval Operator",
+        "desc": "Retrieve relevant documents from knowledge space with filtering."
+      },
+      "dbgpt_rag_embedding": {
+        "name": "Embedding Retrieval Operator",
+        "desc": "Retrieve relevant documents from vector store based on similarity."
+      },
+      "dbgpt_rag_rewrite": {
+        "name": "Query Rewrite Operator",
+        "desc": "Rewrite user queries using LLM to improve retrieval."
+      },
+      "dbgpt_rag_summary": {
+        "name": "Summary Operator",
+        "desc": "Generate summaries from document content."
+      },
+      "dbgpt_rag_chunk": {
+        "name": "Chunk Manager Operator",
+        "desc": "Split documents into chunks with configurable size and overlap."
+      },
+      "dbgpt_db_retriever": {
+        "name": "Datasource Retriever Operator",
+        "desc": "Retrieve table structure and metadata from datasource."
+      },
+      "dbgpt_db_executor": {
+        "name": "Datasource Executor Operator",
+        "desc": "Execute SQL queries and return results."
+      },
+      "dbgpt_db_dashboard": {
+        "name": "Dashboard Operator",
+        "desc": "Generate data visualization dashboards from user queries."
+      },
+      "dbgpt_db_structured": {
+        "name": "Structured Query Operator",
+        "desc": "Execute queries on structured data sources."
+      },
+      "dbgpt_db_report": {
+        "name": "Report Analyst Operator",
+        "desc": "Perform report analysis and visualization on query results."
+      },
+      "dbgpt_code": {
+        "name": "Code Operator",
+        "desc": "Execute custom Python code with input/output variable mapping."
+      },
+      "dbgpt_code_map": {
+        "name": "Code Map Operator",
+        "desc": "Map data through custom code for one-to-one transformation."
+      },
+      "dbgpt_common_prompt": {
+        "name": "Prompt Builder Operator",
+        "desc": "Build complete prompts from templates and variables."
+      },
+      "dbgpt_common_merge": {
+        "name": "String Merge Operator",
+        "desc": "Merge multiple string fields into a dictionary object."
+      },
+      "dbgpt_common_input_parse": {
+        "name": "User Input Parser Operator",
+        "desc": "Parse raw user input to extract structured information."
+      },
+      "dbgpt_conv_composer": {
+        "name": "Conversation Composer Operator",
+        "desc": "Assemble system prompts, history and user messages into complete conversation context."
+      },
+      "dbgpt_conv_history": {
+        "name": "History Load Operator",
+        "desc": "Load chat history from storage."
+      },
+      "dbgpt_history_prompt_builder": {
+        "name": "History Prompt Builder",
+        "desc": "Combines chat history and prompt input dict into formatted messages."
+      },
+      "dbgpt_knowledge_space_prompt_builder": {
+        "name": "Knowledge Space Prompt Builder",
+        "desc": "Combines user input, related context and history into knowledge-enhanced prompt."
+      },
+      "dbgpt_string_branch_join": {
+        "name": "String Branch Join",
+        "desc": "Merges two string branches (streaming/non-streaming) into a single string output."
+      },
+      "dbgpt_merged_request_builder": {
+        "name": "Merged Request Builder",
+        "desc": "Merges a model request with a messages list into a unified output."
+      },
+      "dbgpt_merge_string_to_dict": {
+        "name": "Merge String to Dict",
+        "desc": "Combines two string fields into a dictionary object."
+      },
+      "dbgpt_code_dict_req": {
+        "name": "Code Dict to Model Request Operator",
+        "desc": "Convert code node dictionary output to a model request."
+      },
+      "dbgpt_common_join": {
+        "name": "Common Join Operator",
+        "desc": "Join input values into a single string with a separator."
+      },
+      "dbgpt_parser_streaming": {
+        "name": "Streaming Output Operator",
+        "desc": "Parse and format LLM streaming output."
+      },
+      "dbgpt_parser_sql": {
+        "name": "SQL Output Parser Operator",
+        "desc": "Parse SQL statements generated by LLM and format output."
+      },
+      "dbgpt_parser_sql_list": {
+        "name": "SQL List Output Parser",
+        "desc": "Parse multiple SQL outputs and format the result."
+      },
+      "dbgpt_example_tags": {
+        "name": "Example Tags Operator",
+        "desc": "Example node used to attach tags to outputs."
+      },
+      "dbgpt_sender_http": {
+        "name": "HTTP Sender Operator",
+        "desc": "Send data to external targets via HTTP request."
+      },
+      "dbgpt_tc_str_int": {
+        "name": "String to Integer",
+        "desc": "Convert string type to integer type."
+      },
+      "dbgpt_tc_str_float": {
+        "name": "String to Float",
+        "desc": "Convert string type to float type."
+      },
+      "dbgpt_tc_str_bool": {
+        "name": "String to Boolean",
+        "desc": "Convert string type to boolean type."
+      },
+      "dbgpt_tc_int_str": {
+        "name": "Integer to String",
+        "desc": "Convert integer type to string type."
+      },
+      "dbgpt_tc_float_str": {
+        "name": "Float to String",
+        "desc": "Convert float type to string type."
+      },
+      "dbgpt_tc_bool_str": {
+        "name": "Boolean to String",
+        "desc": "Convert boolean type to string type."
+      },
+      "dbgpt_tc_output_dict": {
+        "name": "Model Output to Dict",
+        "desc": "Convert model output object to dictionary format."
+      },
+      "dbgpt_common_join": {
+        "name": "String Join Operator",
+        "desc": "Merge multiple input strings into a single string."
+      },
+      "dbgpt_parser_sql_list": {
+        "name": "SQL List Output Parser",
+        "desc": "Parse multiple SQL statements generated by LLM and format the output."
+      },
+      "dbgpt_code_dict_req": {
+        "name": "Code Dict to Model Request Operator",
+        "desc": "Convert a code dictionary to a standard model request format."
+      },
+      "dbgpt_rag_retrieval": {
+        "name": "Knowledge Space Retrieval Operator",
+        "desc": "Retrieve relevant documents from a knowledge space with similarity filtering."
+      },
+      "dbgpt_example_tags": {
+        "name": "Example Tags Operator",
+        "desc": "An example flow operator that includes a tags."
+      },
+      "dbgpt_res_llm_openai": {
+        "name": "OpenAI LLM",
+        "desc": "OpenAI GPT series model client."
+      },
+      "dbgpt_res_llm_claude": {
+        "name": "Claude LLM",
+        "desc": "Anthropic Claude series model client."
+      },
+      "dbgpt_res_llm_deepseek": {
+        "name": "Deepseek LLM",
+        "desc": "Deepseek series model client."
+      },
+      "dbgpt_res_llm_tongyi": {
+        "name": "Tongyi Qianwen LLM",
+        "desc": "Alibaba Tongyi Qianwen model client."
+      },
+      "dbgpt_res_llm_zhipu": {
+        "name": "Zhipu LLM",
+        "desc": "Zhipu GLM series model client."
+      },
+      "dbgpt_res_llm_ollama": {
+        "name": "Ollama LLM",
+        "desc": "Local Ollama model client."
+      },
+      "dbgpt_res_db_mysql": {
+        "name": "MySQL",
+        "desc": "MySQL database connection resource."
+      },
+      "dbgpt_res_db_pg": {
+        "name": "PostgreSQL",
+        "desc": "PostgreSQL database connection resource."
+      },
+      "dbgpt_res_db_sqlite": {
+        "name": "SQLite",
+        "desc": "SQLite database file connection resource."
+      },
+      "dbgpt_res_db_clickhouse": {
+        "name": "ClickHouse",
+        "desc": "ClickHouse database connection resource."
+      },
+      "dbgpt_res_db_oracle": {
+        "name": "Oracle",
+        "desc": "Oracle database connection resource."
+      },
+      "dbgpt_res_db_mssql": {
+        "name": "MSSQL",
+        "desc": "Microsoft SQL Server connection resource."
+      },
+      "dbgpt_res_db_duckdb": {
+        "name": "DuckDB",
+        "desc": "DuckDB embedded database connection resource."
+      },
+      "dbgpt_res_db_oceanbase": {
+        "name": "OceanBase",
+        "desc": "OceanBase database connection resource."
+      },
+      "dbgpt_res_db_gaussdb": {
+        "name": "GaussDB",
+        "desc": "GaussDB database connection resource."
+      },
+      "dbgpt_res_db_opengauss": {
+        "name": "openGauss",
+        "desc": "openGauss database connection resource."
+      },
+      "dbgpt_res_db_vertica": {
+        "name": "Vertica",
+        "desc": "Vertica database connection resource."
+      },
+      "dbgpt_res_db_starrocks": {
+        "name": "StarRocks",
+        "desc": "StarRocks database connection resource."
+      },
+      "dbgpt_res_db_spark": {
+        "name": "Spark",
+        "desc": "Spark data source connection resource."
+      },
+      "dbgpt_res_db_doris": {
+        "name": "Doris",
+        "desc": "Doris database connection resource."
+      },
+      "dbgpt_res_db_hive": {
+        "name": "Hive",
+        "desc": "Hive database connection resource."
+      },
+      "dbgpt_res_db_tugraph": {
+        "name": "TuGraph",
+        "desc": "TuGraph graph database connection resource."
+      },
+      "dbgpt_res_db_neo4j": {
+        "name": "Neo4j",
+        "desc": "Neo4j graph database connection resource."
+      },
+      "dbgpt_res_prompt_tpl": {
+        "name": "ChatPromptTemplate",
+        "desc": "Reusable chat prompt template resource."
+      },
+      "dbgpt_res_embed_hf": {
+        "name": "HuggingFace Embeddings",
+        "desc": "HuggingFace text embedding model."
+      },
+      "dbgpt_res_embed_openai": {
+        "name": "OpenAI Embeddings",
+        "desc": "OpenAI text embedding model."
+      },
+      "dbgpt_res_embed_ollama": {
+        "name": "Ollama Embeddings",
+        "desc": "Local Ollama embedding model."
+      },
+      "dbgpt_res_vs_chroma": {
+        "name": "Chroma",
+        "desc": "Chroma vector database."
+      },
+      "dbgpt_res_vs_milvus": {
+        "name": "Milvus",
+        "desc": "Milvus vector database."
+      },
+      "dbgpt_res_vs_weaviate": {
+        "name": "Weaviate",
+        "desc": "Weaviate vector database."
+      },
+      "dbgpt_res_vs_pgvector": {
+        "name": "PGVector",
+        "desc": "PostgreSQL pgvector extension."
+      },
+      "dbgpt_res_vs_es": {
+        "name": "Elasticsearch",
+        "desc": "Elasticsearch vector store."
+      },
+      "dbgpt_res_kg_tugraph": {
+        "name": "TuGraph",
+        "desc": "TuGraph knowledge graph store."
+      },
+      "dbgpt_res_kg_neo4j": {
+        "name": "Neo4j",
+        "desc": "Neo4j graph database."
+      },
+      "dbgpt_res_agent_awel": {
+        "name": "AWEL Agent",
+        "desc": "Agent resource configuration for AWEL workflows."
+      },
+      "dbgpt_res_agent_tool": {
+        "name": "ToolPack",
+        "desc": "Tool pack resource for agents."
+      },
+      "dbgpt_res_rag_splitter": {
+        "name": "Text Splitter",
+        "desc": "Split text into chunks by specified rules."
+      },
+      "dbgpt_res_rag_reranker": {
+        "name": "Reranker Model",
+        "desc": "Reorder retrieval results to improve relevance."
+      },
+      "dbgpt_res_http_request": {
+        "name": "HTTP Request Body",
+        "desc": "Define HTTP request body format."
+      },
+      "dbgpt_res_http_response": {
+        "name": "HTTP Response Body",
+        "desc": "Define HTTP response body format."
+      },
+      "dbgpt_res_storage": {
+        "name": "Storage Interface",
+        "desc": "General storage resource interface."
+      },
+      "dbgpt_res_serializer": {
+        "name": "JSON Serializer",
+        "desc": "JSON format serialization/deserialization resource."
+      },
+      "dbgpt_res_ft": {
+        "name": "Full Text Store",
+        "desc": "Full text search index storage resource."
+      },
+      "datasource_retriever": {
+        "name": "Datasource Retriever",
+        "desc": "Retrieve table structure and metadata from datasource, return schema context to LLM."
+      },
+      "db_schema_retriever": {
+        "name": "Schema Retriever",
+        "desc": "Retrieve database schema intermediate state, can directly return structured schema info for downstream nodes."
+      },
+      "db_schema_assembler": {
+        "name": "Schema Assembler",
+        "desc": "Assemble schema intermediate data into model-ready schema context."
+      },
+      "schema_linking": {
+        "name": "Schema Linking",
+        "desc": "Link user query with database schema, output linked schema information."
+      },
+      "sql_executor": {
+        "name": "SQL Executor",
+        "desc": "Execute SQL queries and return result sets."
+      },
+      "excel_duckdb_loader": {
+        "name": "Excel Loader",
+        "desc": "Temporarily load uploaded Excel / CSV files into DuckDB and expose schema metadata with the dataset path."
+      },
+      "duckdb_sql_executor": {
+        "name": "DuckDB SQL Executor",
+        "desc": "Execute SQL against the temporary DuckDB dataset produced from Excel parsing."
+      },
+      "output_parser": {
+        "name": "Output Parser",
+        "desc": "Parse LLM output and extract structured information."
+      },
+      "query_rewrite": {
+        "name": "Query Rewrite",
+        "desc": "Rewrite user queries using LLM to improve retrieval."
+      },
+      "rerank": {
+        "name": "Rerank",
+        "desc": "Rerank retrieval results to improve relevance."
+      },
+      "intent_detection": {
+        "name": "Intent Detection",
+        "desc": "Detect user query intent."
+      },
+      "merge_string_to_dict": {
+        "name": "Merge to Dict",
+        "desc": "Merge two string inputs into a dictionary object."
+      },
+      "string_join": {
+        "name": "String Join",
+        "desc": "Join multiple strings with a separator into a single string."
+      },
+      "code_dict_to_model_request": {
+        "name": "Code to Request",
+        "desc": "Convert code execution result to model request format."
+      },
+      "chunk_manager": {
+        "name": "Chunk Manager",
+        "desc": "Split documents into chunks."
+      },
+      "summary_assembler": {
+        "name": "Summary Assembler",
+        "desc": "Assemble summaries from retrieval results."
+      },
+      "prompt_builder": {
+        "name": "Prompt Builder",
+        "desc": "Assemble variables into a complete prompt."
+      },
+      "dynamic_prompt_builder": {
+        "name": "Dynamic Prompt Builder",
+        "desc": "Dynamically assemble prompts based on templates and variables."
+      },
+      "history_prompt_builder": {
+        "name": "History Prompt Builder",
+        "desc": "Assemble chat history and prompt into a complete message list."
+      },
+      "request_builder": {
+        "name": "Request Builder",
+        "desc": "Assemble input into a model request."
+      },
+      "merged_request_builder": {
+        "name": "Merged Request Builder",
+        "desc": "Merge multiple requests into one model request."
+      },
+      "conversation_composer": {
+        "name": "Conversation Composer",
+        "desc": "Assemble user message and history into conversation context."
+      },
+      "chat_history_prompt_composer": {
+        "name": "Chat History Composer",
+        "desc": "Assemble chat history and prompt into a complete message list."
+      },
+      "pre_chat_history_load": {
+        "name": "Preload History",
+        "desc": "Preload chat history records."
+      },
+      "embedding_assembler": {
+        "name": "Embedding Assembler",
+        "desc": "Assemble retrieval results and output assembled context."
+      },
+      "embedding_retriever": {
+        "name": "Embedding Retriever",
+        "desc": "Retrieve candidates from embedding-based knowledge search and output documents with context."
+      },
+      "streaming_llm": {
+        "name": "Streaming LLM",
+        "desc": "Invoke the model in streaming mode and output stream-friendly results."
+      },
+      "openai_streaming_output": {
+        "name": "OpenAI Streaming Output",
+        "desc": "Transform upstream response into OpenAI-style streaming events."
+      },
+      "common_streaming_output": {
+        "name": "Common Streaming Output",
+        "desc": "Transform upstream response into generic text streaming events."
+      },
+      "converter": {
+        "name": "Type Converter",
+        "desc": "Convert input types."
+      }
+    },
+    "param": {
+      "endpoint": "Endpoint Path",
+      "endpoint_ph": "Enter endpoint path",
+      "methods": "Request Method",
+      "streaming_response": "Streaming Response",
+      "streaming_response_help": "Enable to return response in streaming mode.",
+      "request_body": "Request Body",
+      "request_data": "Request Data",
+      "input_value": "Input",
+      "model_request": "Model Request",
+      "input_var_ph": "Select input variable",
+      "model_name": "Model Name",
+      "model_name_ph": "Enter model name",
+      "temperature": "Temperature",
+      "max_new_tokens": "Max Output Tokens",
+      "model_output": "Model Output",
+      "stream_output": "Stream Output",
+      "branch_output": "Branch Output",
+      "branch_input": "Branch Input",
+      "joined_output": "Joined Output",
+      "user_message": "User Message",
+      "agent_profile": "Agent Profile",
+      "agent_profile_ph": "Describe the agent's role and capabilities",
+      "max_retry": "Max Retry",
+      "agent_output": "Agent Output",
+      "query": "Query",
+      "query_ph": "Select query variable",
+      "space_name": "Knowledge Space",
+      "space_name_ph": "Enter knowledge space name",
+      "top_k": "Top K",
+      "top_k_help": "Return the top K most similar results.",
+      "retrieval_result": "Retrieval Result",
+      "score_threshold": "Similarity Threshold",
+      "original_query": "Original Query",
+      "rewrite_nums": "Rewrite Count",
+      "rewrite_nums_help": "Number of rewritten queries to generate.",
+      "rewritten_queries": "Rewritten Queries",
+      "doc_content": "Document Content",
+      "summary": "Summary",
+      "document": "Document",
+      "chunk_size": "Chunk Size",
+      "chunk_overlap": "Chunk Overlap",
+      "doc_chunks": "Document Chunks",
+      "schema_info": "Schema Info",
+      "sql_statement": "SQL Statement",
+      "query_result": "Query Result",
+      "chart_data": "Chart Data",
+      "structured_result": "Structured Result",
+      "data": "Data",
+      "report": "Report",
+      "code_label": "Code",
+      "output_label": "Output",
+      "mapping_code": "Mapping Code",
+      "mapping_result": "Mapping Result",
+      "prompt_template": "Prompt Template",
+      "prompt_template_ph": "Enter prompt template, use {variable} to reference variables",
+      "full_prompt": "Complete Prompt",
+      "dict": "Dictionary",
+      "raw_input": "Raw Input",
+      "parsed_result": "Parsed Result",
+      "history_key": "History Key",
+      "keep_start_rounds": "Keep Start Rounds",
+      "keep_end_rounds": "Keep End Rounds",
+      "conversation": "Conversation Context",
+      "history": "History",
+      "stream_input": "Stream Input",
+      "formatted_output": "Formatted Output",
+      "model_output_label": "Model Output",
+      "sql_output": "SQL Statement",
+      "send_data": "Send Data",
+      "target_url": "Target URL",
+      "target_url_ph": "Enter target URL",
+      "response": "Response",
+      "converted_result": "Converted Result",
+      "host": "Host",
+      "port": "Port",
+      "database": "Database",
+      "path": "Path",
+      "username": "Username",
+      "password": "Password",
+      "db_connection": "Database Connection",
+      "model": "Model",
+      "system_message": "System Message",
+      "system_message_ph": "System prompt template",
+      "human_message": "User Message Template",
+      "human_message_ph": "User message template, use {variable} to reference variables",
+      "collection_name": "Collection Name",
+      "collection_name_ph": "Enter collection name",
+      "agent_name": "Agent Name",
+      "agent_role": "Agent Role",
+      "agent_role_ph": "Describe agent role",
+      "tool_names": "Tool List",
+      "tool_names_ph": "Enter tool name",
+      "separator": "Separator",
+      "reranker_model": "Reranker Model Name",
+      "reranker_model_ph": "Enter reranker model name",
+      "content_type": "Content Type",
+      "media_type": "Media Type",
+      "storage_type": "Storage Type",
+      "storage_local": "Local",
+      "storage_remote": "Remote",
+      "index_name": "Index Name",
+      "index_name_ph": "Enter index name",
+      "joined_string": "Joined Result",
+      "sql_list_output": "SQL List",
+      "code_dict_input": "Code Dictionary",
+      "tags": "Tags",
+      "tags_ph": "Enter tags",
+      "tagged_output": "Tagged Output",
+      "streaming_request": "Streaming Request",
+      "not_streaming_request": "Non-streaming Request",
+      "not_stream_output": "Non-streaming Output",
+      "request_string_messages": "Request String Messages",
+      "prompt_input_dict": "Prompt Input Dict",
+      "formatted_messages": "Formatted Messages",
+      "user_input": "User Input",
+      "related_context": "Related Context",
+      "common_llm_request_body": "Common LLM Request Body",
+      "extra_context": "Extra Context",
+      "messages": "Messages",
+      "first": "First",
+      "second": "Second",
+      "merged_dict": "Merged Dict",
+      "database_id": "Database Resource",
+      "database_id_help": "Select internal database table (space_table) or external database view (external_view)",
+      "database_id_optional": "Database Resource (Optional)",
+      "include_rules": "Include Rules",
+      "include_field_description": "Include Field Description",
+      "file_input": "File Input",
+      "file_input_ph": "Select a file_path variable or enter a server-accessible file path",
+      "file_input_help": "Prefer the file_path written back by an input node. If you provide a literal path, ensure the backend runtime can access it.",
+      "sheet_names": "Sheet Names",
+      "sheet_names_ph": "Optional. Leave empty to parse all sheets automatically",
+      "header_row": "Header Row",
+      "max_sheet_count": "Max Sheet Count",
+      "max_row_count_per_sheet": "Max Rows Per Sheet",
+      "max_column_count": "Max Column Count",
+      "sampling_rows_for_infer": "Sampling Rows For Inference",
+      "duckdb_path": "DuckDB Path",
+      "sheet_infos": "Sheet Infos",
+      "relation_map": "Relation Map",
+      "schema_input": "Schema Input",
+      "schema_input_help": "You can pass upstream schema items directly, or let the node load schema from database resources.",
+      "sql_input": "SQL Input",
+      "sql_key": "SQL Key",
+      "parser_type": "Parser Type",
+      "strict": "Strict Mode",
+      "schema": "Schema Definition",
+      "text_input": "Text Input",
+      "result": "Result",
+      "query_input": "Query Input",
+      "context_input": "Context Input",
+      "rewritten_query": "Rewritten Query",
+      "candidates_input": "Candidates Input",
+      "top_n": "Top N",
+      "reranked_results": "Reranked Results",
+      "intent": "Intent",
+      "input": "Input",
+      "human_prompt": "User Prompt",
+      "system_prompt": "System Prompt",
+      "message_templates": "Message Templates",
+      "message_templates_ph": "Enter message templates, use {variable} to reference variables",
+      "message_templates_ph_ph": "Enter message templates, use {variable} to reference variables",
+      "history_count": "History Count",
+      "request_input": "Request Input",
+      "messages_input": "Messages Input",
+      "history_input": "History Input",
+      "knowledge": "Knowledge",
+      "response_input": "Response Input",
+      "reasoning_input": "Reasoning Input",
+      "assembled_context": "Assembled Context",
+      "schema_context": "Schema Context",
+      "schema_items": "Schema Items",
+      "view_names": "View Names",
+      "field_names": "Field Names",
+      "documents": "Documents",
+      "top_1": "Top 1",
+      "conversion_type": "Conversion Type",
+      "max_items": "Max Items",
+      "user_question": "User Question",
+      "output": "Output",
+      "context": "Context",
+      "sql_result": "SQL Result",
+      "stream": "Stream",
+      "database_id_optional_help": "Optional database resource. It can be omitted when schema_input is already provided."
+    }
+  }
+}

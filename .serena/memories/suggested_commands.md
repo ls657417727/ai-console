@@ -1,0 +1,12 @@
+# 常用命令
+- 安装依赖：`pnpm install`
+- 本地开发：
+  - 全局：`pnpm dev`（turbo dev）
+  - 控制台：`pnpm dev:gce-console`
+  - H5：`pnpm dev:client-h5`
+  - 文档：`pnpm docs:dev`
+- 构建：`pnpm build`，或指定子项目 `pnpm build:gce-console` / `pnpm build:client-h5`
+- 质量检查：`pnpm lint`、`pnpm typecheck`
+- 测试：`pnpm test`
+- UI 库工具：`pnpm ui:list`、`pnpm ui:add`、`pnpm ui:update`、`pnpm ui:essentials`
+- 文档部署：`pnpm docs:build`、`pnpm docs:preview`、`pnpm docs:deploy`

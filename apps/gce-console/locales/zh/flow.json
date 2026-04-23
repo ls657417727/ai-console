@@ -1,0 +1,1301 @@
+{
+  "addBranch": "添加分支",
+  "addCondition": "添加条件",
+  "addFormItem": "添加表单项",
+  "addNewParameter": "新增参数",
+  "addOption": "添加选项",
+  "addSimilarQuestion": "添加相似问题",
+  "markSimilarQuestion": "标记为相似问题",
+  "allowMultipleSelect": "允许多选",
+  "allowUploadMultipleFiles": "允许多文件上传",
+  "atLeastOneFormItem": "至少添加一个表单项",
+  "basicNodes": "基础节点",
+  "assistant": "助手",
+  "assistantAvatar": "助手头像",
+  "uploadIconFailed": "上传图标失败",
+  "editAssistantTitle": "编辑助手",
+  "assistantIcon": "助手图标",
+  "assistantName": "助手名称",
+  "assistantDesc": "助手描述",
+  "assistantNamePlaceholder": "请输入助手名称",
+  "assistantDescPlaceholder": "请输入助手描述",
+  "workflow": "工作流",
+  "workflowAvatar": "工作流头像",
+  "workflowAvatarRequired": "请上传工作流头像",
+  "assistantAvatarRequired": "请上传助手头像",
+  "build_assistantName": "助手名称",
+  "giveAssistantAName": "请给助手取个名字",
+  "giveWorkflowAName": "请给工作流取个名字",
+  "build_roleAndTasks": "角色与任务",
+  "build_forExample": "例如：你是一个旅行规划助手，帮助用户制定行程。",
+  "name": "名称",
+  "description": "描述",
+  "enterWorkflowDescription": "请输入工作流描述",
+  "maxNameLengthAssistant": "助手名称不能超过50个字符",
+  "maxNameLengthWorkflow": "工作流名称不能超过50个字符",
+  "minDescLengthAssistant": "角色与任务至少20个字符",
+  "build": {
+    "autoReplyContent": "自动回复内容",
+    "builtinWordList": "内置词库",
+    "contentSecurityDesc": "开启后将对内容进行敏感词审查，命中时自动回复。",
+    "contentSecurityR": "内容安全审查",
+    "contentSecuritySettings": "内容安全设置",
+    "customWordList": "自定义词库",
+    "defaultAutoReply": "默认自动回复内容",
+    "enableContentSecurityReview": "开启内容安全审查",
+    "errors": {
+      "autoReplyNotEmpty": "自动回复内容不能为空",
+      "selectAtLeastOneWordType": "至少选择一种词库类型"
+    },
+    "modelReview": "模型审查",
+    "reviewType": "审查类型",
+    "saveSuccess": "保存成功",
+    "searchBaseName": "搜索知识库名称",
+    "selectKnowledgeBase": "选择知识库",
+    "sensitiveWordListMatch": "敏感词库匹配",
+    "sensitiveWordMatch": "敏感词匹配",
+    "txtFile": "TXT 文件",
+    "useNewlineToSeparate": "使用换行分隔",
+    "wordListType": "词库类型",
+    "assistantPortrait": "助手画像",
+    "portraitOptimization": "助手画像优化",
+    "automaticOptimization": "自动优化",
+    "automaticallyConfigurations": "自动为您选择相关配置",
+    "openingRemarks": "开场白",
+    "guidingQuestions": "引导问题",
+    "promptReplaced": "提示词已替换",
+    "guideReplaced": "引导词已替换",
+    "openingReplaced": "开场白已替换",
+    "toolsReplaced": "工具已替换",
+    "allReplaced": "已全部替换",
+    "basicConfiguration": "基础配置",
+    "modelConfiguration": "AI模型配置",
+    "model": "模型",
+    "temperature": "温度",
+    "maxToken": "聊天历史最大token数",
+    "maxTokenTip": "通过此参数对聊天历史记录进行裁剪，控制发送给模型的历史消息数量，避免出现超长错误，因此不可大于模型支持的最大上下文长度",
+    "openingIntroduction": "开场引导",
+    "openingStatement": "开场白",
+    "assistantMessageFormat": "助手将在每次对话开始时发送此信息，支持 Markdown 格式",
+    "maximumPromptLength": "开场白最多为1000个字符",
+    "recommendQuestionsForUsers": "为用户提供推荐问题，引导用户提问，超过3个时将随机选取3个",
+    "enterGuidingQuestions": "请输入引导问题",
+    "knowledge": "知识库",
+    "knowledgeBase": "知识库",
+    "createNewKnowledge": "新建知识库",
+    "refresh": "刷新",
+    "abilities": "能力",
+    "tools": "工具",
+    "interactionSettings": "交互设置",
+    "deepThinking": "深度思考开关",
+    "deepThinkingTip": "开启时，对话输出会显示思考过程；关闭时不显示思考过程。",
+    "webSearch": "联网搜索",
+    "webSearchTip": "开启时可在回答时检索互联网公开信息；关闭时不进行联网检索。",
+    "fileUpload": "上传文件",
+    "fileUploadTip": "开启时显示上传文件按钮并支持上传；关闭时不显示上传文件按钮。",
+    "multiTurn": "支持多轮对话",
+    "multiTurnTip": "开启时对话可持续多轮进行；关闭时每轮对话结束后不继续上下文。",
+    "voiceInput": "支持语音输入",
+    "voiceInputTip": "开启时显示语音输入按钮并支持语音输入；关闭时不显示语音输入按钮。",
+    "interactionOn": "开",
+    "interactionOff": "关",
+    "debugPreview": "调试预览",
+    "retry": "重试",
+    "use": "使用",
+    "useAll": "全部使用"
+  },
+  "databaseConfig": {
+    "title": "配置数据库",
+    "configure": "配置数据库",
+    "database": "数据库",
+    "table": "数据表",
+    "view": "视图",
+    "allSources": "全部来源",
+    "localDatabase": "本地数据库",
+    "directDataSource": "数据源直连",
+    "searchPlaceholder": "请输入",
+    "selectTable": "数据库选择",
+    "selectDatabaseFirst": "请选择数据库",
+    "added": "已添加",
+    "notAdded": "未添加",
+    "selectedTableCount": "已选 {{count}} 张表",
+    "selectedTableTotal": "已选 {{count}} 张表",
+    "noSelectedTable": "未选择数据表",
+    "selectTableHint": "请点击右侧加号选择数据表",
+    "tableId": "表ID",
+    "databaseId": "库ID",
+    "idPrefix": "ID",
+    "unknownDatabase": "未识别数据库"
+  },
+  "buildPage": {
+    "title": "智能体开发",
+    "createAgent": "创建智能体",
+    "createNow": "立即创建",
+    "createSuccess": "创建成功",
+    "online": "已上线",
+    "updatedAt": "更新于 {{time}}",
+    "experienceNow": "立即体验",
+    "freeCopy": "免费复制",
+    "collect": "收藏",
+    "collected": "已收藏",
+    "collectSuccess": "收藏成功",
+    "cancelCollect": "取消收藏",
+    "uncollectSuccess": "取消收藏成功",
+    "deleteConfirm": "确定删除智能体“{{name}}”吗？删除后无法恢复。",
+    "deleteConfirmTip": "删除后不能恢复，请谨慎操作。如确认删除，请在下方输入应用名称（{{name}}）。",
+    "deleteInputLabel": "应用名称",
+    "deleteInputPlaceholder": "请输入应用名称",
+    "deleteInputRequired": "请输入应用名称",
+    "deleteInputMismatch": "应用名称不匹配，请重新输入",
+    "missingAgentId": "缺少智能体ID",
+    "selectSpaceFirst": "请先选择空间",
+    "copySuccessTitle": "复制成功",
+    "copySuccessDesc": "智能体广场并不会马上新增这个应用，但当前空间/智能体开发中会新增一个同样的智能体，名称默认为被复制的名称+副本+时间后缀。",
+    "copyNotAllowed": "该智能体不支持复制",
+    "loadMore": "下滑加载更多",
+    "noMoreApps": "没有更多应用了",
+    "promptCreateTitle": "提示词创建助手",
+    "promptCreateDesc": "构建智能体的提示词、模型和指令",
+    "assistantName": "助手名称",
+    "assistantNamePlaceholder": "请输入助手名称",
+    "prompt": "提示词",
+    "promptPlaceholder": "请输入提示词",
+    "assistantIcon": "助手图标",
+    "quickCreateTitle": "一句话创建助手",
+    "quickCreateDesc": "输入一句话描述，让系统自动创建助手",
+    "assistantDesc": "助手描述",
+    "assistantDescPlaceholder": "请输入描述",
+    "workflowCreateTitle": "创建工作流智能体",
+    "workflowCreateDesc": "自定义编排工作流，定义你的业务逻辑！",
+    "agentName": "智能体名称",
+    "agentNamePlaceholder": "请输入智能体名称",
+    "agentDesc": "智能体描述",
+    "agentDescPlaceholder": "请输入智能体描述",
+    "agentIcon": "智能体图标",
+    "flowType": {
+      "skill": "技能",
+      "workflow": "工作流",
+      "assistant": "助手",
+      "unknown": "未知类型"
+    },
+    "status": {
+      "draft": "草稿",
+      "online": "已发布",
+      "unreleased": "未发布",
+      "modified": "已发布有修改",
+      "offline": "已下架"
+    },
+    "sortBy": {
+      "createdTime": "创建时间",
+      "updatedTime": "更新时间"
+    },
+    "search": {
+      "name": "智能体名称",
+      "type": "智能体类型",
+      "allowCopy": "是否允许复制",
+      "allowCopyYes": "允许复制",
+      "allowCopyNo": "不允许复制",
+      "status": "发布状态",
+      "sort": "排序"
+    },
+    "createMethods": {
+      "quick": {
+        "title": "一句话创建",
+        "desc": "一句话创建智能体"
+      },
+      "prompt": {
+        "title": "提示词创建（助手）",
+        "desc": "构建智能体的提示词、模型和指令"
+      },
+      "workflow": {
+        "title": "工作流创建",
+        "desc": "通过画布自定义编排工作流"
+      },
+      "template": {
+        "title": "按模板创建",
+        "desc": "选择已有智能体模板，快速复制创建"
+      }
+    }
+  },
+  "agentSquare": {
+    "title": "智能体广场",
+    "subtitle": "精选智能体应用，快速构建你的专属助手。",
+    "unsupportedType": "暂不支持的智能体类型",
+    "loadDataFailed": "获取应用数据失败",
+    "loadInfoFailed": "获取应用信息失败",
+    "appInfoLoadFailed": "应用信息获取失败",
+    "missingUserInfo": "未登录或用户信息缺失",
+    "missingFlowData": "工作流数据为空或未登录",
+    "appInfoTitle": "应用信息",
+    "appDataTitle": "应用数据",
+    "creator": "创建者：{{name}}",
+    "updatedTime": "更新时间：{{time}}",
+    "currentVersion": "当前版本：{{version}}",
+    "interactionCount": "互动次数",
+    "copyCount": "复制次数",
+    "collectCount": "收藏次数"
+  },
+  "assistantOrchestration": "助手编排",
+  "assistantModelRequired": "模型不能为空",
+  "assistantMaxTokenInvalid": "最大 Token 数必须在有效范围内",
+  "assistantGuideQuestionTooLong": "引导问题长度不能超过 50 个字符",
+  "assistantGuideWordTooLong": "开场白长度不能超过 1000 个字符",
+  "saveSuccess": "保存成功",
+  "saveFailed": "保存失败",
+  "update": "更新",
+  "saving": "保存中...",
+  "detailLoadFailed": "加载失败，请重试",
+  "retryLoad": "重试加载",
+  "onlineFailed": "上线失败",
+  "offlineFailed": "下线失败",
+  "onlineSuccess": "上线成功",
+  "offlineSuccess": "已下线",
+  "assistantIdInvalid": "助手ID无效",
+  "assistantConfig": "助手配置",
+  "assistantOnlineEditWarning": "助手已上线，修改前请先下线",
+  "assistantUnsavedChangesConfirm": "您有未保存的更改，确定要离开吗？",
+  "exitWithoutSave": "不保存直接退出",
+  "cancel": "取消",
+  "cannotBeEmpty": "{{label}}不能为空",
+  "categoryExample": "例如“保险类别”",
+  "changesSaved": "变更已保存",
+  "exportDialogSubtitle": "将技能导出为 JSON 文件。",
+  "settingsDialogSubtitle": "编辑项目详情。",
+  "codeDialogSubtitle": "导出您的技能，以便与此代码一起使用。",
+  "chatFormDialogSubtitle": "设置提示模板中定义的输入变量。与代理和链互动",
+  "editDialogSubtitle": "调整组件的配置。定义画布视图的参数可见性。完成后请记得保存。",
+  "codePromptDialogSubtitle": "编辑你的 Python 代码此代码片段接受模块导入和一个函数定义。确保您的函数返回一个字符串。",
+  "promptDialogSubtitle": "创建提示词。提示词可以帮助指导语言模型的行为。",
+  "chatCannotOpenTitle": "不能打开聊天窗",
+  "chatCannotOpenDescription": "这不是聊天技能。",
+  "flowNotBuiltTitle": "技能没有被构建",
+  "flowNotBuiltDescription": "请在聊天前构建技能。",
+  "textDialogSubtitle": "编辑文本",
+  "importDialogSubtitle": "上传 JSON 文件或从可用的社区示例中进行选择。",
+  "exportCodeDialog": "生成代码，将流程集成到外部应用程序中 (打开此页面前请先build技能)。",
+  "chat": {
+    "chatEndMessage": "本轮对话已结束",
+    "clickDownload": "点击下载",
+    "confirm": "确认",
+    "confirmed": "已确认",
+    "createLinkError": "创建链接异常",
+    "fileExceedRemoved": "文件 {{name}} 超过 {{size}}MB，已移除",
+    "fileTypeNotAllowed": "文件：{{name}} 类型不符合要求",
+    "fileParsingShort": "解析中...",
+    "fileUploadFailed": "文件 {{name}} 上传失败",
+    "invalidFileType": "请选择有效文件。只允许使用这些文件类型：{{types}}",
+    "inputPlaceholder": "请输入问题",
+    "networkError": "网络错误",
+    "networkErrorList1": "请检查网络连接",
+    "networkErrorList2": "稍后重试",
+    "networkErrorList3": "如问题持续，请联系管理员",
+    "noFileSelected": "没有选择文件",
+    "attachment": "附件",
+    "uploadAttachment": "上传附件",
+    "uploadAttachmentHint": "点击或将文件拖拽到此处上传",
+    "send": "发送",
+    "uploadCompleted": "完成",
+    "download": "下载",
+    "noConversation": "暂无对话内容",
+    "viewReasoning": "查看思考过程",
+    "stepsTracking": "步骤追踪",
+    "expand": "展开",
+    "collapse": "收起",
+    "noSteps": "暂无步骤数据",
+    "workflowRunning": "工作流执行中...",
+    "serviceError": "服务异常",
+    "invalidFlowType": "暂不支持的智能体类型",
+    "uploadFailed": "附件上传失败，请重试",
+    "reasoned": "已深度思考",
+    "reasoning": "思考中",
+    "resend": "重新发送",
+    "rerun": "重新运行",
+    "sendMessageFailed": "发送消息失败",
+    "recommendationQuestions": "推荐问题",
+    "roundOver": "本轮对话结束",
+    "runNewWorkflow": "运行新工作流",
+    "search": "搜索",
+    "searchLabels": "搜索标签",
+    "sensitiveAuthAuthorizedTag": "敏感信息已授权",
+    "sensitiveAuthCancelAuthorization": "取消授权",
+    "sensitiveAuthConfirmAction": "去授权",
+    "sensitiveAuthConfirmCancel": "取消",
+    "sensitiveAuthConfirmDescription": "当前返回内容包含敏感信息，需完成授权后才可继续查看。",
+    "sensitiveAuthConfirmTitle": "敏感信息授权",
+    "sensitiveAuthPollingText": "正在等待授权结果...",
+    "sensitiveAuthQrAlt": "敏感信息授权二维码",
+    "sensitiveAuthQrDescription": "请使用移动端扫码完成敏感信息授权。",
+    "sensitiveAuthQrLoading": "二维码生成中...",
+    "sensitiveAuthQrTitle": "扫码授权",
+    "sensitiveAuthQrUnavailable": "二维码暂不可用，请稍后重试或取消授权。",
+    "sensitiveAuthRequestFailedDescription": "获取授权二维码失败，请稍后重试。",
+    "sensitiveAuthRequestFailedTitle": "授权请求失败",
+    "sensitiveAuthSuccessDescription": "当前会话敏感信息授权成功",
+    "sensitiveAuthSuccessTitle": "授权成功",
+    "stop": "停止",
+    "timeFormat": "MM 月 dd 日 HH:mm",
+    "uploadingShort": "上传中"
+  },
+  "chatChart": {
+    "download": "下载",
+    "fileName": "聊天图表",
+    "tabs": {
+      "chart": "Chart",
+      "sql": "SQL",
+      "data": "Data"
+    },
+    "views": {
+      "bar": "柱状图",
+      "line": "折线图",
+      "pie": "饼图"
+    }
+  },
+  "chatRecords": "条聊天记录",
+  "chooseInteraction": "选择型交互",
+  "chooseInteractionTooltip": "用户从选项中选择",
+  "conditionBranchCannotBeEmpty": "条件分支不能为空",
+  "confirm": "确定",
+  "confirmImport": "确认导入该流程？当前流程将被覆盖。",
+  "invalidJsonFile": "该文件无法识别，请导入正确的JSON文件",
+  "contains": "包含",
+  "copySuccess": "复制成功",
+  "copy": "复制",
+  "create": "创建",
+  "edit": "编辑",
+  "currentVersion": "当前版本 {{versionName}}",
+  "currentVersionLaunched": "当前版本已上线",
+  "dataType": "数据类型",
+  "dbAddress": "数据库地址",
+  "dbAddressRequired": "数据库地址不能为空",
+  "dbAddressTooLong": "数据库地址不能超过200个字符",
+  "dbName": "数据库名称",
+  "dbNameRequired": "数据库名称不能为空",
+  "dbNameTooLong": "数据库名称不能超过100个字符",
+  "dbPassword": "数据库密码",
+  "dbPasswordRequired": "数据库密码不能为空",
+  "dbType": "数据库类型",
+  "dbTypeRequired": "数据库类型不能为空",
+  "dbUsername": "数据库用户名",
+  "dbUsernameRequired": "数据库用户名不能为空",
+  "dbUsernameTooLong": "数据库用户名不能超过100个字符",
+  "defaultWorkflowData": "工作流数据",
+  "delete": "删除",
+  "deleteSuccess": "删除成功",
+  "noData": "暂无数据",
+  "loading": "加载中...",
+  "noTools": "暂无工具",
+  "displayName": "展示名称",
+  "displayNameRequired": "展示名称不能为空",
+  "displayNameTooLong": "展示名称不能超过50个字符",
+  "displayNameTooltip": "用于界面展示",
+  "documentKnowledgeBase": "文档知识库",
+  "dontSave": "不保存",
+  "dontSaveAndSwitch": "不保存并切换",
+  "dropdown": "下拉选择",
+  "duplicateOptionError": "选项已存在",
+  "downloadFullContent": "下载完整内容",
+  "editFormItem": "编辑表单项",
+  "editReportTemplate": "编辑报告模板",
+  "else": "否则",
+  "emptyOptionError": "选项不能为空",
+  "endsWith": "以...结尾",
+  "enterVariableName": "请输入变量名",
+  "equals": "等于",
+  "exportWorkflow": "导出工作流",
+  "externalRelease": "对外发布",
+  "file": "文件",
+  "fileContentMaxLength": "文件内容最大长度",
+  "fileContentVarName": "文件内容变量名",
+  "fileContentVarTip": "用于保存文件内容的变量名",
+  "filePathVarName": "文件路径变量名",
+  "filePathVarTip": "用于保存文件路径的变量名",
+  "fileTypeAll": "全部类型",
+  "fileTypeDocument": "文档",
+  "fileTypeDocumentDetail": "文档（pdf、txt、md、html、xls、xlsx、doc、docx、ppt、pptx）",
+  "fileTypeImage": "图片",
+  "fileTypeImageDetail": "图片（png、jpg、jpeg、bmp）",
+  "flow": {
+    "noNewNotifications": "暂无新通知",
+    "notification": "通知",
+    "unsavedChangesConfirmation": "当前有未保存的更改，确定离开吗？"
+  },
+  "formType": "表单类型",
+  "goOnline": "上线",
+  "hasBeenLaunched": "已上线",
+  "hasBeenOffline": "已下线",
+  "if": "如果",
+  "importWorkflow": "导入工作流",
+  "input": "输入",
+  "inputInteraction": "输入型交互",
+  "inputInteractionTooltip": "用户输入内容",
+  "inputOptionPlaceholder": "请输入选项展示文本",
+  "inputRegexPlaceholder": "请输入正则表达式",
+  "inputValuePlaceholder": "请输入比较值",
+  "inserVar": "插入变量",
+  "isEmpty": "为空",
+  "isNotEmpty": "不为空",
+  "isRequired": "必填",
+  "leaveAndSave": "保存并离开",
+  "lengthOptionError": "选项长度不能超过50个字符",
+  "lib": {
+    "fileData": "文件数据",
+    "qaData": "问答数据"
+  },
+  "maxOptionsError": "最多可添加30个选项",
+  "maxLength50": "最大50个字符",
+  "missingEndNode": "流程缺少结束节点",
+  "nameExample": "例如“姓名”",
+  "notePlaceholder": "留下您的想法～",
+  "noInteraction": "无交互",
+  "nodeErrorMessage": "节点 {{nodeName}} 的变量 {{varNameCn}} 不存在",
+  "notContains": "不包含",
+  "notEquals": "不等于",
+  "onlineVersionMessage": "当前版本已上线，请保存为新版本后再修改",
+  "options": "选项",
+  "optionsCannotBeEmpty": "选项不可为空",
+  "optionsRequired": "请添加选项",
+  "parallelInputOutputNodes": "存在并行输入/输出节点",
+  "parameterName": "参数名",
+  "pleaseLinkStartNode": "请连接开始节点",
+  "processOrchestration": "流程编排",
+  "publish": "发布",
+  "publishToTags": "发布到标签页",
+  "selectTags": "选择标签",
+  "prompt": "提示",
+  "requestFailedRetry": "请求失败，请稍后重试",
+  "recent": "最近",
+  "reference": "引用",
+  "regex": "正则",
+  "retrievalResult": "检索结果",
+  "retrievalResultLength": "检索结果长度",
+  "retrievalResultLengthTip": "通过此参数控制最终传给模型的知识库检索结果文本长度，超过模型支持的最大上下文长度可能会导致报错。",
+  "retrievalResultTooLong": "检索结果过长,请下载后查看",
+  "report": {
+    "fileRequired": "请上传文件",
+    "importButton": "导入模板",
+    "newButton": "新建模板",
+    "reportDescription": "用于生成报告的模板文件",
+    "reportTemplate": "报告模板",
+    "requiredField": "{{label}}为必填项",
+    "start": "开始"
+  },
+  "required": "必填",
+  "rerankModel": "重排模型",
+  "run": "运行",
+  "runError": "运行异常",
+  "runFailed": "运行失败",
+  "runNode": "运行节点",
+  "runResults": "运行结果",
+  "runSuccess": "运行成功",
+  "runLogUsed": "已使用",
+  "runLogUsing": "正在使用",
+  "runLogCalledFlow": "已调用工作流",
+  "runLogCallingFlow": "正在调用工作流",
+  "runLogToolMissing": "工具信息不可用",
+  "runLogSearchedKnowledge": "已搜索知识库",
+  "runLogSearchingKnowledge": "正在搜索知识库",
+  "runLogDone": "完成",
+  "runLogThinking": "思考中",
+  "runLogQueryLabel": "查询内容：",
+  "runLogInputLabel": "输入",
+  "runLogOutputLabel": "输出",
+  "running": "运行中",
+  "runningNode": "正在运行节点：{{nodeName}}",
+  "save": "保存",
+  "saveAsNewVersion": "保存为新版本",
+  "selectCondition": "请选择条件",
+  "selectDbType": "请选择数据库类型",
+  "selectModel": "选择一个模型",
+  "selectPlaceholder": "请选择",
+  "selectRerankModel": "请选择重排模型",
+  "selectSpaceFirst": "请先选择空间",
+  "selectTool": "选择工具",
+  "select": "选择",
+  "selected": "已选择",
+  "selectType": "请选择类型",
+  "selectVariable": "请选择变量",
+  "singleNodeRun": "单节点运行",
+  "skills": {
+    "createdBy": "创建人",
+    "deleteOrNot": "是否删除",
+    "offline": "已下线",
+    "online": "已上线",
+    "saveSuccessful": "保存成功",
+    "saveVersion": "另存为新版本",
+    "supportVersions": "支持多版本管理",
+    "version": "版本"
+  },
+  "startsWith": "以...开头",
+  "storeFilesSentInCurrentSession": "存储当前会话上传的文件",
+  "switchToVersion": "已切换到版本 {{versionName}}",
+  "previewVersion": "已预览版本 {{versionName}}",
+  "previewActionDisabledTip": "预览态不可执行该操作，请先切换为当前版本",
+  "confirmSwitchOnlineVersion": "当前工作流已上线，确认切换到版本 {{versionName}} 吗？",
+  "switchCurrentVersion": "切换为当前版本",
+  "tagUpdateNoSpace": "未选择空间，无法更新标签。",
+  "tagUpdateInvalidResourceId": "资源ID无效，无法更新标签。",
+  "tagUpdateUnsupportedResourceType": "资源类型不支持标签更新。",
+  "system": {
+    "searchUser": "搜索用户",
+    "selectUser": "选择用户"
+  },
+  "tag": {
+    "addLabel": "添加标签",
+    "recommendSceneTags": "推荐场景标签",
+    "confirmDeleteLabel": "确认删除标签“{{label}}”吗？",
+    "labelMaxLength": "标签长度不能超过10个字符"
+  },
+  "takeOffline": "下线",
+  "tempKnowledgeBaseName": "临时知识库名称",
+  "tempKnowledgeBaseNameTip": "用于存储临时会话文件",
+  "temporarySessionFiles": "临时会话文件",
+  "temporaryKbNoSingleDebug": "临时知识库不支持单节点调试",
+  "textInput": "文本输入",
+  "toolNodes": "工具节点",
+  "queryNodes": "问数节点",
+  "queryOperators": "问数算子",
+  "queryNodeSectionInput": "输入",
+  "queryNodeSectionParameter": "参数",
+  "queryNodeSectionOutput": "输出",
+  "searchQueryNodes": "搜索节点",
+  "dbgptOperators": "算子节点",
+  "dbgptResources": "资源节点",
+  "dbgpt_category_trigger": "触发器",
+  "dbgpt_category_sender": "发送器",
+  "dbgpt_category_llm": "大模型",
+  "dbgpt_category_prompt_builder": "Prompt构建",
+  "dbgpt_category_conversion": "转换",
+  "dbgpt_category_output_parser": "输出解析",
+  "dbgpt_category_common": "通用",
+  "dbgpt_category_agent": "智能体",
+  "dbgpt_category_rag": "检索增强",
+  "dbgpt_category_database": "数据库",
+  "dbgpt_category_type_converter": "类型转换",
+  "dbgpt_category_code": "代码",
+  "dbgpt_category_llm_client": "模型客户端",
+  "dbgpt_category_prompt": "提示词",
+  "dbgpt_category_embeddings": "向量化",
+  "dbgpt_category_vector_store": "向量存储",
+  "dbgpt_category_knowledge_graph": "知识图谱",
+  "dbgpt_category_http_body": "HTTP Body",
+  "dbgpt_category_storage": "存储",
+  "dbgpt_category_serializer": "序列化",
+  "dbgpt_category_full_text": "全文检索",
+  "dbgpt_category_example": "Example",
+  "type": "类型",
+  "unconnectedConditionNode": "条件节点 {{nodeName}} 存在未连接的分支",
+  "unconnectedNodes": "存在未连接的节点",
+  "unnamedCategory": "未命名分类",
+  "unsavedChangesMessage": "检测到未保存的更改，是否保存？",
+  "discardChangesAndPreview": "检测到未保存的更改，切换预览将丢弃这些更改，是否继续？",
+  "updateSuccess": "修改成功",
+  "uploadExample": "例如“请上传去年财报”",
+  "uploadFileTypes": "允许上传的文件类型",
+  "uploadImageFile": "上传图片变量名",
+  "uploadImageFileTip": "用于保存上传图片的变量名",
+  "userInputLabel": "用户输入内容",
+  "userInputPlaceholder": "请输入内容",
+  "value": "值",
+  "variableName": "变量名",
+  "variableNameCannotBeEmpty": "变量名不能为空",
+  "variableNameCannotStartWithNumber": "变量名不能以数字开头",
+  "variableNameDuplicate": "变量名重复",
+  "variableNameAllowedChars": "变量名称只能包含英文字符、数字和下划线",
+  "variableNameExists": "变量名已存在",
+  "variableNameInvalid": "变量名不合法",
+  "variableNameRequired": "变量名不能为空",
+  "variableNameTooLong": "变量名不能超过50个字符",
+  "variableNameTooltip": "用于引用该字段的变量名",
+  "viewLogs": "查看日志",
+  "workflowPreview": "工作流预览",
+  "analysisStatistics": "分析统计",
+  "last7Days": "近7天",
+  "last30Days": "近30天",
+  "last90Days": "近90天",
+  "allChannels": "全部渠道",
+  "webChannel": "网页",
+  "apiChannel": "API",
+  "totalUsers": "用户总数",
+  "newUsers": "新增用户",
+  "sessionCount": "会话数",
+  "avgSessionCount": "平均会话数",
+  "tokenOutputSpeed": "Token输出速度",
+  "tokenConsumption": "Token消耗",
+  "userGrowthTrend": "用户增长趋势",
+  "activeUserAnalysis": "活跃用户分析",
+  "sessionDistribution": "会话次数分布",
+  "avgSessionDistribution": "平均会话次数分布",
+  "tokenUsageTrend": "Token使用趋势",
+  "tokenOutputSpeedTrend": "Token 输出速度",
+  "dbgpt": {
+    "section": {
+      "input": "输入",
+      "output": "输出",
+      "parameter": "参数配置"
+    },
+    "node": {
+      "dbgpt_trigger_http": {
+        "name": "通用HTTP触发器",
+        "desc": "通过 HTTP 请求触发 AWEL 工作流，支持 LLM 通用请求格式。"
+      },
+      "dbgpt_trigger_request": {
+        "name": "请求触发器",
+        "desc": "接收通用 HTTP 请求并触发下游处理。"
+      },
+      "dbgpt_llm": {
+        "name": "LLM算子",
+        "desc": "调用大语言模型进行推理，输出完整结果。"
+      },
+      "dbgpt_llm_streaming": {
+        "name": "流式LLM算子",
+        "desc": "调用大语言模型进行推理，以流式方式输出结果。"
+      },
+      "dbgpt_llm_branch": {
+        "name": "LLM分支算子",
+        "desc": "根据条件将 LLM 请求路由到不同的下游分支。"
+      },
+      "dbgpt_llm_branch_join": {
+        "name": "LLM分支汇合算子",
+        "desc": "将多个 LLM 分支结果合并为单一输出。"
+      },
+      "dbgpt_agent": {
+        "name": "Agent算子",
+        "desc": "AWEL 智能体算子，支持工具调用和自主任务规划。"
+      },
+      "dbgpt_agent_branch": {
+        "name": "Agent分支算子",
+        "desc": "根据Agent输出条件进行分支路由。"
+      },
+      "dbgpt_agent_branch_join": {
+        "name": "Agent分支汇合算子",
+        "desc": "将多个Agent分支结果合并为单一输出。"
+      },
+      "dbgpt_rag_knowledge": {
+        "name": "知识库检索算子",
+        "desc": "从知识库空间中检索与查询相关的文档片段。"
+      },
+      "dbgpt_rag_retrieval": {
+        "name": "知识检索算子",
+        "desc": "从知识空间中检索相关文档并按阈值过滤。"
+      },
+      "dbgpt_rag_embedding": {
+        "name": "向量检索算子",
+        "desc": "基于向量相似度从向量存储中检索相关文档。"
+      },
+      "dbgpt_rag_rewrite": {
+        "name": "查询重写算子",
+        "desc": "使用 LLM 对用户查询进行改写，提升检索效果。"
+      },
+      "dbgpt_rag_summary": {
+        "name": "摘要算子",
+        "desc": "对文档内容生成摘要。"
+      },
+      "dbgpt_rag_chunk": {
+        "name": "分块管理算子",
+        "desc": "对文档进行分块处理，控制块大小和重叠。"
+      },
+      "dbgpt_db_retriever": {
+        "name": "数据源检索算子",
+        "desc": "从数据源中检索表结构和元数据信息。"
+      },
+      "dbgpt_db_executor": {
+        "name": "数据源执行算子",
+        "desc": "执行 SQL 查询并返回结果。"
+      },
+      "dbgpt_db_dashboard": {
+        "name": "仪表板算子",
+        "desc": "根据用户查询生成数据可视化仪表板。"
+      },
+      "dbgpt_db_structured": {
+        "name": "结构化查询算子",
+        "desc": "对结构化数据源执行查询操作。"
+      },
+      "dbgpt_db_report": {
+        "name": "报表分析算子",
+        "desc": "对数据查询结果进行报表分析和可视化。"
+      },
+      "dbgpt_code": {
+        "name": "代码算子",
+        "desc": "执行自定义 Python 代码，支持输入输出变量映射。"
+      },
+      "dbgpt_code_map": {
+        "name": "代码映射算子",
+        "desc": "通过自定义代码对数据进行一对一映射转换。"
+      },
+      "dbgpt_common_prompt": {
+        "name": "提示词构建算子",
+        "desc": "根据模板和变量构建完整的提示词。"
+      },
+      "dbgpt_common_merge": {
+        "name": "字符串合并算子",
+        "desc": "将多个字符串字段合并为一个字典对象。"
+      },
+      "dbgpt_common_input_parse": {
+        "name": "用户输入解析算子",
+        "desc": "解析用户原始输入，提取结构化信息。"
+      },
+      "dbgpt_conv_composer": {
+        "name": "会话组装算子",
+        "desc": "将系统提示词、历史记录和用户消息组装为完整的对话上下文。"
+      },
+      "dbgpt_conv_history": {
+        "name": "历史记录加载算子",
+        "desc": "从存储中加载聊天历史记录。"
+      },
+      "dbgpt_history_prompt_builder": {
+        "name": "历史记录提示词构建算子",
+        "desc": "将聊天历史记录与当前提示词字典组装为完整的格式化消息列表。"
+      },
+      "dbgpt_knowledge_space_prompt_builder": {
+        "name": "知识空间提示词构建算子",
+        "desc": "融合用户输入、相关上下文和历史记录，构建知识增强的提示词。"
+      },
+      "dbgpt_string_branch_join": {
+        "name": "字符串分支汇合算子",
+        "desc": "将两个字符串分支（流式/非流式）汇合为单一字符串输出。"
+      },
+      "dbgpt_merged_request_builder": {
+        "name": "合并请求构建算子",
+        "desc": "将模型请求与消息列表合并为统一的输出值。"
+      },
+      "dbgpt_merge_string_to_dict": {
+        "name": "字符串合并转字典算子",
+        "desc": "将两个字符串字段合并为一个字典对象。"
+      },
+      "dbgpt_code_dict_req": {
+        "name": "代码字典转模型请求算子",
+        "desc": "将代码节点输出的字典结果转换为模型请求。"
+      },
+      "dbgpt_common_join": {
+        "name": "通用拼接算子",
+        "desc": "将输入内容按指定分隔符拼接为单个字符串。"
+      },
+      "dbgpt_parser_streaming": {
+        "name": "流式输出算子",
+        "desc": "解析和格式化 LLM 的流式输出。"
+      },
+      "dbgpt_parser_sql": {
+        "name": "SQL输出解析算子",
+        "desc": "解析 LLM 生成的 SQL 语句并格式化输出。"
+      },
+      "dbgpt_parser_sql_list": {
+        "name": "SQL列表解析算子",
+        "desc": "解析多条 SQL 输出并格式化结果。"
+      },
+      "dbgpt_example_tags": {
+        "name": "标签示例算子",
+        "desc": "示例节点，用于为输出附加标签。"
+      },
+      "dbgpt_sender_http": {
+        "name": "HTTP发送算子",
+        "desc": "将数据通过 HTTP 请求发送到外部目标。"
+      },
+      "dbgpt_tc_str_int": {
+        "name": "字符串转整数",
+        "desc": "将字符串类型转换为整数类型。"
+      },
+      "dbgpt_tc_str_float": {
+        "name": "字符串转浮点",
+        "desc": "将字符串类型转换为浮点类型。"
+      },
+      "dbgpt_tc_str_bool": {
+        "name": "字符串转布尔",
+        "desc": "将字符串类型转换为布尔类型。"
+      },
+      "dbgpt_tc_int_str": {
+        "name": "整数转字符串",
+        "desc": "将整数类型转换为字符串类型。"
+      },
+      "dbgpt_tc_float_str": {
+        "name": "浮点转字符串",
+        "desc": "将浮点类型转换为字符串类型。"
+      },
+      "dbgpt_tc_bool_str": {
+        "name": "布尔转字符串",
+        "desc": "将布尔类型转换为字符串类型。"
+      },
+      "dbgpt_tc_output_dict": {
+        "name": "模型输出转字典",
+        "desc": "将模型输出对象转换为字典格式。"
+      },
+      "dbgpt_res_llm_openai": {
+        "name": "OpenAI LLM",
+        "desc": "OpenAI GPT 系列模型客户端。"
+      },
+      "dbgpt_res_llm_claude": {
+        "name": "Claude LLM",
+        "desc": "Anthropic Claude 系列模型客户端。"
+      },
+      "dbgpt_res_llm_deepseek": {
+        "name": "Deepseek LLM",
+        "desc": "Deepseek 系列模型客户端。"
+      },
+      "dbgpt_res_llm_tongyi": {
+        "name": "通义千问 LLM",
+        "desc": "阿里通义千问模型客户端。"
+      },
+      "dbgpt_res_llm_zhipu": {
+        "name": "智谱 LLM",
+        "desc": "智谱 GLM 系列模型客户端。"
+      },
+      "dbgpt_res_llm_ollama": {
+        "name": "Ollama LLM",
+        "desc": "本地 Ollama 模型客户端。"
+      },
+      "dbgpt_res_db_mysql": {
+        "name": "MySQL",
+        "desc": "MySQL 数据库连接资源。"
+      },
+      "dbgpt_res_db_pg": {
+        "name": "PostgreSQL",
+        "desc": "PostgreSQL 数据库连接资源。"
+      },
+      "dbgpt_res_db_sqlite": {
+        "name": "SQLite",
+        "desc": "SQLite 数据库文件连接资源。"
+      },
+      "dbgpt_res_db_clickhouse": {
+        "name": "ClickHouse",
+        "desc": "ClickHouse 数据库连接资源。"
+      },
+      "dbgpt_res_db_oracle": {
+        "name": "Oracle",
+        "desc": "Oracle 数据库连接资源。"
+      },
+      "dbgpt_res_db_mssql": {
+        "name": "MSSQL",
+        "desc": "Microsoft SQL Server 连接资源。"
+      },
+      "dbgpt_res_db_duckdb": {
+        "name": "DuckDB",
+        "desc": "DuckDB 嵌入式数据库连接资源。"
+      },
+      "dbgpt_res_db_oceanbase": {
+        "name": "OceanBase",
+        "desc": "OceanBase 数据库连接资源。"
+      },
+      "dbgpt_res_db_gaussdb": {
+        "name": "GaussDB",
+        "desc": "GaussDB 数据库连接资源。"
+      },
+      "dbgpt_res_db_opengauss": {
+        "name": "openGauss",
+        "desc": "openGauss 数据库连接资源。"
+      },
+      "dbgpt_res_db_vertica": {
+        "name": "Vertica",
+        "desc": "Vertica 数据库连接资源。"
+      },
+      "dbgpt_res_db_starrocks": {
+        "name": "StarRocks",
+        "desc": "StarRocks 数据库连接资源。"
+      },
+      "dbgpt_res_db_spark": {
+        "name": "Spark",
+        "desc": "Spark SQL 连接资源。"
+      },
+      "dbgpt_res_db_doris": {
+        "name": "Doris",
+        "desc": "Doris 数据库连接资源。"
+      },
+      "dbgpt_res_db_hive": {
+        "name": "Hive",
+        "desc": "Hive 数据仓库连接资源。"
+      },
+      "dbgpt_res_db_tugraph": {
+        "name": "TuGraph",
+        "desc": "TuGraph 图数据库连接资源。"
+      },
+      "dbgpt_res_db_neo4j": {
+        "name": "Neo4j",
+        "desc": "Neo4j 图数据库连接资源。"
+      },
+      "dbgpt_res_prompt_tpl": {
+        "name": "ChatPromptTemplate",
+        "desc": "可复用的聊天提示词模板资源。"
+      },
+      "dbgpt_res_embed_hf": {
+        "name": "HuggingFace Embeddings",
+        "desc": "HuggingFace 文本向量化模型。"
+      },
+      "dbgpt_res_embed_openai": {
+        "name": "OpenAI Embeddings",
+        "desc": "OpenAI 文本向量化模型。"
+      },
+      "dbgpt_res_embed_ollama": {
+        "name": "Ollama Embeddings",
+        "desc": "本地 Ollama 向量化模型。"
+      },
+      "dbgpt_res_vs_chroma": {
+        "name": "Chroma",
+        "desc": "Chroma 向量数据库。"
+      },
+      "dbgpt_res_vs_milvus": {
+        "name": "Milvus",
+        "desc": "Milvus 向量数据库。"
+      },
+      "dbgpt_res_vs_weaviate": {
+        "name": "Weaviate",
+        "desc": "Weaviate 向量数据库。"
+      },
+      "dbgpt_res_vs_pgvector": {
+        "name": "PGVector",
+        "desc": "PostgreSQL pgvector 扩展。"
+      },
+      "dbgpt_res_vs_es": {
+        "name": "Elasticsearch",
+        "desc": "Elasticsearch 向量存储。"
+      },
+      "dbgpt_res_kg_tugraph": {
+        "name": "TuGraph",
+        "desc": "TuGraph 知识图谱存储。"
+      },
+      "dbgpt_res_kg_neo4j": {
+        "name": "Neo4j",
+        "desc": "Neo4j 图数据库。"
+      },
+      "dbgpt_res_agent_awel": {
+        "name": "AWEL Agent",
+        "desc": "可在 AWEL 工作流中使用的 Agent 资源配置。"
+      },
+      "dbgpt_res_agent_tool": {
+        "name": "ToolPack",
+        "desc": "Agent 可用的工具包资源。"
+      },
+      "dbgpt_res_rag_splitter": {
+        "name": "文本分割器",
+        "desc": "将文本按指定规则分割为块。"
+      },
+      "dbgpt_res_rag_reranker": {
+        "name": "重排模型",
+        "desc": "对检索结果进行重新排序以提升相关性。"
+      },
+      "dbgpt_res_http_request": {
+        "name": "HTTP请求体",
+        "desc": "定义 HTTP 请求体格式。"
+      },
+      "dbgpt_res_http_response": {
+        "name": "HTTP响应体",
+        "desc": "定义 HTTP 响应体格式。"
+      },
+      "dbgpt_res_storage": {
+        "name": "存储接口",
+        "desc": "通用存储资源接口。"
+      },
+      "dbgpt_res_serializer": {
+        "name": "JSON序列化器",
+        "desc": "JSON 格式序列化/反序列化资源。"
+      },
+      "dbgpt_res_ft": {
+        "name": "全文检索存储",
+        "desc": "全文检索索引存储资源。"
+      },
+      "datasource_retriever": {
+        "name": "数据源检索",
+        "desc": "从数据源中检索表结构和元数据信息，返回给 LLM 的 schema context。"
+      },
+      "db_schema_retriever": {
+        "name": "Schema检索",
+        "desc": "检索数据库 schema 中间态，可直接返回结构化 schema 信息供下游节点消费。"
+      },
+      "db_schema_assembler": {
+        "name": "Schema装配",
+        "desc": "将 schema 中间态装配为可直接给模型消费的上下文。"
+      },
+      "schema_linking": {
+        "name": "Schema Linking",
+        "desc": "将用户查询与数据库 schema 进行关联匹配，输出关联的 schema 信息。"
+      },
+      "sql_executor": {
+        "name": "SQL执行",
+        "desc": "执行 SQL 查询并返回结果集。"
+      },
+      "excel_duckdb_loader": {
+        "name": "Excel解析",
+        "desc": "将上传的 Excel / CSV 文件临时装载到 DuckDB，并输出 schema 与数据集路径。"
+      },
+      "duckdb_sql_executor": {
+        "name": "DuckDB SQL执行",
+        "desc": "对 Excel 临时装载生成的 DuckDB 数据集执行 SQL 查询并返回结果集。"
+      },
+      "output_parser": {
+        "name": "输出解析",
+        "desc": "解析 LLM 输出，提取结构化信息。"
+      },
+      "query_rewrite": {
+        "name": "查询重写",
+        "desc": "使用 LLM 对用户查询进行改写，提升检索效果。"
+      },
+      "rerank": {
+        "name": "重排",
+        "desc": "对检索结果进行重排，提升相关性。"
+      },
+      "intent_detection": {
+        "name": "意图识别",
+        "desc": "识别用户查询的意图。"
+      },
+      "merge_string_to_dict": {
+        "name": "合并转字典",
+        "desc": "将两个字符串输入合并为一个字典对象。"
+      },
+      "string_join": {
+        "name": "字符串拼接",
+        "desc": "将多个字符串用分隔符连接成一个字符串。"
+      },
+      "code_dict_to_model_request": {
+        "name": "代码结果转请求",
+        "desc": "将代码执行结果转换为模型请求格式。"
+      },
+      "chunk_manager": {
+        "name": "分块管理",
+        "desc": "对文档进行分块处理。"
+      },
+      "summary_assembler": {
+        "name": "摘要组装",
+        "desc": "对检索结果进行摘要组装。"
+      },
+      "prompt_builder": {
+        "name": "Prompt组装",
+        "desc": "将变量组装为完整的 prompt。"
+      },
+      "dynamic_prompt_builder": {
+        "name": "动态Prompt组装",
+        "desc": "根据模板和变量动态组装 prompt。"
+      },
+      "history_prompt_builder": {
+        "name": "历史Prompt组装",
+        "desc": "将聊天历史记录与提示词组装为完整的消息列表。"
+      },
+      "request_builder": {
+        "name": "请求构建",
+        "desc": "将输入组装为模型请求。"
+      },
+      "merged_request_builder": {
+        "name": "合并请求构建",
+        "desc": "将多个请求合并为一个模型请求。"
+      },
+      "conversation_composer": {
+        "name": "对话组装",
+        "desc": "将用户消息和历史记录组装为对话上下文。"
+      },
+      "chat_history_prompt_composer": {
+        "name": "历史消息组装",
+        "desc": "将聊天历史与提示词组装为完整的消息列表。"
+      },
+      "pre_chat_history_load": {
+        "name": "预加载历史",
+        "desc": "预加载聊天历史记录。"
+      },
+      "embedding_assembler": {
+        "name": "检索结果装配",
+        "desc": "将检索结果进行装配，输出组装后的上下文。"
+      },
+      "embedding_retriever": {
+        "name": "Embedding检索",
+        "desc": "基于向量检索召回候选内容，并输出文档与上下文。"
+      },
+      "streaming_llm": {
+        "name": "流式大模型",
+        "desc": "以流式方式调用模型，并输出可继续下游消费的结果。"
+      },
+      "openai_streaming_output": {
+        "name": "OpenAI流式输出",
+        "desc": "将上游响应转换为 OpenAI 风格的流式事件输出。"
+      },
+      "common_streaming_output": {
+        "name": "通用流式输出",
+        "desc": "将上游文本或响应转换为通用文本流式事件输出。"
+      },
+      "converter": {
+        "name": "类型转换",
+        "desc": "将输入进行类型转换。"
+      }
+    },
+    "param": {
+      "endpoint": "端点路径",
+      "endpoint_ph": "请输入端点路径",
+      "methods": "请求方法",
+      "streaming_response": "流式响应",
+      "streaming_response_help": "开启后以流式方式返回响应。",
+      "request_body": "请求体",
+      "request_data": "请求数据",
+      "input_value": "输入",
+      "model_request": "模型请求",
+      "input_var_ph": "请选择输入变量",
+      "model_name": "模型名称",
+      "model_name_ph": "请输入模型名称",
+      "temperature": "温度",
+      "max_new_tokens": "最大输出Token",
+      "model_output": "模型输出",
+      "stream_output": "流式输出",
+      "branch_output": "分支输出",
+      "branch_input": "分支输入",
+      "joined_output": "汇合输出",
+      "user_message": "用户消息",
+      "agent_profile": "Agent画像",
+      "agent_profile_ph": "描述Agent的角色和能力",
+      "max_retry": "最大重试次数",
+      "agent_output": "Agent输出",
+      "query": "查询",
+      "query_ph": "请选择查询变量",
+      "space_name": "知识库空间",
+      "space_name_ph": "请输入知识库空间名称",
+      "top_k": "Top K",
+      "top_k_help": "返回最相似的 K 个结果。",
+      "retrieval_result": "检索结果",
+      "score_threshold": "相似度阈值",
+      "original_query": "原始查询",
+      "rewrite_nums": "重写数量",
+      "rewrite_nums_help": "生成的重写查询数量。",
+      "rewritten_queries": "重写查询",
+      "doc_content": "文档内容",
+      "summary": "摘要",
+      "document": "文档",
+      "chunk_size": "块大小",
+      "chunk_overlap": "块重叠",
+      "doc_chunks": "文档块",
+      "schema_info": "Schema信息",
+      "sql_statement": "SQL语句",
+      "query_result": "查询结果",
+      "chart_data": "图表数据",
+      "structured_result": "结构化结果",
+      "data": "数据",
+      "report": "报表",
+      "code_label": "代码",
+      "output_label": "输出",
+      "mapping_code": "映射代码",
+      "mapping_result": "映射结果",
+      "prompt_template": "提示词模板",
+      "prompt_template_ph": "请输入提示词模板，使用 {variable} 引用变量",
+      "full_prompt": "完整提示词",
+      "dict": "字典",
+      "raw_input": "原始输入",
+      "parsed_result": "解析结果",
+      "history_key": "历史记录Key",
+      "keep_start_rounds": "保留起始轮数",
+      "keep_end_rounds": "保留结束轮数",
+      "conversation": "对话上下文",
+      "history": "历史记录",
+      "stream_input": "流式输入",
+      "formatted_output": "格式化输出",
+      "model_output_label": "模型输出",
+      "sql_output": "SQL语句",
+      "send_data": "发送数据",
+      "target_url": "目标URL",
+      "target_url_ph": "请输入目标URL",
+      "response": "响应",
+      "converted_result": "转换结果",
+      "host": "主机",
+      "port": "端口",
+      "database": "数据库",
+      "path": "路径",
+      "username": "用户名",
+      "password": "密码",
+      "db_connection": "数据库连接",
+      "model": "模型",
+      "system_message": "系统消息",
+      "system_message_ph": "系统提示词模板",
+      "human_message": "用户消息模板",
+      "human_message_ph": "用户消息模板，使用 {variable} 引用变量",
+      "collection_name": "集合名称",
+      "collection_name_ph": "请输入集合名称",
+      "agent_name": "Agent名称",
+      "agent_role": "Agent角色",
+      "agent_role_ph": "描述Agent角色",
+      "tool_names": "工具列表",
+      "tool_names_ph": "请输入工具名称",
+      "separator": "分隔符",
+      "reranker_model": "重排模型名称",
+      "reranker_model_ph": "请输入重排模型名称",
+      "content_type": "内容类型",
+      "media_type": "媒体类型",
+      "storage_type": "存储类型",
+      "storage_local": "本地",
+      "storage_remote": "远程",
+      "index_name": "索引名称",
+      "index_name_ph": "请输入索引名称",
+      "joined_string": "合并结果",
+      "sql_list_output": "SQL列表",
+      "code_dict_input": "代码字典",
+      "tags": "标签",
+      "tags_ph": "请输入标签",
+      "tagged_output": "标签输出",
+      "streaming_request": "流式请求",
+      "not_streaming_request": "非流式请求",
+      "not_stream_output": "非流式输出",
+      "request_string_messages": "请求字符串消息",
+      "prompt_input_dict": "提示词输入字典",
+      "formatted_messages": "格式化消息",
+      "user_input": "用户输入",
+      "related_context": "相关上下文",
+      "common_llm_request_body": "通用LLM请求体",
+      "extra_context": "额外上下文",
+      "messages": "消息列表",
+      "first": "第一个",
+      "second": "第二个",
+      "merged_dict": "合并字典",
+      "database_id": "数据库资源",
+      "database_id_help": "选择内部数据库表(space_table)或外部数据库视图(external_view)",
+      "database_id_optional": "数据库资源(可选)",
+      "include_rules": "包含规则",
+      "include_field_description": "包含字段描述",
+      "file_input": "文件输入",
+      "file_input_ph": "请选择 file_path 变量或输入服务器可访问的文件路径",
+      "file_input_help": "优先引用 input 节点回写的 file_path；若填写字面量路径，请确保后端运行环境可访问该文件。",
+      "sheet_names": "Sheet名称",
+      "sheet_names_ph": "可选，留空表示自动解析全部 Sheet",
+      "header_row": "表头行",
+      "max_sheet_count": "最大Sheet数",
+      "max_row_count_per_sheet": "每个Sheet最大行数",
+      "max_column_count": "最大列数",
+      "sampling_rows_for_infer": "类型推断采样行数",
+      "duckdb_path": "DuckDB路径",
+      "sheet_infos": "Sheet信息",
+      "relation_map": "关系映射",
+      "schema_input": "Schema输入",
+      "schema_input_help": "可直接传入上游 schema 条目，不传时可结合数据库资源现场加载。",
+      "sql_input": "SQL输入",
+      "sql_key": "SQL键名",
+      "parser_type": "解析类型",
+      "strict": "严格模式",
+      "schema": "Schema定义",
+      "text_input": "文本输入",
+      "result": "解析结果",
+      "query_input": "查询输入",
+      "context_input": "上下文输入",
+      "rewritten_query": "重写后查询",
+      "candidates_input": "候选输入",
+      "top_n": "返回数量",
+      "reranked_results": "重排结果",
+      "intent": "识别意图",
+      "input": "输入",
+      "human_prompt": "用户提示词",
+      "system_prompt": "系统提示词",
+      "message_templates": "消息模板",
+      "message_templates_ph": "请输入消息模板，使用 {variable} 引用变量",
+      "message_templates_ph_ph": "请输入消息模板，使用 {variable} 引用变量",
+      "history_count": "历史消息数",
+      "request_input": "请求输入",
+      "messages_input": "消息列表输入",
+      "history_input": "历史输入",
+      "knowledge": "知识库",
+      "response_input": "响应输入",
+      "reasoning_input": "推理输入",
+      "assembled_context": "组装上下文",
+      "schema_context": "Schema上下文",
+      "schema_items": "Schema条目",
+      "view_names": "视图名列表",
+      "field_names": "字段名列表",
+      "documents": "文档列表",
+      "top_1": "最优结果",
+      "conversion_type": "转换类型",
+      "max_items": "最大条数",
+      "user_question": "用户问题",
+      "output": "输出",
+      "context": "上下文",
+      "sql_result": "SQL结果",
+      "stream": "流式输出",
+      "database_id_optional_help": "可选数据库资源；若已传入上游 schema，可不再配置。"
+    }
+  }
+}

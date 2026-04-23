@@ -1,0 +1,17 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./packages/sso-utils"
+    },
+    {
+      "path": "./scripts"
+    },
+    {
+      "path": "./apps/gce-console"
+    }
+  ],
+}

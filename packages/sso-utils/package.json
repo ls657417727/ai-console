@@ -1,0 +1,28 @@
+{
+  "name": "@gce/sso-utils",
+  "version": "0.1.0",
+  "description": "Shared SSO utilities for frontend apps",
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./cookies": "./cookies.ts",
+    "./sso-domain": "./sso-domain.ts",
+    "./sso-bridge": "./sso-bridge.ts"
+  },
+  "files": [
+    "index.ts",
+    "cookies.ts",
+    "sso-domain.ts",
+    "sso-bridge.ts"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.2"
+  }
+}

@@ -1,0 +1,5 @@
+- 代码风格：TypeScript + React 函数组件，Hook 模式。
+- 样式：Tailwind class 为主，必要时局部 css 文件。
+- 多语言：使用 i18next，文案 key 放在 `locales`。
+- 质量工具：ESLint + Prettier + TypeScript typecheck。
+- 变更原则：尽量局部改动，避免影响无关业务逻辑。

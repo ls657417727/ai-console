@@ -1,0 +1,24 @@
+.bg-team-space-card {
+  &.bg {
+    background: linear-gradient(90deg, #EFFBFF 0%, #F5F9FF 50%, #DAEAFF 100%);
+  }
+
+  .button-enter {
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+      background: linear-gradient(90deg, #38F 0%, #B168FF 100%);
+
+    &:hover {
+      background: linear-gradient(90deg, #38F 0%, #832be1 100%);
+    }
+  }
+}
+
+.dark {
+  .bg-team-space-card {
+    &.bg {
+      background: linear-gradient(90deg, #0f0f0f 0%, #3a3a3a 50%, #323232 100%);
+      @apply bg-layout;
+    }
+  }
+}

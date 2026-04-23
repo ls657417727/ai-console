@@ -1,0 +1,337 @@
+import { type WorkflowNode, type WorkflowNodeParam } from '../flow'
+import CodeInputItem from './component/CodeInputItem'
+import CodeOutputItem from './component/CodeOutputItem'
+import CodePythonItem from './component/CodePythonItem'
+import ConditionItem from './component/ConditionItem'
+import DatabaseSelectorItem from './component/DatabaseSelectorItem'
+import FileInputItem from './component/FileInputItem'
+import FileTypeSelect from './component/FileTypeSelect'
+import HistoryNumItem from './component/HistoryNumItem'
+import ImagePromptItem from './component/ImagePromptItem'
+import InputFormItem from './component/InputFormItem'
+import InputItem from './component/InputItem'
+import InputListItem from './component/InputListItem'
+import KnowledgeQaSelectItem from './component/KnowledgeQaSelectItem'
+import KnowledgeSelectItem from './component/KnowledgeSelectItem'
+import ModelItem from './component/ModelItem'
+import OutputItem from './component/OutputItem'
+import ReportItem from './component/ReportItem'
+import RetrievalWeightSlider from './component/RetrievalWeightSlider'
+import SelectItem from './component/SelectItem'
+import SliderItem, { SwitchSliderItem } from './component/SliderItem'
+import SqlConfigItem from './component/SqlConfigItem'
+import SwitchItem from './component/SwitchItem'
+import TextAreaItem from './component/TextAreaItem'
+import ToolItem from './component/ToolItem'
+import VarItem from './component/VarItem'
+import VarSelectItem, { VarSelectSingleItem } from './component/VarSelectItem'
+import VarSelectListItem from './component/VarSelectListItem'
+import VarTextareaItem from './component/VarTextareaItem'
+import VarTextareaUploadItem from './component/VarTextareaUploadItem'
+import type {
+  NodeParamWithValue,
+  ParamValidateEntity,
+  VarLabelMap,
+  VarValidateEntity,
+  ValidateHandler,
+  VarValidateHandler,
+} from './component/types'
+
+// 节点表单项
+type OutputLinkItem = { key: string; label: string }
+type FileTypeValue = 'all' | 'file' | 'image'
+type OutputParam = NodeParamWithValue<{ type: string; value: string }> & {
+  options: Array<{ id: string; label: string; value?: string }>
+}
+type VarSelectParam = NodeParamWithValue<string[]> & {
+  linkage: string
+  varZh?: VarLabelMap
+}
+
+type ParameterProps = {
+  nodeId: string
+  node: WorkflowNode
+  item: WorkflowNodeParam
+  onOutPutChange: (key: string, value: OutputLinkItem[]) => void
+  onStatusChange: (key: string, obj: ParamValidateEntity) => void
+  onVarEvent: (key: string, obj: VarValidateEntity) => void
+  onFouceUpdate: () => void
+}
+
+export default function Parameter({
+  node,
+  nodeId,
+  item,
+  onOutPutChange,
+  onStatusChange,
+  onFouceUpdate,
+  onVarEvent,
+}: ParameterProps) {
+  const handleOnNewValue = (newValue: unknown) => {
+    // 更新by引用(视图更新再组件内部完成)
+    item.value = newValue
+  }
+
+  const bindValidate = (validate?: ValidateHandler) => {
+    validate && onStatusChange(item.key, { param: item, validate })
+  }
+
+  const bindVarValidate = (validate: VarValidateHandler) => {
+    onVarEvent(item.key, { param: item, validate })
+  }
+
+  if (item.hidden) return null
+
+  // 渲染逻辑根据 `type` 返回不同的组件
+  switch (item.type) {
+    case 'textarea':
+      return <TextAreaItem data={item} onChange={handleOnNewValue} />
+    case 'input':
+      return <InputItem data={item} onChange={handleOnNewValue} />
+    case 'input_list':
+      return (
+        <InputListItem
+          data={item}
+          dict={item.key === 'preset_question'}
+          onChange={handleOnNewValue}
+        />
+      )
+    case 'var':
+      return <VarItem data={item} />
+    case 'chat_history_num':
+      return <HistoryNumItem data={item} onChange={handleOnNewValue} />
+    case 'form':
+      return (
+        <InputFormItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'var_textarea':
+      return (
+        <VarTextareaItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'var_textarea_file':
+      return (
+        <VarTextareaUploadItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'output_form':
+      return (
+        <OutputItem
+          nodeId={nodeId}
+          node={node}
+          data={item as OutputParam}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'bisheng_model':
+      return (
+        <ModelItem
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+        />
+      )
+    case 'agent_model':
+      return (
+        <ModelItem
+          agent
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+        />
+      )
+    case 'slide':
+      return <SliderItem data={item} onChange={handleOnNewValue} />
+    case 'slide_switch':
+      return <SwitchSliderItem data={item} onChange={handleOnNewValue} />
+    case 'switch':
+      return <SwitchItem data={item} onChange={handleOnNewValue} />
+    case 'var_select':
+      return (
+        <VarSelectSingleItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'var_select_list':
+      return (
+        <VarSelectListItem
+          nodeId={nodeId}
+          data={item as NodeParamWithValue<string[]>}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'user_question':
+      return (
+        <VarSelectItem
+          nodeId={nodeId}
+          data={item as VarSelectParam}
+          onChange={handleOnNewValue}
+          onOutPutChange={onOutPutChange}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'knowledge_select_multi':
+      return (
+        <KnowledgeSelectItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'qa_select_multi':
+      return (
+        <KnowledgeQaSelectItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'number':
+      return <InputItem type='number' data={item} onChange={handleOnNewValue} />
+    case 'char_number':
+      return (
+        <InputItem char type='number' data={item} onChange={handleOnNewValue} />
+      )
+    case 'code_input':
+      return (
+        <CodeInputItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+        />
+      )
+    case 'code':
+      return <CodePythonItem data={item} onChange={handleOnNewValue} />
+    case 'code_output':
+      return (
+        <CodeOutputItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+        />
+      )
+    case 'add_tool':
+      return <ToolItem data={item} onChange={handleOnNewValue} />
+    case 'condition':
+      return (
+        <ConditionItem
+          nodeId={nodeId}
+          node={node}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'report':
+      return (
+        <ReportItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+        />
+      )
+    case 'sql_config':
+      return (
+        <SqlConfigItem
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+        />
+      )
+    case 'database_selector':
+      return (
+        <DatabaseSelectorItem
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+        />
+      )
+    case 'file_input':
+      return (
+        <FileInputItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'select_fileaccept':
+      return (
+        <FileTypeSelect
+          data={{
+            label: item.label ?? '',
+            value: (item.value as FileTypeValue) ?? 'all',
+          }}
+          onChange={(val) => {
+            // group_params[0] 受input模板影响
+            const firstGroup = node.group_params[0]
+            if (firstGroup) {
+              const imageFileItem = firstGroup.params.find((param) => {
+                if (param.key === 'dialog_image_files') return true
+              })
+              if (imageFileItem) {
+                imageFileItem.hidden = val === 'file'
+              }
+            }
+            handleOnNewValue(val)
+            onFouceUpdate()
+          }}
+        />
+      )
+    case 'image_prompt':
+      return (
+        <ImagePromptItem
+          nodeId={nodeId}
+          data={item}
+          onChange={handleOnNewValue}
+          onVarEvent={bindVarValidate}
+        />
+      )
+    case 'search_switch':
+      return (
+        <RetrievalWeightSlider
+          data={item}
+          onChange={handleOnNewValue}
+          onValidate={bindValidate}
+        />
+      )
+    case 'select':
+      return <SelectItem data={item as any} onChange={handleOnNewValue} />
+    default:
+      return <div>Unsupported parameter type</div>
+  }
+}

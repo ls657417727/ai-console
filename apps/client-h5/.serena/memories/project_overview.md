@@ -1,0 +1,3 @@
+- 项目：@gce/client-h5，基于 Vite + React 19 + TypeScript 的移动端前端项目。
+- 主要技术栈：react-router-dom、react-query、zustand、tailwindcss v4、radix-ui、vaul、react-day-picker、react-i18next。
+- 目录结构：src/components 为通用 UI，src/pages 为页面，src/features 为业务模块，src/context/hooks/lib 为上下文与工具，src/i18n 为国际化，src/router.tsx 为路由入口。

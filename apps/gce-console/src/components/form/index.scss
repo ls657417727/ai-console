@@ -1,0 +1,64 @@
+.formItemClass {
+  &.formItem-error-2kfb2h3 {
+
+    textarea,
+    input,
+    button {
+      // border-color: rgb(248 113 113 / var(--tw-border-opacity, 1)) !important;
+      // border-width: 1;
+    }
+  }
+
+  &.left {
+
+    // display: flex;
+    .formItemLabel {
+      text-align: left;
+      vertical-align: middle;
+      float: left;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0.6870rem 0rem 0.6870rem 0;
+      box-sizing: border-box;
+    }
+
+    .formItemContent {
+      // margin-left: 200px;
+      display: inline-block;
+
+      margin-top: 0 !important;
+    }
+  }
+
+  &.right {
+    .formItemLabel {
+      text-align: right;
+      vertical-align: middle;
+      float: left;
+      font-size: 0.875rem;
+      line-height: 1;
+      padding: 0.6870rem 0rem 0.6870rem 0;
+      box-sizing: border-box;
+    }
+
+    .formItemContent {
+      // margin-left: 200px;
+      display: inline-block;
+      margin-top: 0 !important;
+    }
+  }
+
+  &.top {}
+}
+
+.FormComClass {
+  &.inlineClass {
+    display: flex;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+
+    .formItemClass {
+      margin: 0 !important
+    }
+  }
+}

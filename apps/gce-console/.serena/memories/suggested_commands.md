@@ -1,0 +1,9 @@
+- 安装依赖：`pnpm install`
+- 本地开发：`pnpm run dev`
+- 构建：`pnpm run build`
+- 预览：`pnpm run preview`
+- 代码检查：`pnpm run lint`
+- 类型检查：`pnpm run typecheck`
+- 格式检查：`pnpm run format:check`
+- 自动格式化：`pnpm run format`
+- 其他：`pnpm run knip`、`pnpm run orval`

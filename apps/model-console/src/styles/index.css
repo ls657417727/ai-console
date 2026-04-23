@@ -1,0 +1,544 @@
+@import '../../tailwind.config.css';
+@import './theme.css';
+@import './markdown.css';
+@import './vditor.css';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  html {
+    @apply overflow-x-hidden;
+  }
+  body {
+    /* @apply bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full; */
+    @apply bg-background text-text-primary has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full;
+    font-size: 13px;
+  }
+
+  /* Override Radix scroll locking for sticky headers */
+  body[data-scroll-locked] {
+    overflow: unset !important;
+  }
+
+  /* Cursor pointer for buttons */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  /* 消息提示最大高度 */
+  section[aria-label='Notifications alt+T'] ol div[data-description] {
+    max-height: 120px;
+    overflow: auto;
+  }
+  /* Prevent focus zoom on mobile devices */
+  @media screen and (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+@utility no-scrollbar {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Sidebar scrollbar style aligned with Volcengine Ark console. */
+.gce-sidebar-scroll-area [data-orientation='vertical'] {
+  width: 3px !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent;
+}
+
+.gce-sidebar-scroll-area [data-orientation='vertical'] > div {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  border-radius: 4px;
+}
+
+.gce-sidebar-scroll-area [data-orientation='vertical']:hover > div {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .gce-sidebar-scroll-area [data-orientation='vertical'] {
+  background: transparent;
+}
+
+.dark .gce-sidebar-scroll-area [data-orientation='vertical'] > div {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 4px;
+}
+
+.dark .gce-sidebar-scroll-area [data-orientation='vertical']:hover > div {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.agent-chat-scroll-area [data-orientation='vertical'] {
+  width: 5px !important;
+}
+
+.gce-sidebar-like-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.08) transparent;
+}
+
+.gce-sidebar-like-scrollbar::-webkit-scrollbar {
+  width: 3px !important;
+  height: 3px !important;
+}
+
+.gce-sidebar-like-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gce-sidebar-like-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  border-radius: 4px;
+}
+
+.gce-sidebar-like-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .gce-sidebar-like-scrollbar {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.dark .gce-sidebar-like-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.dark .gce-sidebar-like-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.gce-table-scroll-area {
+  --gce-table-header-height: 48px;
+  --gce-scrollbar-inset: 2px;
+  --gce-scrollbar-size: 8px;
+  --gce-scrollbar-size-hover: 10px;
+  --gce-scrollbar-center-offset: calc(
+    (var(--gce-scrollbar-size-hover) - var(--gce-scrollbar-size)) / 2
+  );
+  --gce-viewport-reserve-right: 0px;
+  --gce-viewport-reserve-bottom: 0px;
+  --gce-gutter-right-border-size: 0px;
+  --gce-gutter-bottom-border-size: 0px;
+  --gce-scrollbar-reserve: calc(
+    var(--gce-scrollbar-size-hover) + var(--gce-scrollbar-inset) * 2
+  );
+  --gce-scrollbar-gutter-bg: #fcfdfe;
+  --gce-scrollbar-gutter-border-color: var(--border);
+  --gce-scrollbar-track: transparent;
+  --gce-scrollbar-thumb: #d6dae1;
+  --gce-scrollbar-thumb-hover: #d6dae1;
+  isolation: isolate;
+}
+
+.gce-table-scroll-area [data-radix-scroll-area-viewport] {
+  padding-right: var(--gce-viewport-reserve-right);
+  padding-bottom: var(--gce-viewport-reserve-bottom);
+  box-sizing: border-box;
+}
+
+.gce-table-scroll-area:has(
+  [data-orientation='vertical'][data-state='visible']
+) {
+  --gce-viewport-reserve-right: var(--gce-scrollbar-reserve);
+  --gce-gutter-right-border-size: 1px;
+}
+
+.gce-table-scroll-area:has(
+  [data-orientation='horizontal'][data-state='visible']
+) {
+  --gce-viewport-reserve-bottom: var(--gce-scrollbar-reserve);
+  --gce-gutter-bottom-border-size: 1px;
+}
+
+.gce-table-scroll-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+        var(--gce-scrollbar-gutter-border-color),
+        var(--gce-scrollbar-gutter-border-color)
+      )
+      calc(100% - var(--gce-viewport-reserve-right))
+      var(--gce-table-header-height) / var(--gce-gutter-right-border-size)
+      calc(
+        100% - var(--gce-table-header-height) -
+          var(--gce-viewport-reserve-bottom)
+      )
+      no-repeat,
+    linear-gradient(
+        var(--gce-scrollbar-gutter-border-color),
+        var(--gce-scrollbar-gutter-border-color)
+      )
+      left calc(100% - var(--gce-viewport-reserve-bottom)) /
+      calc(100% - var(--gce-viewport-reserve-right))
+      var(--gce-gutter-bottom-border-size) no-repeat,
+    linear-gradient(
+        var(--gce-scrollbar-gutter-bg),
+        var(--gce-scrollbar-gutter-bg)
+      )
+      right top / var(--gce-viewport-reserve-right) 100% no-repeat,
+    linear-gradient(
+        var(--gce-scrollbar-gutter-bg),
+        var(--gce-scrollbar-gutter-bg)
+      )
+      left bottom / 100% var(--gce-viewport-reserve-bottom) no-repeat;
+  z-index: 20;
+}
+
+.gce-table-scroll-area::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--gce-scrollbar-reserve);
+  height: var(--gce-table-header-height);
+  background: var(--layout);
+  pointer-events: none;
+  border-top-right-radius: inherit;
+  box-sizing: border-box;
+  z-index: 21;
+}
+
+.gce-table-scroll-area [data-orientation='vertical'],
+.gce-table-scroll-area [data-orientation='horizontal'] {
+  border: 0 !important;
+  padding: 2px !important;
+  border-radius: 999px;
+  background: var(--gce-scrollbar-track) !important;
+  z-index: 30 !important;
+  /* transition:
+    width 0.16s ease,
+    height 0.16s ease,
+    background-color 0.16s ease; */
+}
+
+.gce-table-scroll-area [data-orientation='vertical'] {
+  height: auto !important;
+  width: var(--gce-scrollbar-size) !important;
+  top: calc(
+    var(--gce-table-header-height) + var(--gce-scrollbar-inset)
+  ) !important;
+  right: calc(
+    var(--gce-scrollbar-inset) + var(--gce-scrollbar-center-offset)
+  ) !important;
+  bottom: calc(
+    var(--radix-scroll-area-corner-height, 0px) + var(--gce-scrollbar-inset)
+  ) !important;
+}
+
+.gce-table-scroll-area [data-orientation='horizontal'] {
+  width: auto !important;
+  height: var(--gce-scrollbar-size) !important;
+  left: var(--gce-scrollbar-inset) !important;
+  right: calc(
+    var(--radix-scroll-area-corner-width, 0px) + var(--gce-scrollbar-inset)
+  ) !important;
+  bottom: calc(
+    var(--gce-scrollbar-inset) + var(--gce-scrollbar-center-offset)
+  ) !important;
+}
+
+.gce-table-scroll-area [data-orientation='vertical']:hover {
+  width: var(--gce-scrollbar-size-hover) !important;
+  right: var(--gce-scrollbar-inset) !important;
+}
+
+.gce-table-scroll-area [data-orientation='horizontal']:hover {
+  height: var(--gce-scrollbar-size-hover) !important;
+  bottom: var(--gce-scrollbar-inset) !important;
+}
+
+.gce-table-scroll-area [data-orientation='vertical'] > div,
+.gce-table-scroll-area [data-orientation='horizontal'] > div {
+  background-color: var(--gce-scrollbar-thumb) !important;
+  border-radius: 999px;
+}
+
+.gce-table-scroll-area [data-orientation='vertical']:hover > div,
+.gce-table-scroll-area [data-orientation='horizontal']:hover > div {
+  background-color: var(--gce-scrollbar-thumb-hover) !important;
+}
+
+.gce-table-scroll-area [data-radix-scroll-area-corner] {
+  right: var(--gce-scrollbar-inset) !important;
+  bottom: var(--gce-scrollbar-inset) !important;
+  width: var(--radix-scroll-area-corner-width, 0px) !important;
+  height: var(--radix-scroll-area-corner-height, 0px) !important;
+  border-radius: 999px;
+  background: var(--gce-scrollbar-track) !important;
+  z-index: 30 !important;
+}
+
+.gce-table-scroll-area [data-orientation='horizontal'][data-state='hidden'],
+.gce-table-scroll-area [data-radix-scroll-area-corner][data-state='hidden'] {
+  display: none !important;
+}
+
+.dark .gce-table-scroll-area {
+  --gce-scrollbar-track: rgba(255, 255, 255, 0.12);
+  --gce-scrollbar-thumb: rgba(255, 255, 255, 0.32);
+  --gce-scrollbar-thumb-hover: rgba(255, 255, 255, 0.48);
+}
+
+@utility scrollbar-stable {
+  /* Reserve gutter to避免滚动条出现/消失引起的布局抖动 */
+  scrollbar-gutter: stable;
+}
+
+@utility faded-bottom {
+  @apply after:pointer-events-none after:absolute after:start-0 after:bottom-0 after:hidden after:h-32 after:w-full after:rounded-b-2xl after:bg-[linear-gradient(180deg,_transparent_10%,_var(--background)_70%)] md:after:block;
+}
+
+/* styles.css */
+.CollapsibleContent {
+  overflow: hidden;
+}
+.CollapsibleContent[data-state='open'] {
+  animation: slideDown 300ms ease-out;
+}
+.CollapsibleContent[data-state='closed'] {
+  animation: slideUp 300ms ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer components {
+  .flow-page-positioning {
+    @apply h-full w-full overflow-hidden;
+  }
+
+  .atai-label {
+    @apply text-muted-foreground text-sm leading-none font-medium;
+  }
+
+  .atai-tip {
+    @apply ml-1 text-xs text-[#D8341E];
+  }
+
+  .atai-title {
+    @apply text-lg text-gray-950 dark:text-gray-50;
+  }
+
+  .atai-table-footer {
+    @apply [&>.desc]:text-muted-foreground absolute right-0 bottom-0 flex h-16 w-full items-center justify-between bg-[#fff] dark:bg-[#1b1b1b] [&>.desc]:text-sm [&>.desc]:break-keep [&>.desc]:whitespace-nowrap;
+  }
+
+  .atai-bg {
+    @apply bg-[#f4f5f8] dark:bg-[#111];
+  }
+
+  .flex-between-center {
+    @apply flex items-center justify-between;
+  }
+
+  /* .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  } */
+
+  .bs-chat-bg {
+    width: 100%;
+    background-position: 0 100%;
+    background-repeat: repeat-x;
+    background-size: 10px 432px;
+  }
+
+  .dragging {
+    background-color: var(--tw-bg-muted);
+    border-color: var(--tw-border-gray-200);
+  }
+
+  .atai-node {
+    @apply relative flex w-[332px] flex-col justify-center rounded-[24px] border-4 group-hover:shadow-sm;
+  }
+
+  .atai-node-top {
+    @apply dark:bg-background rounded-t-[20px] bg-[#EFF1F5] px-3 py-1.5;
+  }
+
+  .atai-node-head {
+    overflow: hidden;
+    position: relative;
+    background: #f9f9fa;
+    @apply dark:bg-background border-t border-[#cad0de] p-3 dark:border-gray-700;
+  }
+
+  .react-flow__handle.atai-flow-handle {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent !important;
+    border: none !important;
+    pointer-events: all;
+  }
+
+  .react-flow__handle.atai-flow-handle:hover .atai-flow-handle-dot {
+    transform: scale(2);
+  }
+
+  .react-flow__handle.atai-flow-handle .atai-flow-handle-dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 9999px;
+    background-color: var(--primary);
+    transition: transform var(--tw-duration, var(--default-transition-duration))
+      var(--tw-ease, var(--default-transition-timing-function));
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .react-flow__handle.atai-flow-handle .atai-flow-handle-plus {
+    color: #fff;
+    opacity: 0;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+  }
+
+  .react-flow__handle.atai-flow-handle:hover .atai-flow-handle-plus {
+    opacity: 1;
+  }
+
+  .textarea-badge {
+    @apply text-primary mr-2 mb-1 inline-flex items-center rounded-md border border-[#E8EDF2] bg-[#EFF3F8] px-1 align-baseline leading-6;
+  }
+
+  .textarea-error {
+    @apply text-primary rounded-md border border-red-500 bg-red-100 px-1;
+  }
+
+  .code-block-modal {
+    @apply flex items-center justify-between px-4 py-1.5;
+  }
+
+  .code-block-modal-span {
+    @apply text-muted-foreground text-xs lowercase;
+  }
+
+  .code-block-modal-button {
+    @apply text-muted-foreground flex items-center gap-1.5 rounded bg-none p-1 text-xs;
+  }
+
+  .atai-richtext {
+    @apply text-[#111];
+  }
+
+  .atai-richtext.placeholder {
+    @apply text-gray-400;
+  }
+  .extra-side-bar-buttons {
+    @apply bg-background text-foreground ring-input relative inline-flex w-full items-center justify-center rounded-full px-2 py-2 shadow-sm ring-1 transition-all duration-500 ease-in-out ring-inset;
+  }
+  .extra-side-bar-buttons:hover {
+    @apply hover:bg-muted;
+  }
+}
+
+/* knowledge pdf text layer */
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+.textLayer ::selection {
+  background: #357ef9;
+}
+
+.textLayer br::selection {
+  background: transparent;
+}
+
+/* knowledge vditor styles */
+.vditor-toolbar.vditor-toolbar--hide {
+  display: none !important;
+}
+
+.vditor-reset table td,
+.vditor-reset table th {
+  word-wrap: break-word !important;
+  white-space: normal !important;
+  font-size: 12px;
+  padding: 2px 4px !important;
+  word-break: break-all !important;
+}
+
+.vditor-content ol > li[data-marker]:before {
+  content: attr(data-marker);
+  margin-right: 5px;
+  font-weight: bold;
+}
+
+.file-vditor .vditor-reset {
+  font-size: 14px;
+  color: #6b7280;
+  padding: 0 !important;
+}
+
+.file-vditor .vditor-content {
+  min-height: 20px;
+}
+
+.vditor-reset--error {
+  opacity: 0;
+}
