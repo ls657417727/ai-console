@@ -6,6 +6,7 @@ import BookIcon from '@/assets/imgs/book-icon.png'
 import { useFilePreview } from '@/hooks/use-file-preview'
 import { type DictDataPageVO, type ModelToolsSquareResponse } from '@/servers'
 import { Button } from '@gce/ui'
+import { HoverRevealContainer } from '@/components/common/hover-reveal-container'
 
 type PluginSquareCardProps = {
   data: ModelToolsSquareResponse & {
@@ -54,51 +55,86 @@ export default function PluginSquareCard({ data, tagMap, onDetail }: PluginSquar
   )
 
   return (
-    <div className="group w-full h-[200px] bg-gradient-to-br from-primary/10 via-background to-card shadow-sm border border-border rounded-[8px] box-border p-[16px] relative overflow-hidden">
-      <div className="h-full w-full flex flex-col justify-between overflow-hidden relative">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
-            <img src={logoUrl || BookIcon} className="w-[40px] h-[40px] object-cover rounded" alt="" />
-            <div className='flex flex-col justify-between items-start'>
-              <h1 className="text-[16px] font-medium text-text-primary">{data.name}</h1>
-              <div className="flex flex-wrap gap-2 mt-[2px]">
-                <StatusTag {...systemTag} />
-                <StatusTag {...payTag} />
-                <StatusTag {...authTag} />
+    <div
+      className='group relative flex h-[206px] w-full cursor-pointer rounded-[8px] bg-[#E1E3EF] p-px transition-shadow duration-300 ease-in-out hover:shadow-[0_8px_24px_rgba(31,52,120,0.08)] overflow-hidden'
+      onClick={onDetail}
+    >
+      <div className='pointer-events-none absolute inset-0 rounded-[8px] bg-[linear-gradient(90deg,#38F_0%,#B168FF_100%)] opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100' />
+      <div className='relative z-10 flex h-full w-full flex-col justify-between rounded-[7px] bg-white p-[18px]'>
+        <div className='flex flex-col gap-3'>
+          <div className='flex h-[50px] items-start justify-between gap-3'>
+            <div className='flex min-w-0 h-full flex-1 items-start gap-3'>
+              <div
+                className='relative size-[50px] shrink-0 overflow-hidden rounded-[8px]'
+              >
+                <img className='absolute inset-0 size-full object-cover' src={logoUrl || BookIcon} alt='' />
+              </div>
+              <div className='flex min-w-0 h-full flex-1 flex-col justify-between'>
+                <h1 className='truncate text-[16px] font-medium leading-[22px] text-text-primary'>
+                  {data.name || '-'}
+                </h1>
+                <div className='flex flex-wrap gap-2 mt-[2px]'>
+                  <StatusTag {...systemTag} />
+                  <StatusTag {...payTag} />
+                  <StatusTag {...authTag} />
+                </div>
               </div>
             </div>
+            {data.type === 2 && (
+              <div className='inline-flex h-6 items-center justify-center rounded-[4px] border border-primary/20 bg-primary/10 px-2 text-[12px] font-bold text-primary'>
+                MCP
+              </div>
+            )}
           </div>
-          <p className="text-[12px] text-text-regular line-clamp-2 h-[35px]">{data.description}</p>
-          <div className="flex items-center border border-border bg-muted rounded-[8px] text-muted-foreground box-border p-1 gap-1 cursor-pointer">
-            <Bookmark className="size-4"></Bookmark>
-            {data.tag_list && data.tag_list.length > 0 && <div className="flex-1 line-clamp-1 text-[12px]">{
-              data.tag_list.map(item => tagMap[item]?.label).join('，')
-            }</div>}
-          </div>
-        </div>
-        <div className="flex items-center justify-between text-[12px] text-text-regular group-hover:opacity-0">
-          <div className='flex items-center'>
-            <ToolCase size='16'></ToolCase>
-            <p className='ml-[2px]'>{toolsCount}<span className='ml-[1px]'>{t('recommendPlugin.stats.tools')}</span></p>
-          </div>
-          <div className='flex items-center'>
-            <RotateCwSquare size='16'></RotateCwSquare>
-            <p className='ml-[2px]'>{invokeCount}<span className='ml-[1px]'>{t('recommendPlugin.stats.invocations')}</span></p>
-          </div>
-          <div className='flex items-center'>
-            <BrainCircuit size='16'></BrainCircuit>
-            <p className='ml-[2px]'>{applicationUsedCount}<span className='ml-[1px]'>{t('recommendPlugin.stats.agentUsage')}</span></p>
-          </div>
-          <div className='flex items-center'>
-            <LaptopMinimalCheck size='16'></LaptopMinimalCheck>
-            <p className='ml-[2px]'>{successRate}<span className='ml-[1px]'>{t('recommendPlugin.stats.success')}</span></p>
+
+          <div className='flex flex-col gap-2'>
+            <div className='flex items-center border border-border bg-muted rounded-[8px] text-muted-foreground box-border p-1 gap-1'>
+              <Bookmark className="size-4"></Bookmark>
+              {data.tag_list && data.tag_list.length > 0 && <div className="flex-1 line-clamp-1 text-[12px]">{
+                data.tag_list.map(item => tagMap[item]?.label).join('，')
+              }</div>}
+            </div>
+            <p className='line-clamp-2 text-[13px] leading-[20px] text-text-regular'>
+              {data.description || '-'}
+            </p>
           </div>
         </div>
-        <div className="absolute flex gap-3 w-full bottom-0 group-hover:opacity-100 opacity-0">
-          <Button className="flex-1 bg-[linear-gradient(90deg,#38F_0%,#B168FF_100%)] hover:opacity-80 text-primary-foreground" onClick={onDetail}>{t('recommendPlugin.viewDetail')}</Button>
+
+        <div className='flex items-center justify-between text-[12px] text-[#9399A1] opacity-100 transition-all duration-100 ease-in-out delay-300 group-hover:opacity-0 group-focus-within:opacity-0 px-[2px]'>
+          <div className='flex items-center gap-4'>
+            <div className='flex items-center gap-1'>
+              <ToolCase size='16'></ToolCase>
+              <span>{toolsCount}{t('recommendPlugin.stats.tools')}</span>
+            </div>
+            <div className='flex items-center gap-1'>
+              <RotateCwSquare size='16'></RotateCwSquare>
+              <span>{invokeCount}{t('recommendPlugin.stats.invocations')}</span>
+            </div>
+            <div className='flex items-center gap-1'>
+              <BrainCircuit size='16'></BrainCircuit>
+              <span>{applicationUsedCount}{t('recommendPlugin.stats.agentUsage')}</span>
+            </div>
+            <div className='flex items-center gap-1'>
+              <LaptopMinimalCheck size='16'></LaptopMinimalCheck>
+              <span>{successRate}{t('recommendPlugin.stats.success')}</span>
+            </div>
+          </div>
         </div>
+
+        <HoverRevealContainer className='absolute inset-x-5 bottom-5'>
+          <div className='flex w-full gap-2'>
+            <Button
+              className='w-full text-primary-foreground font-medium hover:opacity-90 bg-[linear-gradient(90deg,#38F_0%,#B168FF_100%)]'
+              onClick={(e) => {
+                e.stopPropagation()
+                onDetail()
+              }}
+            >
+              {t('recommendPlugin.viewDetail')}
+            </Button>
+          </div>
+        </HoverRevealContainer>
       </div>
-      {data.type === 2 && <div className="w-[50px] h-[20px] flex items-center justify-center border border-primary/20 rounded-tr-[8px] rounded-bl-[8px] bg-primary/10 absolute right-0 top-0 text-[12px] text-primary font-bold">MCP</div>}
     </div>
   )
 }
