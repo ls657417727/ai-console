@@ -10,13 +10,11 @@ import {
   DropdownMenuTrigger,
 } from '@gce/ui'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 
 export function ThemeSwitch() {
   const { theme, setTheme, customColors } = useTheme()
   const { t } = useTranslation()
-  const navigate = useNavigate()
 
   useEffect(() => {
     let themeColor = '#fff'
@@ -29,19 +27,23 @@ export function ThemeSwitch() {
     if (metaThemeColor) metaThemeColor.setAttribute('content', themeColor)
   }, [theme, customColors.primary])
 
+  const navigateToSettings = () => {
+    window.location.href = '/settings/appearance'
+  }
+
   const handleCustomTheme = () => {
     if (theme !== 'custom') {
       setTheme('custom')
-      toast('已切换到自定义配色模式', {
+      toast(t('page.system.customTheme'), {
         description: '点击下方按钮前往设置页面调整颜色',
         action: {
           label: '设置',
-          onClick: () => navigate({ to: '/settings/appearance' }),
+          onClick: navigateToSettings,
         },
         icon: <Palette size={16} />,
       })
     } else {
-      navigate({ to: '/settings/appearance' })
+      navigateToSettings()
     }
   }
 

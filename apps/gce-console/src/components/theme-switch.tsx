@@ -9,12 +9,10 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@gce/ui'
-import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 
 export function ThemeSwitch() {
   const { theme, setTheme, customColors } = useTheme()
-  const navigate = useNavigate()
 
   useEffect(() => {
     let themeColor = '#fff'
@@ -27,6 +25,10 @@ export function ThemeSwitch() {
     if (metaThemeColor) metaThemeColor.setAttribute('content', themeColor)
   }, [theme, customColors.primary])
 
+  const navigateToSettings = () => {
+    window.location.href = '/settings/appearance'
+  }
+
   const handleCustomTheme = () => {
     if (theme !== 'custom') {
       setTheme('custom')
@@ -34,12 +36,12 @@ export function ThemeSwitch() {
         description: 'Click the button below to go to settings and customize colors',
         action: {
           label: 'Settings',
-          onClick: () => navigate({ to: '/settings/appearance' }),
+          onClick: navigateToSettings,
         },
         icon: <Palette size={16} />,
       })
     } else {
-      navigate({ to: '/settings/appearance' })
+      navigateToSettings()
     }
   }
 

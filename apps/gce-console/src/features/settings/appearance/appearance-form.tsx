@@ -51,8 +51,6 @@ export function AppearanceForm() {
     setCustomColors({ [colorType]: value })
   }
 
-  const currentTheme = form.watch('theme')
-
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-8'>
@@ -193,7 +191,7 @@ export function AppearanceForm() {
           )}
         />
 
-        {currentTheme === 'custom' && (
+        {theme === 'custom' && (
           <div className='space-y-6 p-6 rounded-lg border bg-card/50'>
             <div>
               <h3 className='text-lg font-medium mb-1'>Custom Colors</h3>
