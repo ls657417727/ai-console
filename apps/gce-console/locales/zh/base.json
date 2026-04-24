@@ -692,6 +692,7 @@
       "lightTheme": "浅色",
       "darkTheme": "深色",
       "systemTheme": "跟随系统",
+      "customTheme": "自定义配色",
       "system": "系统",
       "sidebar": "侧边栏",
       "insetMode": "嵌入",
