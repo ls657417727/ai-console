@@ -22,7 +22,14 @@ import { Button } from '@gce/ui'
 import { StartBg } from '@/components/common/star-bg'
 import { SearchInput } from '@/components/common/input-search'
 import searchIconImg from '@/assets/imgs/search-icon.png'
-import Loading from "@/components/common/loading";
+import Loading from "@/components/common/loading"
+import des1Img from '@/assets/imgs/des-1.png'
+import des1ActiveImg from '@/assets/imgs/des-1-active.png'
+import des2Img from '@/assets/imgs/des-2.png'
+import des2ActiveImg from '@/assets/imgs/des-2-active.png'
+import des3Img from '@/assets/imgs/des-3.png'
+import des3ActiveImg from '@/assets/imgs/des-3-active.png'
+import desBgImg from '@/assets/imgs/des-bg.png'
 
 type TagOption = {
   label: string
@@ -375,6 +382,62 @@ export default function RecommendAgent() {
               <Plus></Plus>
               {t('buildPage.createAgent')}
             </Button>
+          </div>
+        </div>
+
+        <div className='relative rounded-[8px] border border-[#E1E3EF] bg-white p-[24px] overflow-hidden'>
+          <div className='absolute right-0 top-0 h-full w-[300px] bg-no-repeat bg-right bg-contain' style={{ backgroundImage: `url(${desBgImg})` }}></div>
+          <div className='relative z-10 flex flex-col gap-4'>
+            <h2 className='text-[16px] font-semibold text-text-primary'>
+              快速创建你的校园专属智能体
+            </h2>
+            <div className='grid grid-cols-3 gap-4'>
+              <div className='group flex items-center gap-4 p-4 rounded-[8px] border border-transparent transition-all duration-300 hover:border-[#38F] hover:bg-[rgba(51,136,255,0.05)] cursor-pointer'>
+                <div className='relative flex-shrink-0'>
+                  <img src={des1Img} className='w-[60px] h-[60px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
+                  <img src={des1ActiveImg} className='absolute top-0 left-0 w-[60px] h-[60px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
+                </div>
+                <div className='flex flex-col gap-1'>
+                  <h3 className='text-[14px] font-semibold text-text-primary flex items-center gap-1'>
+                    零代码搭建
+                    <span className='inline-flex items-center justify-center w-[16px] h-[16px] rounded-full bg-[#E5E9F2] text-[10px] text-text-regular'>?</span>
+                  </h3>
+                  <p className='text-[12px] text-text-regular leading-[18px]'>
+                    对话、可视化拖拽，快速适配教务、学工等全场景
+                  </p>
+                </div>
+              </div>
+
+              <div className='group flex items-center gap-4 p-4 rounded-[8px] border border-transparent transition-all duration-300 hover:border-[#38F] hover:bg-[rgba(51,136,255,0.05)] cursor-pointer'>
+                <div className='relative flex-shrink-0'>
+                  <img src={des2Img} className='w-[60px] h-[60px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
+                  <img src={des2ActiveImg} className='absolute top-0 left-0 w-[60px] h-[60px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
+                </div>
+                <div className='flex flex-col gap-1'>
+                  <h3 className='text-[14px] font-semibold text-text-primary'>
+                    多能力集成
+                  </h3>
+                  <p className='text-[12px] text-text-regular leading-[18px]'>
+                    知识库+工作流+插件+数据库，全能力赋能
+                  </p>
+                </div>
+              </div>
+
+              <div className='group flex items-center gap-4 p-4 rounded-[8px] border border-transparent transition-all duration-300 hover:border-[#38F] hover:bg-[rgba(51,136,255,0.05)] cursor-pointer'>
+                <div className='relative flex-shrink-0'>
+                  <img src={des3Img} className='w-[60px] h-[60px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
+                  <img src={des3ActiveImg} className='absolute top-0 left-0 w-[60px] h-[60px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
+                </div>
+                <div className='flex flex-col gap-1'>
+                  <h3 className='text-[14px] font-semibold text-text-primary'>
+                    一键发布
+                  </h3>
+                  <p className='text-[12px] text-text-regular leading-[18px]'>
+                    快速上线，助力校园数字化管理与服务升级
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
