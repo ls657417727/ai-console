@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Check, Moon, Sun } from 'lucide-react'
+import { Check, Moon, Palette, Settings, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTheme } from '@/context/theme-provider'
 import { Button } from '@gce/ui'
@@ -9,17 +9,41 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@gce/ui'
+import { toast } from 'sonner'
 
 export function ThemeSwitch() {
-  const { theme, setTheme } = useTheme()
+  const { theme, setTheme, customColors } = useTheme()
 
-  /* Update theme-color meta tag
-   * when theme is updated */
   useEffect(() => {
-    const themeColor = theme === 'dark' ? '#020817' : '#fff'
+    let themeColor = '#fff'
+    if (theme === 'dark') {
+      themeColor = '#020817'
+    } else if (theme === 'custom') {
+      themeColor = customColors.primary
+    }
     const metaThemeColor = document.querySelector("meta[name='theme-color']")
     if (metaThemeColor) metaThemeColor.setAttribute('content', themeColor)
-  }, [theme])
+  }, [theme, customColors.primary])
+
+  const navigateToSettings = () => {
+    window.location.href = '/settings/appearance'
+  }
+
+  const handleCustomTheme = () => {
+    if (theme !== 'custom') {
+      setTheme('custom')
+      toast('Switched to custom theme', {
+        description: 'Click the button below to go to settings and customize colors',
+        action: {
+          label: 'Settings',
+          onClick: navigateToSettings,
+        },
+        icon: <Palette size={16} />,
+      })
+    } else {
+      navigateToSettings()
+    }
+  }
 
   return (
     <DropdownMenu modal={false}>
@@ -32,13 +56,15 @@ export function ThemeSwitch() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
         <DropdownMenuItem onClick={() => setTheme('light')}>
-          Light{' '}
+          <Sun size={14} className='me-2' />
+          Light
           <Check
             size={14}
             className={cn('ms-auto', theme !== 'light' && 'hidden')}
           />
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme('dark')}>
+          <Moon size={14} className='me-2' />
           Dark
           <Check
             size={14}
@@ -46,13 +72,63 @@ export function ThemeSwitch() {
           />
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme('system')}>
+          <Monitor size={14} className='me-2' />
           System
           <Check
             size={14}
             className={cn('ms-auto', theme !== 'system' && 'hidden')}
           />
         </DropdownMenuItem>
+        <DropdownMenuItem onClick={handleCustomTheme}>
+          <div className='flex items-center gap-2 me-2'>
+            {theme === 'custom' ? <Settings size={14} /> : <Palette size={14} />}
+            <div className='flex -space-x-1'>
+              <div
+                className='w-3 h-3 rounded-full border border-white'
+                style={{ backgroundColor: customColors.primary }}
+              />
+              <div
+                className='w-3 h-3 rounded-full border border-white'
+                style={{ backgroundColor: customColors.secondary }}
+              />
+              <div
+                className='w-3 h-3 rounded-full border border-white'
+                style={{ backgroundColor: customColors.accent }}
+              />
+            </div>
+          </div>
+          Custom
+          {theme === 'custom' ? (
+            <Settings size={14} className={cn('ms-auto opacity-50')} />
+          ) : (
+            <Check
+              size={14}
+              className={cn('ms-auto', theme !== 'custom' && 'hidden')}
+            />
+          )}
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+}
+
+function Monitor({ size, className }: { size: number; className?: string }) {
+  return (
+    <svg
+      xmlns='http://www.w3.org/2000/svg'
+      width={size}
+      height={size}
+      viewBox='0 0 24 24'
+      fill='none'
+      stroke='currentColor'
+      strokeWidth='2'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      className={className}
+    >
+      <rect width='20' height='14' x='2' y='3' rx='2' />
+      <line x1='8' x2='16' y1='21' y2='21' />
+      <line x1='12' x2='12' y1='17' y2='21' />
+    </svg>
   )
 }

@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ClerkRouteRouteImport } from './routes/clerk/route'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as TestDemoRouteImport } from './routes/test/demo'
@@ -17,10 +18,19 @@ import { Route as errors500RouteImport } from './routes/(errors)/500'
 import { Route as errors404RouteImport } from './routes/(errors)/404'
 import { Route as errors403RouteImport } from './routes/(errors)/403'
 import { Route as errors401RouteImport } from './routes/(errors)/401'
+import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
+import { Route as authSignIn2RouteImport } from './routes/(auth)/sign-in-2'
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
+import { Route as authOtpRouteImport } from './routes/(auth)/otp'
+import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
+import { Route as ClerkAuthenticatedRouteRouteImport } from './routes/clerk/_authenticated/route'
+import { Route as ClerkauthRouteRouteImport } from './routes/clerk/(auth)/route'
+import { Route as AuthenticatedSettingsRouteRouteImport } from './routes/_authenticated/settings/route'
 import { Route as AuthenticatedVisibleRangeIndexRouteImport } from './routes/_authenticated/visible-range/index'
+import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users/index'
 import { Route as AuthenticatedUserTagIndexRouteImport } from './routes/_authenticated/user-tag/index'
 import { Route as AuthenticatedTeamSpaceIndexRouteImport } from './routes/_authenticated/team-space/index'
+import { Route as AuthenticatedTasksIndexRouteImport } from './routes/_authenticated/tasks/index'
 import { Route as AuthenticatedTagTypeIndexRouteImport } from './routes/_authenticated/tag-type/index'
 import { Route as AuthenticatedSysUserIndexRouteImport } from './routes/_authenticated/sys-user/index'
 import { Route as AuthenticatedSysRoleIndexRouteImport } from './routes/_authenticated/sys-role/index'
@@ -28,13 +38,24 @@ import { Route as AuthenticatedSysInnerUserIndexRouteImport } from './routes/_au
 import { Route as AuthenticatedSysInnerRoleIndexRouteImport } from './routes/_authenticated/sys-inner-role/index'
 import { Route as AuthenticatedSysDictIndexRouteImport } from './routes/_authenticated/sys-dict/index'
 import { Route as AuthenticatedSysConfigIndexRouteImport } from './routes/_authenticated/sys-config/index'
+import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
 import { Route as AuthenticatedOrgTreeIndexRouteImport } from './routes/_authenticated/org-tree/index'
 import { Route as AuthenticatedModelVendorIndexRouteImport } from './routes/_authenticated/model-vendor/index'
 import { Route as AuthenticatedMenuIndexRouteImport } from './routes/_authenticated/menu/index'
 import { Route as AuthenticatedInnerSpaceRoleIndexRouteImport } from './routes/_authenticated/inner-space-role/index'
+import { Route as AuthenticatedHelpCenterIndexRouteImport } from './routes/_authenticated/help-center/index'
 import { Route as AuthenticatedClientConfigIndexRouteImport } from './routes/_authenticated/client-config/index'
+import { Route as AuthenticatedChatsIndexRouteImport } from './routes/_authenticated/chats/index'
+import { Route as AuthenticatedAppsIndexRouteImport } from './routes/_authenticated/apps/index'
 import { Route as AuthenticatedAgentVendorIndexRouteImport } from './routes/_authenticated/agent-vendor/index'
+import { Route as ClerkAuthenticatedUserManagementRouteImport } from './routes/clerk/_authenticated/user-management'
+import { Route as ClerkauthSignUpRouteImport } from './routes/clerk/(auth)/sign-up'
+import { Route as ClerkauthSignInRouteImport } from './routes/clerk/(auth)/sign-in'
 import { Route as ChatFlowTypeIdRouteImport } from './routes/chat/$flowType/$id'
+import { Route as AuthenticatedSettingsNotificationsRouteImport } from './routes/_authenticated/settings/notifications'
+import { Route as AuthenticatedSettingsDisplayRouteImport } from './routes/_authenticated/settings/display'
+import { Route as AuthenticatedSettingsAppearanceRouteImport } from './routes/_authenticated/settings/appearance'
+import { Route as AuthenticatedSettingsAccountRouteImport } from './routes/_authenticated/settings/account'
 import { Route as AuthenticatedLogOperateRouteImport } from './routes/_authenticated/log/operate'
 import { Route as AuthenticatedLogManagementRouteImport } from './routes/_authenticated/log/management'
 import { Route as AuthenticatedLogLoginRouteImport } from './routes/_authenticated/log/login'
@@ -91,6 +112,11 @@ import { Route as AuthenticatedSpaceResourceKnowledgeAdjustFileIdRouteImport } f
 import { Route as AuthenticatedRecommendAgentViewFlowTypeIdRouteImport } from './routes/_authenticated/recommend/agent/view/$flowType/$id'
 import { Route as AuthenticatedSpaceResourceKnowledgeQaUploadIdRouteImport } from './routes/_authenticated/space/resource/knowledge/qa/upload/$id'
 
+const ClerkRouteRoute = ClerkRouteRouteImport.update({
+  id: '/clerk',
+  path: '/clerk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -130,17 +156,56 @@ const errors401Route = errors401RouteImport.update({
   path: '/401',
   getParentRoute: () => rootRouteImport,
 } as any)
+const authSignUpRoute = authSignUpRouteImport.update({
+  id: '/(auth)/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const authSignIn2Route = authSignIn2RouteImport.update({
+  id: '/(auth)/sign-in-2',
+  path: '/sign-in-2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const authSignInRoute = authSignInRouteImport.update({
   id: '/(auth)/sign-in',
   path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
+const authOtpRoute = authOtpRouteImport.update({
+  id: '/(auth)/otp',
+  path: '/otp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const authForgotPasswordRoute = authForgotPasswordRouteImport.update({
+  id: '/(auth)/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClerkAuthenticatedRouteRoute = ClerkAuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => ClerkRouteRoute,
+} as any)
+const ClerkauthRouteRoute = ClerkauthRouteRouteImport.update({
+  id: '/(auth)',
+  getParentRoute: () => ClerkRouteRoute,
+} as any)
+const AuthenticatedSettingsRouteRoute =
+  AuthenticatedSettingsRouteRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedVisibleRangeIndexRoute =
   AuthenticatedVisibleRangeIndexRouteImport.update({
     id: '/visible-range/',
     path: '/visible-range/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedUsersIndexRoute = AuthenticatedUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedUserTagIndexRoute =
   AuthenticatedUserTagIndexRouteImport.update({
     id: '/user-tag/',
@@ -153,6 +218,11 @@ const AuthenticatedTeamSpaceIndexRoute =
     path: '/team-space/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTasksIndexRoute = AuthenticatedTasksIndexRouteImport.update({
+  id: '/tasks/',
+  path: '/tasks/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTagTypeIndexRoute =
   AuthenticatedTagTypeIndexRouteImport.update({
     id: '/tag-type/',
@@ -195,6 +265,12 @@ const AuthenticatedSysConfigIndexRoute =
     path: '/sys-config/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedSettingsIndexRoute =
+  AuthenticatedSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedSettingsRouteRoute,
+  } as any)
 const AuthenticatedOrgTreeIndexRoute =
   AuthenticatedOrgTreeIndexRouteImport.update({
     id: '/org-tree/',
@@ -218,23 +294,79 @@ const AuthenticatedInnerSpaceRoleIndexRoute =
     path: '/inner-space-role/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedHelpCenterIndexRoute =
+  AuthenticatedHelpCenterIndexRouteImport.update({
+    id: '/help-center/',
+    path: '/help-center/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedClientConfigIndexRoute =
   AuthenticatedClientConfigIndexRouteImport.update({
     id: '/client-config/',
     path: '/client-config/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedChatsIndexRoute = AuthenticatedChatsIndexRouteImport.update({
+  id: '/chats/',
+  path: '/chats/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppsIndexRoute = AuthenticatedAppsIndexRouteImport.update({
+  id: '/apps/',
+  path: '/apps/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAgentVendorIndexRoute =
   AuthenticatedAgentVendorIndexRouteImport.update({
     id: '/agent-vendor/',
     path: '/agent-vendor/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ClerkAuthenticatedUserManagementRoute =
+  ClerkAuthenticatedUserManagementRouteImport.update({
+    id: '/user-management',
+    path: '/user-management',
+    getParentRoute: () => ClerkAuthenticatedRouteRoute,
+  } as any)
+const ClerkauthSignUpRoute = ClerkauthSignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => ClerkauthRouteRoute,
+} as any)
+const ClerkauthSignInRoute = ClerkauthSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => ClerkauthRouteRoute,
+} as any)
 const ChatFlowTypeIdRoute = ChatFlowTypeIdRouteImport.update({
   id: '/chat/$flowType/$id',
   path: '/chat/$flowType/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedSettingsNotificationsRoute =
+  AuthenticatedSettingsNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedSettingsRouteRoute,
+  } as any)
+const AuthenticatedSettingsDisplayRoute =
+  AuthenticatedSettingsDisplayRouteImport.update({
+    id: '/display',
+    path: '/display',
+    getParentRoute: () => AuthenticatedSettingsRouteRoute,
+  } as any)
+const AuthenticatedSettingsAppearanceRoute =
+  AuthenticatedSettingsAppearanceRouteImport.update({
+    id: '/appearance',
+    path: '/appearance',
+    getParentRoute: () => AuthenticatedSettingsRouteRoute,
+  } as any)
+const AuthenticatedSettingsAccountRoute =
+  AuthenticatedSettingsAccountRouteImport.update({
+    id: '/account',
+    path: '/account',
+    getParentRoute: () => AuthenticatedSettingsRouteRoute,
+  } as any)
 const AuthenticatedLogOperateRoute = AuthenticatedLogOperateRouteImport.update({
   id: '/log/operate',
   path: '/log/operate',
@@ -564,7 +696,14 @@ const AuthenticatedSpaceResourceKnowledgeQaUploadIdRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
+  '/clerk': typeof ClerkAuthenticatedRouteRouteWithChildren
+  '/settings': typeof AuthenticatedSettingsRouteRouteWithChildren
+  '/clerk/': typeof ClerkauthRouteRouteWithChildren
+  '/forgot-password': typeof authForgotPasswordRoute
+  '/otp': typeof authOtpRoute
   '/sign-in': typeof authSignInRoute
+  '/sign-in-2': typeof authSignIn2Route
+  '/sign-up': typeof authSignUpRoute
   '/401': typeof errors401Route
   '/403': typeof errors403Route
   '/404': typeof errors404Route
@@ -580,13 +719,24 @@ export interface FileRoutesByFullPath {
   '/log/login': typeof AuthenticatedLogLoginRoute
   '/log/management': typeof AuthenticatedLogManagementRoute
   '/log/operate': typeof AuthenticatedLogOperateRoute
+  '/settings/account': typeof AuthenticatedSettingsAccountRoute
+  '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
+  '/settings/display': typeof AuthenticatedSettingsDisplayRoute
+  '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/chat/$flowType/$id': typeof ChatFlowTypeIdRoute
+  '/clerk/sign-in': typeof ClerkauthSignInRoute
+  '/clerk/sign-up': typeof ClerkauthSignUpRoute
+  '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/agent-vendor': typeof AuthenticatedAgentVendorIndexRoute
+  '/apps': typeof AuthenticatedAppsIndexRoute
+  '/chats': typeof AuthenticatedChatsIndexRoute
   '/client-config': typeof AuthenticatedClientConfigIndexRoute
+  '/help-center': typeof AuthenticatedHelpCenterIndexRoute
   '/inner-space-role': typeof AuthenticatedInnerSpaceRoleIndexRoute
   '/menu': typeof AuthenticatedMenuIndexRoute
   '/model-vendor': typeof AuthenticatedModelVendorIndexRoute
   '/org-tree': typeof AuthenticatedOrgTreeIndexRoute
+  '/settings/': typeof AuthenticatedSettingsIndexRoute
   '/sys-config': typeof AuthenticatedSysConfigIndexRoute
   '/sys-dict': typeof AuthenticatedSysDictIndexRoute
   '/sys-inner-role': typeof AuthenticatedSysInnerRoleIndexRoute
@@ -594,8 +744,10 @@ export interface FileRoutesByFullPath {
   '/sys-role': typeof AuthenticatedSysRoleIndexRoute
   '/sys-user': typeof AuthenticatedSysUserIndexRoute
   '/tag-type': typeof AuthenticatedTagTypeIndexRoute
+  '/tasks': typeof AuthenticatedTasksIndexRoute
   '/team-space': typeof AuthenticatedTeamSpaceIndexRoute
   '/user-tag': typeof AuthenticatedUserTagIndexRoute
+  '/users': typeof AuthenticatedUsersIndexRoute
   '/visible-range': typeof AuthenticatedVisibleRangeIndexRoute
   '/space/member/add-member': typeof AuthenticatedSpaceMemberAddMemberRoute
   '/space/member/edit-member': typeof AuthenticatedSpaceMemberEditMemberRoute
@@ -646,7 +798,12 @@ export interface FileRoutesByFullPath {
   '/space/resource/knowledge/qa/upload/$id': typeof AuthenticatedSpaceResourceKnowledgeQaUploadIdRoute
 }
 export interface FileRoutesByTo {
+  '/clerk': typeof ClerkAuthenticatedRouteRouteWithChildren
+  '/forgot-password': typeof authForgotPasswordRoute
+  '/otp': typeof authOtpRoute
   '/sign-in': typeof authSignInRoute
+  '/sign-in-2': typeof authSignIn2Route
+  '/sign-up': typeof authSignUpRoute
   '/401': typeof errors401Route
   '/403': typeof errors403Route
   '/404': typeof errors404Route
@@ -662,13 +819,24 @@ export interface FileRoutesByTo {
   '/log/login': typeof AuthenticatedLogLoginRoute
   '/log/management': typeof AuthenticatedLogManagementRoute
   '/log/operate': typeof AuthenticatedLogOperateRoute
+  '/settings/account': typeof AuthenticatedSettingsAccountRoute
+  '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
+  '/settings/display': typeof AuthenticatedSettingsDisplayRoute
+  '/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/chat/$flowType/$id': typeof ChatFlowTypeIdRoute
+  '/clerk/sign-in': typeof ClerkauthSignInRoute
+  '/clerk/sign-up': typeof ClerkauthSignUpRoute
+  '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/agent-vendor': typeof AuthenticatedAgentVendorIndexRoute
+  '/apps': typeof AuthenticatedAppsIndexRoute
+  '/chats': typeof AuthenticatedChatsIndexRoute
   '/client-config': typeof AuthenticatedClientConfigIndexRoute
+  '/help-center': typeof AuthenticatedHelpCenterIndexRoute
   '/inner-space-role': typeof AuthenticatedInnerSpaceRoleIndexRoute
   '/menu': typeof AuthenticatedMenuIndexRoute
   '/model-vendor': typeof AuthenticatedModelVendorIndexRoute
   '/org-tree': typeof AuthenticatedOrgTreeIndexRoute
+  '/settings': typeof AuthenticatedSettingsIndexRoute
   '/sys-config': typeof AuthenticatedSysConfigIndexRoute
   '/sys-dict': typeof AuthenticatedSysDictIndexRoute
   '/sys-inner-role': typeof AuthenticatedSysInnerRoleIndexRoute
@@ -676,8 +844,10 @@ export interface FileRoutesByTo {
   '/sys-role': typeof AuthenticatedSysRoleIndexRoute
   '/sys-user': typeof AuthenticatedSysUserIndexRoute
   '/tag-type': typeof AuthenticatedTagTypeIndexRoute
+  '/tasks': typeof AuthenticatedTasksIndexRoute
   '/team-space': typeof AuthenticatedTeamSpaceIndexRoute
   '/user-tag': typeof AuthenticatedUserTagIndexRoute
+  '/users': typeof AuthenticatedUsersIndexRoute
   '/visible-range': typeof AuthenticatedVisibleRangeIndexRoute
   '/space/member/add-member': typeof AuthenticatedSpaceMemberAddMemberRoute
   '/space/member/edit-member': typeof AuthenticatedSpaceMemberEditMemberRoute
@@ -730,7 +900,15 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/clerk': typeof ClerkRouteRouteWithChildren
+  '/_authenticated/settings': typeof AuthenticatedSettingsRouteRouteWithChildren
+  '/clerk/(auth)': typeof ClerkauthRouteRouteWithChildren
+  '/clerk/_authenticated': typeof ClerkAuthenticatedRouteRouteWithChildren
+  '/(auth)/forgot-password': typeof authForgotPasswordRoute
+  '/(auth)/otp': typeof authOtpRoute
   '/(auth)/sign-in': typeof authSignInRoute
+  '/(auth)/sign-in-2': typeof authSignIn2Route
+  '/(auth)/sign-up': typeof authSignUpRoute
   '/(errors)/401': typeof errors401Route
   '/(errors)/403': typeof errors403Route
   '/(errors)/404': typeof errors404Route
@@ -746,13 +924,24 @@ export interface FileRoutesById {
   '/_authenticated/log/login': typeof AuthenticatedLogLoginRoute
   '/_authenticated/log/management': typeof AuthenticatedLogManagementRoute
   '/_authenticated/log/operate': typeof AuthenticatedLogOperateRoute
+  '/_authenticated/settings/account': typeof AuthenticatedSettingsAccountRoute
+  '/_authenticated/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
+  '/_authenticated/settings/display': typeof AuthenticatedSettingsDisplayRoute
+  '/_authenticated/settings/notifications': typeof AuthenticatedSettingsNotificationsRoute
   '/chat/$flowType/$id': typeof ChatFlowTypeIdRoute
+  '/clerk/(auth)/sign-in': typeof ClerkauthSignInRoute
+  '/clerk/(auth)/sign-up': typeof ClerkauthSignUpRoute
+  '/clerk/_authenticated/user-management': typeof ClerkAuthenticatedUserManagementRoute
   '/_authenticated/agent-vendor/': typeof AuthenticatedAgentVendorIndexRoute
+  '/_authenticated/apps/': typeof AuthenticatedAppsIndexRoute
+  '/_authenticated/chats/': typeof AuthenticatedChatsIndexRoute
   '/_authenticated/client-config/': typeof AuthenticatedClientConfigIndexRoute
+  '/_authenticated/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/_authenticated/inner-space-role/': typeof AuthenticatedInnerSpaceRoleIndexRoute
   '/_authenticated/menu/': typeof AuthenticatedMenuIndexRoute
   '/_authenticated/model-vendor/': typeof AuthenticatedModelVendorIndexRoute
   '/_authenticated/org-tree/': typeof AuthenticatedOrgTreeIndexRoute
+  '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
   '/_authenticated/sys-config/': typeof AuthenticatedSysConfigIndexRoute
   '/_authenticated/sys-dict/': typeof AuthenticatedSysDictIndexRoute
   '/_authenticated/sys-inner-role/': typeof AuthenticatedSysInnerRoleIndexRoute
@@ -760,8 +949,10 @@ export interface FileRoutesById {
   '/_authenticated/sys-role/': typeof AuthenticatedSysRoleIndexRoute
   '/_authenticated/sys-user/': typeof AuthenticatedSysUserIndexRoute
   '/_authenticated/tag-type/': typeof AuthenticatedTagTypeIndexRoute
+  '/_authenticated/tasks/': typeof AuthenticatedTasksIndexRoute
   '/_authenticated/team-space/': typeof AuthenticatedTeamSpaceIndexRoute
   '/_authenticated/user-tag/': typeof AuthenticatedUserTagIndexRoute
+  '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
   '/_authenticated/visible-range/': typeof AuthenticatedVisibleRangeIndexRoute
   '/_authenticated/space/member/add-member': typeof AuthenticatedSpaceMemberAddMemberRoute
   '/_authenticated/space/member/edit-member': typeof AuthenticatedSpaceMemberEditMemberRoute
@@ -814,7 +1005,14 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/clerk'
+    | '/settings'
+    | '/clerk/'
+    | '/forgot-password'
+    | '/otp'
     | '/sign-in'
+    | '/sign-in-2'
+    | '/sign-up'
     | '/401'
     | '/403'
     | '/404'
@@ -830,13 +1028,24 @@ export interface FileRouteTypes {
     | '/log/login'
     | '/log/management'
     | '/log/operate'
+    | '/settings/account'
+    | '/settings/appearance'
+    | '/settings/display'
+    | '/settings/notifications'
     | '/chat/$flowType/$id'
+    | '/clerk/sign-in'
+    | '/clerk/sign-up'
+    | '/clerk/user-management'
     | '/agent-vendor'
+    | '/apps'
+    | '/chats'
     | '/client-config'
+    | '/help-center'
     | '/inner-space-role'
     | '/menu'
     | '/model-vendor'
     | '/org-tree'
+    | '/settings/'
     | '/sys-config'
     | '/sys-dict'
     | '/sys-inner-role'
@@ -844,8 +1053,10 @@ export interface FileRouteTypes {
     | '/sys-role'
     | '/sys-user'
     | '/tag-type'
+    | '/tasks'
     | '/team-space'
     | '/user-tag'
+    | '/users'
     | '/visible-range'
     | '/space/member/add-member'
     | '/space/member/edit-member'
@@ -896,7 +1107,12 @@ export interface FileRouteTypes {
     | '/space/resource/knowledge/qa/upload/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/clerk'
+    | '/forgot-password'
+    | '/otp'
     | '/sign-in'
+    | '/sign-in-2'
+    | '/sign-up'
     | '/401'
     | '/403'
     | '/404'
@@ -912,13 +1128,24 @@ export interface FileRouteTypes {
     | '/log/login'
     | '/log/management'
     | '/log/operate'
+    | '/settings/account'
+    | '/settings/appearance'
+    | '/settings/display'
+    | '/settings/notifications'
     | '/chat/$flowType/$id'
+    | '/clerk/sign-in'
+    | '/clerk/sign-up'
+    | '/clerk/user-management'
     | '/agent-vendor'
+    | '/apps'
+    | '/chats'
     | '/client-config'
+    | '/help-center'
     | '/inner-space-role'
     | '/menu'
     | '/model-vendor'
     | '/org-tree'
+    | '/settings'
     | '/sys-config'
     | '/sys-dict'
     | '/sys-inner-role'
@@ -926,8 +1153,10 @@ export interface FileRouteTypes {
     | '/sys-role'
     | '/sys-user'
     | '/tag-type'
+    | '/tasks'
     | '/team-space'
     | '/user-tag'
+    | '/users'
     | '/visible-range'
     | '/space/member/add-member'
     | '/space/member/edit-member'
@@ -979,7 +1208,15 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_authenticated'
+    | '/clerk'
+    | '/_authenticated/settings'
+    | '/clerk/(auth)'
+    | '/clerk/_authenticated'
+    | '/(auth)/forgot-password'
+    | '/(auth)/otp'
     | '/(auth)/sign-in'
+    | '/(auth)/sign-in-2'
+    | '/(auth)/sign-up'
     | '/(errors)/401'
     | '/(errors)/403'
     | '/(errors)/404'
@@ -995,13 +1232,24 @@ export interface FileRouteTypes {
     | '/_authenticated/log/login'
     | '/_authenticated/log/management'
     | '/_authenticated/log/operate'
+    | '/_authenticated/settings/account'
+    | '/_authenticated/settings/appearance'
+    | '/_authenticated/settings/display'
+    | '/_authenticated/settings/notifications'
     | '/chat/$flowType/$id'
+    | '/clerk/(auth)/sign-in'
+    | '/clerk/(auth)/sign-up'
+    | '/clerk/_authenticated/user-management'
     | '/_authenticated/agent-vendor/'
+    | '/_authenticated/apps/'
+    | '/_authenticated/chats/'
     | '/_authenticated/client-config/'
+    | '/_authenticated/help-center/'
     | '/_authenticated/inner-space-role/'
     | '/_authenticated/menu/'
     | '/_authenticated/model-vendor/'
     | '/_authenticated/org-tree/'
+    | '/_authenticated/settings/'
     | '/_authenticated/sys-config/'
     | '/_authenticated/sys-dict/'
     | '/_authenticated/sys-inner-role/'
@@ -1009,8 +1257,10 @@ export interface FileRouteTypes {
     | '/_authenticated/sys-role/'
     | '/_authenticated/sys-user/'
     | '/_authenticated/tag-type/'
+    | '/_authenticated/tasks/'
     | '/_authenticated/team-space/'
     | '/_authenticated/user-tag/'
+    | '/_authenticated/users/'
     | '/_authenticated/visible-range/'
     | '/_authenticated/space/member/add-member'
     | '/_authenticated/space/member/edit-member'
@@ -1063,7 +1313,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ClerkRouteRoute: typeof ClerkRouteRouteWithChildren
+  authForgotPasswordRoute: typeof authForgotPasswordRoute
+  authOtpRoute: typeof authOtpRoute
   authSignInRoute: typeof authSignInRoute
+  authSignIn2Route: typeof authSignIn2Route
+  authSignUpRoute: typeof authSignUpRoute
   errors401Route: typeof errors401Route
   errors403Route: typeof errors403Route
   errors404Route: typeof errors404Route
@@ -1075,6 +1330,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/clerk': {
+      id: '/clerk'
+      path: '/clerk'
+      fullPath: '/clerk'
+      preLoaderRoute: typeof ClerkRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -1131,6 +1393,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof errors401RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(auth)/sign-up': {
+      id: '/(auth)/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof authSignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(auth)/sign-in-2': {
+      id: '/(auth)/sign-in-2'
+      path: '/sign-in-2'
+      fullPath: '/sign-in-2'
+      preLoaderRoute: typeof authSignIn2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(auth)/sign-in': {
       id: '/(auth)/sign-in'
       path: '/sign-in'
@@ -1138,11 +1414,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authSignInRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(auth)/otp': {
+      id: '/(auth)/otp'
+      path: '/otp'
+      fullPath: '/otp'
+      preLoaderRoute: typeof authOtpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(auth)/forgot-password': {
+      id: '/(auth)/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof authForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clerk/_authenticated': {
+      id: '/clerk/_authenticated'
+      path: ''
+      fullPath: '/clerk'
+      preLoaderRoute: typeof ClerkAuthenticatedRouteRouteImport
+      parentRoute: typeof ClerkRouteRoute
+    }
+    '/clerk/(auth)': {
+      id: '/clerk/(auth)'
+      path: '/'
+      fullPath: '/clerk/'
+      preLoaderRoute: typeof ClerkauthRouteRouteImport
+      parentRoute: typeof ClerkRouteRoute
+    }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/visible-range/': {
       id: '/_authenticated/visible-range/'
       path: '/visible-range'
       fullPath: '/visible-range'
       preLoaderRoute: typeof AuthenticatedVisibleRangeIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/users/': {
+      id: '/_authenticated/users/'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof AuthenticatedUsersIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/user-tag/': {
@@ -1157,6 +1475,13 @@ declare module '@tanstack/react-router' {
       path: '/team-space'
       fullPath: '/team-space'
       preLoaderRoute: typeof AuthenticatedTeamSpaceIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tasks/': {
+      id: '/_authenticated/tasks/'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof AuthenticatedTasksIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/tag-type/': {
@@ -1208,6 +1533,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSysConfigIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/settings/': {
+      id: '/_authenticated/settings/'
+      path: '/'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof AuthenticatedSettingsIndexRouteImport
+      parentRoute: typeof AuthenticatedSettingsRouteRoute
+    }
     '/_authenticated/org-tree/': {
       id: '/_authenticated/org-tree/'
       path: '/org-tree'
@@ -1236,11 +1568,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInnerSpaceRoleIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/help-center/': {
+      id: '/_authenticated/help-center/'
+      path: '/help-center'
+      fullPath: '/help-center'
+      preLoaderRoute: typeof AuthenticatedHelpCenterIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/client-config/': {
       id: '/_authenticated/client-config/'
       path: '/client-config'
       fullPath: '/client-config'
       preLoaderRoute: typeof AuthenticatedClientConfigIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/chats/': {
+      id: '/_authenticated/chats/'
+      path: '/chats'
+      fullPath: '/chats'
+      preLoaderRoute: typeof AuthenticatedChatsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/apps/': {
+      id: '/_authenticated/apps/'
+      path: '/apps'
+      fullPath: '/apps'
+      preLoaderRoute: typeof AuthenticatedAppsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/agent-vendor/': {
@@ -1250,12 +1603,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAgentVendorIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/clerk/_authenticated/user-management': {
+      id: '/clerk/_authenticated/user-management'
+      path: '/user-management'
+      fullPath: '/clerk/user-management'
+      preLoaderRoute: typeof ClerkAuthenticatedUserManagementRouteImport
+      parentRoute: typeof ClerkAuthenticatedRouteRoute
+    }
+    '/clerk/(auth)/sign-up': {
+      id: '/clerk/(auth)/sign-up'
+      path: '/sign-up'
+      fullPath: '/clerk/sign-up'
+      preLoaderRoute: typeof ClerkauthSignUpRouteImport
+      parentRoute: typeof ClerkauthRouteRoute
+    }
+    '/clerk/(auth)/sign-in': {
+      id: '/clerk/(auth)/sign-in'
+      path: '/sign-in'
+      fullPath: '/clerk/sign-in'
+      preLoaderRoute: typeof ClerkauthSignInRouteImport
+      parentRoute: typeof ClerkauthRouteRoute
+    }
     '/chat/$flowType/$id': {
       id: '/chat/$flowType/$id'
       path: '/chat/$flowType/$id'
       fullPath: '/chat/$flowType/$id'
       preLoaderRoute: typeof ChatFlowTypeIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/settings/notifications': {
+      id: '/_authenticated/settings/notifications'
+      path: '/notifications'
+      fullPath: '/settings/notifications'
+      preLoaderRoute: typeof AuthenticatedSettingsNotificationsRouteImport
+      parentRoute: typeof AuthenticatedSettingsRouteRoute
+    }
+    '/_authenticated/settings/display': {
+      id: '/_authenticated/settings/display'
+      path: '/display'
+      fullPath: '/settings/display'
+      preLoaderRoute: typeof AuthenticatedSettingsDisplayRouteImport
+      parentRoute: typeof AuthenticatedSettingsRouteRoute
+    }
+    '/_authenticated/settings/appearance': {
+      id: '/_authenticated/settings/appearance'
+      path: '/appearance'
+      fullPath: '/settings/appearance'
+      preLoaderRoute: typeof AuthenticatedSettingsAppearanceRouteImport
+      parentRoute: typeof AuthenticatedSettingsRouteRoute
+    }
+    '/_authenticated/settings/account': {
+      id: '/_authenticated/settings/account'
+      path: '/account'
+      fullPath: '/settings/account'
+      preLoaderRoute: typeof AuthenticatedSettingsAccountRouteImport
+      parentRoute: typeof AuthenticatedSettingsRouteRoute
     }
     '/_authenticated/log/operate': {
       id: '/_authenticated/log/operate'
@@ -1645,7 +2047,31 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedSettingsRouteRouteChildren {
+  AuthenticatedSettingsAccountRoute: typeof AuthenticatedSettingsAccountRoute
+  AuthenticatedSettingsAppearanceRoute: typeof AuthenticatedSettingsAppearanceRoute
+  AuthenticatedSettingsDisplayRoute: typeof AuthenticatedSettingsDisplayRoute
+  AuthenticatedSettingsNotificationsRoute: typeof AuthenticatedSettingsNotificationsRoute
+  AuthenticatedSettingsIndexRoute: typeof AuthenticatedSettingsIndexRoute
+}
+
+const AuthenticatedSettingsRouteRouteChildren: AuthenticatedSettingsRouteRouteChildren =
+  {
+    AuthenticatedSettingsAccountRoute: AuthenticatedSettingsAccountRoute,
+    AuthenticatedSettingsAppearanceRoute: AuthenticatedSettingsAppearanceRoute,
+    AuthenticatedSettingsDisplayRoute: AuthenticatedSettingsDisplayRoute,
+    AuthenticatedSettingsNotificationsRoute:
+      AuthenticatedSettingsNotificationsRoute,
+    AuthenticatedSettingsIndexRoute: AuthenticatedSettingsIndexRoute,
+  }
+
+const AuthenticatedSettingsRouteRouteWithChildren =
+  AuthenticatedSettingsRouteRoute._addFileChildren(
+    AuthenticatedSettingsRouteRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedSettingsRouteRoute: typeof AuthenticatedSettingsRouteRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedErrorsErrorRoute: typeof AuthenticatedErrorsErrorRoute
   AuthenticatedInnerSpaceRoleAddRoute: typeof AuthenticatedInnerSpaceRoleAddRoute
@@ -1656,7 +2082,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedLogManagementRoute: typeof AuthenticatedLogManagementRoute
   AuthenticatedLogOperateRoute: typeof AuthenticatedLogOperateRoute
   AuthenticatedAgentVendorIndexRoute: typeof AuthenticatedAgentVendorIndexRoute
+  AuthenticatedAppsIndexRoute: typeof AuthenticatedAppsIndexRoute
+  AuthenticatedChatsIndexRoute: typeof AuthenticatedChatsIndexRoute
   AuthenticatedClientConfigIndexRoute: typeof AuthenticatedClientConfigIndexRoute
+  AuthenticatedHelpCenterIndexRoute: typeof AuthenticatedHelpCenterIndexRoute
   AuthenticatedInnerSpaceRoleIndexRoute: typeof AuthenticatedInnerSpaceRoleIndexRoute
   AuthenticatedMenuIndexRoute: typeof AuthenticatedMenuIndexRoute
   AuthenticatedModelVendorIndexRoute: typeof AuthenticatedModelVendorIndexRoute
@@ -1668,8 +2097,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSysRoleIndexRoute: typeof AuthenticatedSysRoleIndexRoute
   AuthenticatedSysUserIndexRoute: typeof AuthenticatedSysUserIndexRoute
   AuthenticatedTagTypeIndexRoute: typeof AuthenticatedTagTypeIndexRoute
+  AuthenticatedTasksIndexRoute: typeof AuthenticatedTasksIndexRoute
   AuthenticatedTeamSpaceIndexRoute: typeof AuthenticatedTeamSpaceIndexRoute
   AuthenticatedUserTagIndexRoute: typeof AuthenticatedUserTagIndexRoute
+  AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
   AuthenticatedVisibleRangeIndexRoute: typeof AuthenticatedVisibleRangeIndexRoute
   AuthenticatedSpaceMemberAddMemberRoute: typeof AuthenticatedSpaceMemberAddMemberRoute
   AuthenticatedSpaceMemberEditMemberRoute: typeof AuthenticatedSpaceMemberEditMemberRoute
@@ -1721,6 +2152,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedSettingsRouteRoute: AuthenticatedSettingsRouteRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedErrorsErrorRoute: AuthenticatedErrorsErrorRoute,
   AuthenticatedInnerSpaceRoleAddRoute: AuthenticatedInnerSpaceRoleAddRoute,
@@ -1731,7 +2163,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedLogManagementRoute: AuthenticatedLogManagementRoute,
   AuthenticatedLogOperateRoute: AuthenticatedLogOperateRoute,
   AuthenticatedAgentVendorIndexRoute: AuthenticatedAgentVendorIndexRoute,
+  AuthenticatedAppsIndexRoute: AuthenticatedAppsIndexRoute,
+  AuthenticatedChatsIndexRoute: AuthenticatedChatsIndexRoute,
   AuthenticatedClientConfigIndexRoute: AuthenticatedClientConfigIndexRoute,
+  AuthenticatedHelpCenterIndexRoute: AuthenticatedHelpCenterIndexRoute,
   AuthenticatedInnerSpaceRoleIndexRoute: AuthenticatedInnerSpaceRoleIndexRoute,
   AuthenticatedMenuIndexRoute: AuthenticatedMenuIndexRoute,
   AuthenticatedModelVendorIndexRoute: AuthenticatedModelVendorIndexRoute,
@@ -1743,8 +2178,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSysRoleIndexRoute: AuthenticatedSysRoleIndexRoute,
   AuthenticatedSysUserIndexRoute: AuthenticatedSysUserIndexRoute,
   AuthenticatedTagTypeIndexRoute: AuthenticatedTagTypeIndexRoute,
+  AuthenticatedTasksIndexRoute: AuthenticatedTasksIndexRoute,
   AuthenticatedTeamSpaceIndexRoute: AuthenticatedTeamSpaceIndexRoute,
   AuthenticatedUserTagIndexRoute: AuthenticatedUserTagIndexRoute,
+  AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
   AuthenticatedVisibleRangeIndexRoute: AuthenticatedVisibleRangeIndexRoute,
   AuthenticatedSpaceMemberAddMemberRoute:
     AuthenticatedSpaceMemberAddMemberRoute,
@@ -1830,9 +2267,57 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface ClerkauthRouteRouteChildren {
+  ClerkauthSignInRoute: typeof ClerkauthSignInRoute
+  ClerkauthSignUpRoute: typeof ClerkauthSignUpRoute
+}
+
+const ClerkauthRouteRouteChildren: ClerkauthRouteRouteChildren = {
+  ClerkauthSignInRoute: ClerkauthSignInRoute,
+  ClerkauthSignUpRoute: ClerkauthSignUpRoute,
+}
+
+const ClerkauthRouteRouteWithChildren = ClerkauthRouteRoute._addFileChildren(
+  ClerkauthRouteRouteChildren,
+)
+
+interface ClerkAuthenticatedRouteRouteChildren {
+  ClerkAuthenticatedUserManagementRoute: typeof ClerkAuthenticatedUserManagementRoute
+}
+
+const ClerkAuthenticatedRouteRouteChildren: ClerkAuthenticatedRouteRouteChildren =
+  {
+    ClerkAuthenticatedUserManagementRoute:
+      ClerkAuthenticatedUserManagementRoute,
+  }
+
+const ClerkAuthenticatedRouteRouteWithChildren =
+  ClerkAuthenticatedRouteRoute._addFileChildren(
+    ClerkAuthenticatedRouteRouteChildren,
+  )
+
+interface ClerkRouteRouteChildren {
+  ClerkauthRouteRoute: typeof ClerkauthRouteRouteWithChildren
+  ClerkAuthenticatedRouteRoute: typeof ClerkAuthenticatedRouteRouteWithChildren
+}
+
+const ClerkRouteRouteChildren: ClerkRouteRouteChildren = {
+  ClerkauthRouteRoute: ClerkauthRouteRouteWithChildren,
+  ClerkAuthenticatedRouteRoute: ClerkAuthenticatedRouteRouteWithChildren,
+}
+
+const ClerkRouteRouteWithChildren = ClerkRouteRoute._addFileChildren(
+  ClerkRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ClerkRouteRoute: ClerkRouteRouteWithChildren,
+  authForgotPasswordRoute: authForgotPasswordRoute,
+  authOtpRoute: authOtpRoute,
   authSignInRoute: authSignInRoute,
+  authSignIn2Route: authSignIn2Route,
+  authSignUpRoute: authSignUpRoute,
   errors401Route: errors401Route,
   errors403Route: errors403Route,
   errors404Route: errors404Route,
