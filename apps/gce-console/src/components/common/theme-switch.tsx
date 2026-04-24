@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Check, Moon, Palette, Sun } from 'lucide-react'
+import { Check, Moon, Palette, Settings, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTheme } from '@/context/theme-provider'
 import { Button } from '@gce/ui'
@@ -10,10 +10,13 @@ import {
   DropdownMenuTrigger,
 } from '@gce/ui'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from '@tanstack/react-router'
+import { toast } from 'sonner'
 
 export function ThemeSwitch() {
   const { theme, setTheme, customColors } = useTheme()
   const { t } = useTranslation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     let themeColor = '#fff'
@@ -25,6 +28,22 @@ export function ThemeSwitch() {
     const metaThemeColor = document.querySelector("meta[name='theme-color']")
     if (metaThemeColor) metaThemeColor.setAttribute('content', themeColor)
   }, [theme, customColors.primary])
+
+  const handleCustomTheme = () => {
+    if (theme !== 'custom') {
+      setTheme('custom')
+      toast('已切换到自定义配色模式', {
+        description: '点击下方按钮前往设置页面调整颜色',
+        action: {
+          label: '设置',
+          onClick: () => navigate({ to: '/settings/appearance' }),
+        },
+        icon: <Palette size={16} />,
+      })
+    } else {
+      navigate({ to: '/settings/appearance' })
+    }
+  }
 
   return (
     <DropdownMenu modal={false}>
@@ -60,9 +79,9 @@ export function ThemeSwitch() {
             className={cn('ms-auto', theme !== 'system' && 'hidden')}
           />
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('custom')}>
+        <DropdownMenuItem onClick={handleCustomTheme}>
           <div className='flex items-center gap-2 me-2'>
-            <Palette size={14} />
+            {theme === 'custom' ? <Settings size={14} /> : <Palette size={14} />}
             <div className='flex -space-x-1'>
               <div
                 className='w-3 h-3 rounded-full border border-white'
@@ -79,10 +98,14 @@ export function ThemeSwitch() {
             </div>
           </div>
           {t('page.system.customTheme')}
-          <Check
-            size={14}
-            className={cn('ms-auto', theme !== 'custom' && 'hidden')}
-          />
+          {theme === 'custom' ? (
+            <Settings size={14} className={cn('ms-auto opacity-50')} />
+          ) : (
+            <Check
+              size={14}
+              className={cn('ms-auto', theme !== 'custom' && 'hidden')}
+            />
+          )}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
