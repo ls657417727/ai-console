@@ -385,7 +385,7 @@ export default function RecommendAgent() {
           </div>
         </div>
 
-        <div className='relative rounded-[8px] border border-[#E1E3EF] bg-white p-[16px_24px] overflow-hidden'>
+        <div className='relative rounded-[8px] bg-[#F5F6FB] p-[16px_24px] overflow-hidden'>
           <div className='absolute right-0 top-0 h-full w-[400px] bg-no-repeat bg-right-top bg-contain' style={{ backgroundImage: `url(${desBgImg})` }}></div>
           <div className='relative z-10 flex flex-col gap-4'>
             <h2 className='text-[14px] font-semibold text-text-primary'>
@@ -407,8 +407,8 @@ export default function RecommendAgent() {
                   </p>
                 </div>
                 <div className='relative flex-shrink-0'>
-                  <img src={des1Img} className='w-[80px] h-[60px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
-                  <img src={des1ActiveImg} className='absolute top-0 right-0 w-[80px] h-[60px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
+                  <img src={des1Img} className='w-auto h-[80px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
+                  <img src={des1ActiveImg} className='absolute top-0 right-0 w-auto h-[80px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
                 </div>
               </div>
 
@@ -421,8 +421,8 @@ export default function RecommendAgent() {
                   </h3>
                 </div>
                 <div className='relative flex-shrink-0'>
-                  <img src={des2Img} className='w-[80px] h-[60px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
-                  <img src={des2ActiveImg} className='absolute top-0 right-0 w-[80px] h-[60px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
+                  <img src={des2Img} className='w-auto h-[80px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
+                  <img src={des2ActiveImg} className='absolute top-0 right-0 w-auto h-[80px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
                 </div>
               </div>
 
@@ -435,8 +435,8 @@ export default function RecommendAgent() {
                   </h3>
                 </div>
                 <div className='relative flex-shrink-0'>
-                  <img src={des3Img} className='w-[80px] h-[60px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
-                  <img src={des3ActiveImg} className='absolute top-0 right-0 w-[80px] h-[60px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
+                  <img src={des3Img} className='w-auto h-[80px] transition-opacity duration-300 group-hover:opacity-0' alt='' />
+                  <img src={des3ActiveImg} className='absolute top-0 right-0 w-auto h-[80px] transition-opacity duration-300 opacity-0 group-hover:opacity-100' alt='' />
                 </div>
               </div>
             </div>
