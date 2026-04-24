@@ -689,6 +689,7 @@
       "lightTheme": "Light",
       "darkTheme": "Dark",
       "systemTheme": "System Default",
+      "customTheme": "Custom Colors",
       "system": "System",
       "sidebar": "Sidebar",
       "insetMode": "Inset",
