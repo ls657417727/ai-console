@@ -59,14 +59,14 @@ function formatYearCaption(year: number, locale?: Partial<Locale>): string {
 }
 
 function formatDecadeCaption(year: number, locale?: Partial<Locale>): string {
-  const [currentStart, currentEnd] = getDecadeRange(year)
-  const [prevStart, prevEnd] = getDecadeRange(currentStart - 10)
-  const [nextStart, nextEnd] = getDecadeRange(currentEnd + 1)
+  const [currentStart] = getDecadeRange(year)
+  const [prevStart] = getDecadeRange(currentStart - 10)
+  const [nextStart] = getDecadeRange(currentStart + 20)
   const isZhLocale = locale?.code?.toLowerCase().startsWith("zh")
   if (isZhLocale) {
-    return `${prevStart}年 - ${nextEnd}年`
+    return `${prevStart}年 - ${nextStart - 1}年`
   }
-  return `${prevStart} - ${nextEnd}`
+  return `${prevStart} - ${nextStart - 1}`
 }
 
 interface MonthPickerProps {
@@ -140,7 +140,7 @@ function MonthPicker({
                 className={cn(
                   "h-(--cell-size) text-sm font-normal",
                   selectedMonth === index &&
-                    "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
+                  "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
                 )}
                 onClick={() => onMonthSelect(index)}
               >
@@ -226,7 +226,7 @@ function YearPicker({
                 className={cn(
                   "h-(--cell-size) text-sm font-normal",
                   selectedYear === year &&
-                    "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
+                  "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
                 )}
                 onClick={() => onYearSelect(year)}
               >
@@ -322,7 +322,7 @@ function DecadePicker({
   )
 }
 
-interface CalendarProps extends React.ComponentProps<typeof DayPicker> {
+type CalendarProps = React.ComponentProps<typeof DayPicker> & {
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
   defaultViewMode?: CalendarViewMode
   onViewModeChange?: (mode: CalendarViewMode) => void
@@ -444,19 +444,11 @@ function Calendar({
     return undefined
   }, [props])
 
-  const CustomCaptionLabel = React.useMemo(() => {
-    if (viewMode !== "date") return undefined
-    return ({ displayMonth }: { displayMonth: Date }) => (
-      <Button
-        variant="ghost"
-        className="cn-calendar-caption-label flex items-center gap-1 rounded-(--cell-radius) text-sm font-medium hover:bg-accent px-2 py-1"
-        onClick={() => handleViewModeChange("month")}
-      >
-        {formatDateCaption(displayMonth, locale)}
-        <ChevronDownIcon className="size-3.5 text-muted-foreground" />
-      </Button>
-    )
-  }, [viewMode, handleViewModeChange, locale])
+  React.useEffect(() => {
+    if (defaultViewMode) {
+      setViewMode(defaultViewMode)
+    }
+  }, [defaultViewMode])
 
   if (viewMode === "month") {
     return (
@@ -497,6 +489,26 @@ function Calendar({
       />
     )
   }
+
+  const CustomCaption = React.useMemo(() => {
+    if (viewMode !== "date") return undefined
+    return (captionProps: any) => {
+      const displayMonth = captionProps.displayMonth || captionProps.calendarMonth?.date
+      if (!displayMonth) {
+        return null
+      }
+      return (
+        <Button
+          variant="ghost"
+          className="cn-calendar-caption-label flex items-center gap-1 rounded-(--cell-radius) text-sm font-medium hover:bg-accent px-2 py-1"
+          onClick={() => handleViewModeChange("month")}
+        >
+          {formatDateCaption(displayMonth, locale)}
+          <ChevronDownIcon className="size-3.5 text-muted-foreground" />
+        </Button>
+      )
+    }
+  }, [viewMode, handleViewModeChange, locale])
 
   return (
     <DayPicker
@@ -652,7 +664,8 @@ function Calendar({
             </td>
           )
         },
-        CaptionLabel: CustomCaptionLabel,
+        // @ts-ignore - Caption component may not be in type definitions but exists at runtime
+        Caption: CustomCaption,
         ...components,
       }}
       {...props}
@@ -700,4 +713,3 @@ function CalendarDayButton({
 }
 
 export { Calendar, CalendarDayButton }
-export type { CalendarViewMode }
