@@ -72,7 +72,7 @@ export default ({ mode }: ConfigEnv): UserConfig => {
     ],
     server: {
       host: '0.0.0.0',
-      port: 3001,
+      port: 3031,
       proxy: {
         ...proxyTargets,
       },
