@@ -3,7 +3,7 @@
 import * as React from "react"
 import { format, isValid, parse } from "date-fns"
 import { Calendar as CalendarIcon, MoveRight } from "lucide-react"
-import type { DateRange } from "react-day-picker"
+import type { DateRange, Locale } from "react-day-picker"
 
 import InputClear from "@/custom/input-clear"
 import { cn } from "@/lib/utils"
@@ -35,7 +35,7 @@ export interface DateRangePickerProps
   value?: DateRangeValue
   defaultValue?: DateRangeValue
   onValueChange?: (value: DateRangeValue) => void
-  locale?: React.ComponentProps<typeof Calendar>["locale"]
+  locale?: Partial<Locale>
   showTime?: DateRangeShowTime
   format?: string
   valueFormat?: string
@@ -311,7 +311,7 @@ export function DateRangePicker({
             mode="range"
             defaultMonth={dateRange?.from}
             selected={dateRange}
-            onSelect={(nextRange) => updateRange(nextRange)}
+            onSelect={(nextRange: DateRange | undefined) => updateRange(nextRange)}
             numberOfMonths={numberOfMonths}
             disabled={disabled}
           />
