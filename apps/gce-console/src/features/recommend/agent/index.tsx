@@ -52,6 +52,8 @@ export default function RecommendAgent() {
   const [showQRCode, setShowQRCode] = useState(false)
   const [qrColor, setQrColor] = useState('#000000')
   const [qrSize, setQrSize] = useState(256)
+  const [qrIcon, setQrIcon] = useState('')
+  const [qrIconSize, setQrIconSize] = useState(40)
 
   const flowTypeOptions = [
     { value: 1, label: t('buildPage.flowType.skill') },
@@ -370,6 +372,21 @@ export default function RecommendAgent() {
     []
   )
 
+  const handleQrIconChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setQrIcon(event.target.value)
+    },
+    []
+  )
+
+  const handleQrIconSizeChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const size = parseInt(event.target.value) || 40
+      setQrIconSize(Math.max(20, Math.min(120, size)))
+    },
+    []
+  )
+
   return (
     <div className='card-page relative flex min-h-0 flex-1 flex-col bg-[#FAFBFC]'>
       <div className='absolute top-0 w-full'>
@@ -464,6 +481,35 @@ export default function RecommendAgent() {
                     />
                   </div>
                 </div>
+                <div>
+                  <label className='block text-sm font-medium text-text-regular mb-2'>
+                    图标 URL (可选)
+                  </label>
+                  <input
+                    type='text'
+                    value={qrIcon}
+                    onChange={handleQrIconChange}
+                    placeholder='输入图标图片的 URL，留空则不显示图标'
+                    className='w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent'
+                  />
+                  <p className='text-xs text-text-hint mt-1'>
+                    提示：输入图片 URL 后，图标将显示在二维码中间
+                  </p>
+                </div>
+                <div>
+                  <label className='block text-sm font-medium text-text-regular mb-2'>
+                    图标尺寸 (20-120)
+                  </label>
+                  <input
+                    type='number'
+                    min='20'
+                    max='120'
+                    value={qrIconSize}
+                    onChange={handleQrIconSizeChange}
+                    disabled={!qrIcon}
+                    className='w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed'
+                  />
+                </div>
               </div>
               <div className='flex flex-col items-center justify-center'>
                 <div className='bg-white p-4 rounded-lg shadow-sm border border-border'>
@@ -472,6 +518,8 @@ export default function RecommendAgent() {
                       value={qrValue}
                       size={qrSize}
                       color={qrColor}
+                      icon={qrIcon || undefined}
+                      iconSize={qrIconSize}
                     />
                   ) : (
                     <div className='flex items-center justify-center h-64 w-64 bg-gray-100 rounded-md text-gray-400'>
@@ -479,9 +527,15 @@ export default function RecommendAgent() {
                     </div>
                   )}
                 </div>
-                <p className='mt-4 text-sm text-text-hint text-center max-w-xs'>
-                  扫描二维码即可获取输入的内容。支持网址、文本等任意字符串。
-                </p>
+                <div className='mt-4 text-sm text-text-hint text-center max-w-xs space-y-1'>
+                  <p>扫描二维码即可获取输入的内容。</p>
+                  <p>支持网址、文本等任意字符串。</p>
+                  {qrIcon && (
+                    <p className='text-primary font-medium'>
+                      已启用图标模式，图标将显示在二维码中间
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
           </div>
