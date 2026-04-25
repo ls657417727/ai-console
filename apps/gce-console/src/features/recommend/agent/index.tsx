@@ -17,12 +17,13 @@ import {
 } from '@/servers'
 import AgentSquareCard from './card'
 import { useNavigate } from '@tanstack/react-router'
-import { Plus } from 'lucide-react'
+import { Plus, QrCode } from 'lucide-react'
 import { Button } from '@gce/ui'
 import { StartBg } from '@/components/common/star-bg'
 import { SearchInput } from '@/components/common/input-search'
 import searchIconImg from '@/assets/imgs/search-icon.png'
 import Loading from "@/components/common/loading";
+import QRCode from '@/components/qr-code';
 
 type TagOption = {
   label: string
@@ -46,6 +47,13 @@ export default function RecommendAgent() {
   const loadingMoreRef = useRef(false)
   const reachedListEndRef = useRef(false)
   const queryVersionRef = useRef(0)
+
+  const [qrValue, setQrValue] = useState('https://www.example.com')
+  const [showQRCode, setShowQRCode] = useState(false)
+  const [qrColor, setQrColor] = useState('#000000')
+  const [qrSize, setQrSize] = useState(256)
+  const [qrIcon, setQrIcon] = useState('')
+  const [qrIconSize, setQrIconSize] = useState(40)
 
   const flowTypeOptions = [
     { value: 1, label: t('buildPage.flowType.skill') },
@@ -342,6 +350,43 @@ export default function RecommendAgent() {
 
   const showInitialLoading = loading && data.length === 0 && currentPage === 1
 
+  const handleQrValueChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setQrValue(event.target.value)
+    },
+    []
+  )
+
+  const handleQrColorChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setQrColor(event.target.value)
+    },
+    []
+  )
+
+  const handleQrSizeChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const size = parseInt(event.target.value) || 256
+      setQrSize(Math.max(100, Math.min(512, size)))
+    },
+    []
+  )
+
+  const handleQrIconChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setQrIcon(event.target.value)
+    },
+    []
+  )
+
+  const handleQrIconSizeChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const size = parseInt(event.target.value) || 40
+      setQrIconSize(Math.max(20, Math.min(120, size)))
+    },
+    []
+  )
+
   return (
     <div className='card-page relative flex min-h-0 flex-1 flex-col bg-[#FAFBFC]'>
       <div className='absolute top-0 w-full'>
@@ -375,8 +420,126 @@ export default function RecommendAgent() {
               <Plus></Plus>
               {t('buildPage.createAgent')}
             </Button>
+            <Button
+              variant='outline'
+              onClick={() => setShowQRCode(!showQRCode)}
+            >
+              <QrCode className='mr-2 h-4 w-4' />
+              二维码生成
+            </Button>
           </div>
         </div>
+
+        {showQRCode && (
+          <div className='bg-white rounded-lg shadow-card p-6'>
+            <h2 className='text-lg font-semibold mb-4 text-text-primary'>二维码生成器</h2>
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+              <div className='flex flex-col gap-4'>
+                <div>
+                  <label className='block text-sm font-medium text-text-regular mb-2'>
+                    输入内容
+                  </label>
+                  <input
+                    type='text'
+                    value={qrValue}
+                    onChange={handleQrValueChange}
+                    placeholder='输入要生成二维码的内容'
+                    className='w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent'
+                  />
+                </div>
+                <div className='grid grid-cols-2 gap-4'>
+                  <div>
+                    <label className='block text-sm font-medium text-text-regular mb-2'>
+                      二维码颜色
+                    </label>
+                    <div className='flex items-center gap-2'>
+                      <input
+                        type='color'
+                        value={qrColor}
+                        onChange={handleQrColorChange}
+                        className='w-10 h-10 rounded cursor-pointer border-0'
+                      />
+                      <input
+                        type='text'
+                        value={qrColor}
+                        onChange={handleQrColorChange}
+                        className='flex-1 px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent'
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className='block text-sm font-medium text-text-regular mb-2'>
+                      尺寸 (100-512)
+                    </label>
+                    <input
+                      type='number'
+                      min='100'
+                      max='512'
+                      value={qrSize}
+                      onChange={handleQrSizeChange}
+                      className='w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent'
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className='block text-sm font-medium text-text-regular mb-2'>
+                    图标 URL (可选)
+                  </label>
+                  <input
+                    type='text'
+                    value={qrIcon}
+                    onChange={handleQrIconChange}
+                    placeholder='输入图标图片的 URL，留空则不显示图标'
+                    className='w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent'
+                  />
+                  <p className='text-xs text-text-hint mt-1'>
+                    提示：输入图片 URL 后，图标将显示在二维码中间
+                  </p>
+                </div>
+                <div>
+                  <label className='block text-sm font-medium text-text-regular mb-2'>
+                    图标尺寸 (20-120)
+                  </label>
+                  <input
+                    type='number'
+                    min='20'
+                    max='120'
+                    value={qrIconSize}
+                    onChange={handleQrIconSizeChange}
+                    disabled={!qrIcon}
+                    className='w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed'
+                  />
+                </div>
+              </div>
+              <div className='flex flex-col items-center justify-center'>
+                <div className='bg-white p-4 rounded-lg shadow-sm border border-border'>
+                  {qrValue ? (
+                    <QRCode
+                      value={qrValue}
+                      size={qrSize}
+                      color={qrColor}
+                      icon={qrIcon || undefined}
+                      iconSize={qrIconSize}
+                    />
+                  ) : (
+                    <div className='flex items-center justify-center h-64 w-64 bg-gray-100 rounded-md text-gray-400'>
+                      请输入内容生成二维码
+                    </div>
+                  )}
+                </div>
+                <div className='mt-4 text-sm text-text-hint text-center max-w-xs space-y-1'>
+                  <p>扫描二维码即可获取输入的内容。</p>
+                  <p>支持网址、文本等任意字符串。</p>
+                  {qrIcon && (
+                    <p className='text-primary font-medium'>
+                      已启用图标模式，图标将显示在二维码中间
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className='flex min-h-0 flex-1 flex-col'>
           <div className='py-4 flex items-start justify-between flex-wrap gap-12 overflow-hidden'>
