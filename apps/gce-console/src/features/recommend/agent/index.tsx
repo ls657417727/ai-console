@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import SearchForm, { type TableFormSearchConfig } from '@/components/table/table-form-search'
 import TagTab from '@/components/common/tag-tab'
 import EmptyComp from '@/components/common/empty-comp'
-import { useTable } from '@/hooks/use-table'
+import { useInfiniteScroll } from '@/hooks/use-infinite-scroll'
 import { useToast } from '@/hooks/use-toast'
 import { useAuth } from '@/context/auth-provider'
 import {
@@ -37,15 +37,8 @@ export default function RecommendAgent() {
   const { t } = useTranslation('flow')
   const { activeSpace } = useAuth()
   const [tagOptions, setTagOptions] = useState<TagOption[]>([])
-  const [loadingMore, setLoadingMore] = useState(false)
-  const [currentPage, setCurrentPage] = useState(1)
-  const [hasMore, setHasMore] = useState(false)
   const [nameKeyword, setNameKeyword] = useState('')
-  const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null)
   const nameSearchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const loadingMoreRef = useRef(false)
-  const reachedListEndRef = useRef(false)
-  const queryVersionRef = useRef(0)
 
   const flowTypeOptions = [
     { value: 1, label: t('buildPage.flowType.skill') },
@@ -102,15 +95,18 @@ export default function RecommendAgent() {
   })
 
   const {
-    pagination,
     data,
     loading,
+    loadingMore,
+    currentPage,
+    hasMore,
     search,
     searchParams,
     setSearchParams,
     reset,
     setData,
-  } = useTable({
+    loadMoreSentinelRef,
+  } = useInfiniteScroll({
     pageSize: PAGE_SIZE,
     apiParams: resetParams(),
     apiFn: agentSquarePageGet,
@@ -118,20 +114,12 @@ export default function RecommendAgent() {
 
   const runSearch = useCallback(
     (form: AgentSquarePageGetParams = {}) => {
-      queryVersionRef.current += 1
-      reachedListEndRef.current = false
-      setCurrentPage(1)
-      setHasMore(false)
       search(form)
     },
     [search]
   )
 
   const runReset = useCallback(() => {
-    queryVersionRef.current += 1
-    reachedListEndRef.current = false
-    setCurrentPage(1)
-    setHasMore(false)
     reset()
   }, [reset])
 
@@ -247,98 +235,6 @@ export default function RecommendAgent() {
       flowType: item.flowType,
     })
   }
-
-  const loadMore = useCallback(async () => {
-    if (!hasMore || loading || loadingMoreRef.current) return
-
-    const nextPage = currentPage + 1
-    const requestVersion = queryVersionRef.current
-    loadingMoreRef.current = true
-    setLoadingMore(true)
-
-    try {
-      const { data: pageData, error } = await agentSquarePageGet({
-        ...(searchParams || {}),
-        current: nextPage,
-        size: PAGE_SIZE,
-      })
-      if (requestVersion !== queryVersionRef.current) return
-      if (error) {
-        reachedListEndRef.current = true
-        setHasMore(false)
-        return
-      }
-
-      const nextContent = pageData?.content || []
-      const total = pageData?.page?.total || pagination.total || 0
-      const currentData = data
-      const exists = new Set(currentData.map((item) => `${item.id ?? 'none'}_${item.flowType}`))
-      const merged = [...currentData]
-
-      nextContent.forEach((item) => {
-        const key = `${item.id ?? 'none'}_${item.flowType}`
-        if (!exists.has(key)) {
-          exists.add(key)
-          merged.push(item)
-        }
-      })
-
-      const hasNewItems = merged.length > currentData.length
-      const reachedTotal = total > 0 && merged.length >= total
-      const shouldStop = !hasNewItems || nextContent.length === 0 || reachedTotal
-
-      setData(merged)
-      setCurrentPage(nextPage)
-
-      if (shouldStop) {
-        reachedListEndRef.current = true
-        setHasMore(false)
-      } else {
-        reachedListEndRef.current = false
-        setHasMore(true)
-      }
-    } finally {
-      loadingMoreRef.current = false
-      setLoadingMore(false)
-    }
-  }, [currentPage, data, hasMore, loading, pagination.total, searchParams, setData])
-
-  useEffect(() => {
-    if (reachedListEndRef.current) {
-      setHasMore(false)
-      return
-    }
-    const total = pagination.total || 0
-    setHasMore(data.length < total)
-  }, [data.length, pagination.total])
-
-  useEffect(() => {
-    if (!hasMore || loadingMore) return
-
-    const target = loadMoreSentinelRef.current
-    if (!target) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            void loadMore()
-          }
-        })
-      },
-      {
-        root: null,
-        threshold: 0,
-        rootMargin: '0px 0px 120px 0px',
-      }
-    )
-
-    observer.observe(target)
-
-    return () => {
-      observer.disconnect()
-    }
-  }, [hasMore, loadMore, loadingMore])
 
   const showInitialLoading = loading && data.length === 0 && currentPage === 1
 
