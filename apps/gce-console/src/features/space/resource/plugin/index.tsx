@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
+import { Plus, RefreshCw, Search } from 'lucide-react'
 import { Button } from '@gce/ui'
 import { useNavigate } from '@tanstack/react-router'
-import SearchForm, { type TableFormSearchConfig } from '@/components/table/table-form-search'
 import { useTable } from '@/hooks/use-table'
 import { useConfirm } from '@/hooks/use-confirm'
 import { useToast } from '@/hooks/use-toast'
@@ -22,8 +21,38 @@ import EmptyComp from '@/components/common/empty-comp'
 import Loading from '@/components/common/loading'
 import { cachePluginDetail } from './utils'
 import TagTab from '@/components/common/tag-tab'
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@gce/ui/components/select'
+import { Input } from '@gce/ui/components/input'
+import pluginDes1 from '@/assets/imgs/plugin-des-1.png'
+import pluginDes2 from '@/assets/imgs/plugin-des-2.png'
+import pluginDes3 from '@/assets/imgs/plugin-des-3.png'
+import pluginDes4 from '@/assets/imgs/plugin-des-4.png'
+import { cn } from '@/lib/utils'
 
 const PAGE_SIZE = 9
+
+const pluginSteps = [
+  {
+    icon: pluginDes1,
+    title: '第一步：创建插件',
+    description: '从模板市场选择或从零创建，配置插件基本信息',
+  },
+  {
+    icon: pluginDes2,
+    title: '第二步：编写插件逻辑',
+    description: '从模板市场选择或从零创建，配置插件基本信息',
+  },
+  {
+    icon: pluginDes3,
+    title: '第三步：测试与调试',
+    description: '在线调试插件，验证功能是否符合预期',
+  },
+  {
+    icon: pluginDes4,
+    title: '第四步：发布到智能体',
+    description: '将插件绑定到智能体，让AI助手拥有新能力',
+  },
+]
 
 export default function Plugin() {
   const navigate = useNavigate()
@@ -34,10 +63,14 @@ export default function Plugin() {
   const [loadingMore, setLoadingMore] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const [hasMore, setHasMore] = useState(false)
+  const [nameKeyword, setNameKeyword] = useState('')
+  const [statusValue, setStatusValue] = useState<string | undefined>(undefined)
+  const [typeValue, setTypeValue] = useState<string | undefined>(undefined)
   const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null)
   const loadingMoreRef = useRef(false)
   const reachedListEndRef = useRef(false)
   const queryVersionRef = useRef(0)
+  const nameSearchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const { data: statusOptions, dataMap: statusMap } = useDict('model_tools_status')
   const { data: tagOptions, dataMap: tagMap } = useDict('model_tools_tag')
@@ -92,8 +125,62 @@ export default function Plugin() {
     reachedListEndRef.current = false
     setCurrentPage(1)
     setHasMore(false)
+    setNameKeyword('')
+    setStatusValue(undefined)
+    setTypeValue(undefined)
     reset()
   }, [reset])
+
+  const clearNameSearchTimer = useCallback(() => {
+    if (!nameSearchTimerRef.current) return
+    clearTimeout(nameSearchTimerRef.current)
+    nameSearchTimerRef.current = null
+  }, [])
+
+  const triggerNameSearch = useCallback(
+    (nextName: string) => {
+      runSearch({
+        ...(searchParams || {}),
+        name: nextName.trim() ? nextName : undefined,
+        status: statusValue,
+        type: typeValue,
+      })
+    },
+    [runSearch, searchParams, statusValue, typeValue]
+  )
+
+  const handleNameInputChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const nextName = event.target.value
+      setNameKeyword(nextName)
+      clearNameSearchTimer()
+      nameSearchTimerRef.current = setTimeout(() => {
+        triggerNameSearch(nextName)
+        nameSearchTimerRef.current = null
+      }, 300)
+    },
+    [clearNameSearchTimer, triggerNameSearch]
+  )
+
+  const handleNameInputKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLInputElement>) => {
+      if (event.key !== 'Enter') return
+      clearNameSearchTimer()
+      triggerNameSearch(nameKeyword)
+    },
+    [clearNameSearchTimer, nameKeyword, triggerNameSearch]
+  )
+
+  useEffect(() => {
+    setNameKeyword(typeof searchParams?.name === 'string' ? searchParams.name : '')
+  }, [searchParams?.name])
+
+  useEffect(
+    () => () => {
+      clearNameSearchTimer()
+    },
+    [clearNameSearchTimer]
+  )
 
   if (!activeSpace) return <SelectSpacePlaceholder />
 
@@ -127,19 +214,6 @@ export default function Plugin() {
     }
   }
 
-  const searchOptions: TableFormSearchConfig<any> = {
-    searchFields: [
-      { label: t('plugin.search.name'), key: 'name', type: 'input' },
-      { label: t('plugin.search.integration'), key: 'type', type: 'select', options: integrationTypes },
-      {
-        label: t('plugin.search.status'),
-        key: 'status',
-        type: 'select',
-        options: statusOptions,
-      },
-    ],
-  }
-
   if (!activeSpace) return <SelectSpacePlaceholder />
 
   const handleEdit = (item: ModelToolsTypeResponse) => {
@@ -153,6 +227,34 @@ export default function Plugin() {
       search: { actionType: 'edit', id: String(item.id) },
     })
   }
+
+  const handleStatusChange = useCallback(
+    (value: string) => {
+      const nextValue = value === 'all' ? undefined : value
+      setStatusValue(nextValue)
+      runSearch({
+        ...(searchParams || {}),
+        name: nameKeyword.trim() ? nameKeyword : undefined,
+        status: nextValue,
+        type: typeValue,
+      })
+    },
+    [runSearch, searchParams, nameKeyword, typeValue]
+  )
+
+  const handleTypeChange = useCallback(
+    (value: string) => {
+      const nextValue = value === 'all' ? undefined : value
+      setTypeValue(nextValue)
+      runSearch({
+        ...(searchParams || {}),
+        name: nameKeyword.trim() ? nameKeyword : undefined,
+        status: statusValue,
+        type: nextValue,
+      })
+    },
+    [runSearch, searchParams, nameKeyword, statusValue]
+  )
 
   const loadMore = useCallback(async () => {
     if (!hasMore || loading || loadingMoreRef.current) return
@@ -251,18 +353,78 @@ export default function Plugin() {
 
   return (
     <div className='flex flex-col relative'>
+      <div className='bg-[#F8FAFC] rounded-[8px] p-[24px] mb-[16px]'>
+        <div className='flex items-center justify-between gap-4'>
+          {pluginSteps.map((step, index) => (
+            <div key={index} className='flex flex-col items-center gap-[12px] flex-1'>
+              <div className='w-[48px] h-[48px] flex items-center justify-center'>
+                <img src={step.icon} alt={step.title} className='w-full h-full object-contain' />
+              </div>
+              <div className='flex flex-col items-center gap-[4px] text-center'>
+                <div className='text-[14px] font-medium text-[#111827]'>{step.title}</div>
+                <div className='text-[12px] text-[#6B7280] max-w-[200px]'>{step.description}</div>
+              </div>
+              {index < pluginSteps.length - 1 && (
+                <div className='absolute' style={{ left: `${(index + 1) * 25 - 4}%`, top: '24px' }}>
+                  <div className='w-[1px] h-[24px] bg-[#E5E7EB]' />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className='flex flex-col gap-4 pb-2'>
         <div className='flex items-center justify-between'>
           <Button onClick={() => navigate({ to: '/space/resource/plugin', search: { actionType: 'create' } })}>
             <Plus size={14} className="mr-1" />
             {t('plugin.create')}
           </Button>
-          <SearchForm
-            options={searchOptions}
-            onChange={(values) => setSearchParams(values as AssistantModelToolsPageGetParams)}
-            onSearch={(values) => runSearch(values as AssistantModelToolsPageGetParams)}
-            onReset={runReset}
-          />
+          <div className='flex items-center gap-3'>
+            <div className='relative w-[200px]'>
+              <Input
+                placeholder='规则名称'
+                value={nameKeyword}
+                onChange={handleNameInputChange}
+                onKeyDown={handleNameInputKeyDown}
+                className='h-[36px] pl-10 pr-8'
+              />
+              <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]' />
+            </div>
+            <Select value={statusValue || 'all'} onValueChange={handleStatusChange}>
+              <SelectTrigger className='w-[140px] h-[36px]'>
+                <SelectValue placeholder='状态' />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value='all'>全部</SelectItem>
+                {statusOptions?.map((option: any) => (
+                  <SelectItem key={option.value} value={String(option.value)}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={typeValue || 'all'} onValueChange={handleTypeChange}>
+              <SelectTrigger className='w-[140px] h-[36px]'>
+                <SelectValue placeholder='类型' />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value='all'>全部</SelectItem>
+                {integrationTypes.map((option) => (
+                  <SelectItem key={option.value} value={String(option.value)}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button
+              variant='outline'
+              onClick={runReset}
+              className='h-[36px] w-[36px] p-0'
+            >
+              <RefreshCw className='w-4 h-4' />
+            </Button>
+          </div>
         </div>
         <TagTab
           options={tagOptions}
