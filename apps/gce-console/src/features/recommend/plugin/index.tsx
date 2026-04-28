@@ -16,7 +16,6 @@ import { Button, ScrollArea } from '@gce/ui'
 import { useToast } from '@/hooks/use-toast'
 import { useNavigate } from '@tanstack/react-router'
 import { cachePluginDetail } from '@/features/space/resource/plugin/utils'
-import Loading from "@/components/common/loading";
 
 const INTEGRATION_TYPES = [
   { value: '1', label: 'API' },
@@ -87,8 +86,6 @@ export default function RecommendPlugin() {
     })
   }
 
-  const showInitialLoading = loading && pluginData.length === 0
-
   return (
     <TableLayout
       loading={loading}
@@ -141,9 +138,7 @@ export default function RecommendPlugin() {
           </div>
         ) : (
           <div className="h-full w-full flex items-center justify-center">
-            {showInitialLoading ? <Loading loading></Loading> : (
-              <EmptyComp loading={false} />
-            )}
+            <EmptyComp loading={loading} />
           </div>
         )}
       </ScrollArea>
