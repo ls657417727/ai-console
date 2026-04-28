@@ -1,5 +1,5 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
-import { useMemo } from 'react'
 import { Button } from '@gce/ui'
 import { useNavigate } from '@tanstack/react-router'
 import SearchForm, { type TableFormSearchConfig } from '@/components/table/table-form-search'
@@ -8,7 +8,6 @@ import { useConfirm } from '@/hooks/use-confirm'
 import { useToast } from '@/hooks/use-toast'
 import { useAuth } from '@/context/auth-provider'
 import { useDict } from '@/hooks/use-dict'
-import AutoPagination from '@/components/pagination/auto-pagination'
 import SelectSpacePlaceholder from '@/components/common/select-space-placeholder'
 import { useTranslation } from 'react-i18next'
 import PluginCard from './card'
@@ -24,13 +23,22 @@ import Loading from '@/components/common/loading'
 import { cachePluginDetail } from './utils'
 import TagTab from '@/components/common/tag-tab'
 
+const PAGE_SIZE = 9
+
 export default function Plugin() {
   const navigate = useNavigate()
   const { toast } = useToast()
   const { confirm } = useConfirm()
   const { activeSpace } = useAuth()
   const { t } = useTranslation('space')
-  // 字典数据
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [currentPage, setCurrentPage] = useState(1)
+  const [hasMore, setHasMore] = useState(false)
+  const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null)
+  const loadingMoreRef = useRef(false)
+  const reachedListEndRef = useRef(false)
+  const queryVersionRef = useRef(0)
+
   const { data: statusOptions, dataMap: statusMap } = useDict('model_tools_status')
   const { data: tagOptions, dataMap: tagMap } = useDict('model_tools_tag')
   if (!activeSpace) return <SelectSpacePlaceholder />
@@ -42,6 +50,7 @@ export default function Plugin() {
     ],
     [t]
   )
+
   const resetParams = () => ({
     space_id: activeSpace.id as number,
     name: undefined,
@@ -49,6 +58,7 @@ export default function Plugin() {
     status: undefined,
     tag_id: undefined,
   })
+
   const {
     pagination,
     data: pluginData,
@@ -58,13 +68,32 @@ export default function Plugin() {
     setSearchParams,
     reset,
     reload,
+    setData,
   } = useTable({
-    pageSize: 9,
+    pageSize: PAGE_SIZE,
     apiParams: resetParams(),
     apiFn: assistantModelToolsPageGet,
-    // 只有在 spaceId 存在且处于插件页时才初始化
     unInitData: !activeSpace?.id,
   })
+
+  const runSearch = useCallback(
+    (form: AssistantModelToolsPageGetParams = {}) => {
+      queryVersionRef.current += 1
+      reachedListEndRef.current = false
+      setCurrentPage(1)
+      setHasMore(false)
+      search(form)
+    },
+    [search]
+  )
+
+  const runReset = useCallback(() => {
+    queryVersionRef.current += 1
+    reachedListEndRef.current = false
+    setCurrentPage(1)
+    setHasMore(false)
+    reset()
+  }, [reset])
 
   if (!activeSpace) return <SelectSpacePlaceholder />
 
@@ -125,6 +154,101 @@ export default function Plugin() {
     })
   }
 
+  const loadMore = useCallback(async () => {
+    if (!hasMore || loading || loadingMoreRef.current) return
+
+    const nextPage = currentPage + 1
+    const requestVersion = queryVersionRef.current
+    loadingMoreRef.current = true
+    setLoadingMore(true)
+
+    try {
+      const { data: pageData, error } = await assistantModelToolsPageGet({
+        ...(searchParams || {}),
+        space_id: activeSpace?.id as number,
+        current: nextPage,
+        size: PAGE_SIZE,
+      })
+      if (requestVersion !== queryVersionRef.current) return
+      if (error) {
+        reachedListEndRef.current = true
+        setHasMore(false)
+        return
+      }
+
+      const nextContent = pageData?.content || []
+      const total = pageData?.page?.total || pagination.total || 0
+      const currentData = pluginData
+      const exists = new Set(currentData.map((item) => `${item.id ?? 'none'}`))
+      const merged = [...currentData]
+
+      nextContent.forEach((item) => {
+        const key = `${item.id ?? 'none'}`
+        if (!exists.has(key)) {
+          exists.add(key)
+          merged.push(item)
+        }
+      })
+
+      const hasNewItems = merged.length > currentData.length
+      const reachedTotal = total > 0 && merged.length >= total
+      const shouldStop = !hasNewItems || nextContent.length === 0 || reachedTotal
+
+      setData(merged)
+      setCurrentPage(nextPage)
+
+      if (shouldStop) {
+        reachedListEndRef.current = true
+        setHasMore(false)
+      } else {
+        reachedListEndRef.current = false
+        setHasMore(true)
+      }
+    } finally {
+      loadingMoreRef.current = false
+      setLoadingMore(false)
+    }
+  }, [currentPage, pluginData, hasMore, loading, pagination.total, searchParams, activeSpace?.id, setData])
+
+  useEffect(() => {
+    if (reachedListEndRef.current) {
+      setHasMore(false)
+      return
+    }
+    const total = pagination.total || 0
+    setHasMore(pluginData.length < total)
+  }, [pluginData.length, pagination.total])
+
+  useEffect(() => {
+    if (!hasMore || loadingMore) return
+
+    const target = loadMoreSentinelRef.current
+    if (!target) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            void loadMore()
+          }
+        })
+      },
+      {
+        root: null,
+        threshold: 0,
+        rootMargin: '0px 0px 120px 0px',
+      }
+    )
+
+    observer.observe(target)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [hasMore, loadMore, loadingMore])
+
+  const showInitialLoading = loading && pluginData.length === 0 && currentPage === 1
+
   return (
     <div className='flex flex-col relative'>
       <div className='flex flex-col gap-4 pb-2'>
@@ -136,16 +260,15 @@ export default function Plugin() {
           <SearchForm
             options={searchOptions}
             onChange={(values) => setSearchParams(values as AssistantModelToolsPageGetParams)}
-            onSearch={(values) => search(values as AssistantModelToolsPageGetParams)}
-            onReset={reset}
+            onSearch={(values) => runSearch(values as AssistantModelToolsPageGetParams)}
+            onReset={runReset}
           />
         </div>
         <TagTab
           options={tagOptions}
           value={searchParams?.tag_id}
           onChange={(val) => {
-            // 触发搜索，保留其他参数，更新 tag_id
-            search({
+            runSearch({
               ...(pagination as any).params,
               tag_id: val
             })
@@ -153,35 +276,39 @@ export default function Plugin() {
         />
       </div>
       <div className="flex-1 overflow-hidden flex flex-col gap-4 py-4 px-1 relative">
-        <Loading loading={loading} />
+        <Loading loading={showInitialLoading} />
         {
           pluginData.length ?
-            <div className="grid gap-[16px] grid-cols-[repeat(auto-fill,minmax(380px,1fr))]">
-              {
-                pluginData.map(item => (
-                  <PluginCard
-                    statusMap={statusMap}
-                    tagMap={tagMap}
-                    key={item.id}
-                    data={item}
-                    onEdit={() => handleEdit(item)}
-                    onDelete={() => handleAction('delete', item)}
-                    onPublish={() => handleAction('publish', item)}
-                  />
-                ))
-              }
+            <div className='flex flex-col gap-4 pb-6'>
+              <div className="grid gap-[16px] grid-cols-[repeat(auto-fill,minmax(380px,1fr))]">
+                {
+                  pluginData.map(item => (
+                    <PluginCard
+                      statusMap={statusMap}
+                      tagMap={tagMap}
+                      key={item.id}
+                      data={item}
+                      onEdit={() => handleEdit(item)}
+                      onDelete={() => handleAction('delete', item)}
+                      onPublish={() => handleAction('publish', item)}
+                    />
+                  ))
+                }
+              </div>
+              <div ref={loadMoreSentinelRef} className='h-1 w-full' />
+              {loadingMore && (
+                <div className='flex justify-center py-4'>
+                  <Loading loading={true} />
+                </div>
+              )}
             </div> :
             <div className='h-full w-full flex items-center justify-center'>
-              <EmptyComp loading={loading} />
+              {showInitialLoading ? <Loading loading></Loading> : (
+                <EmptyComp loading={false} />
+              )}
             </div>
         }
       </div>
-      <AutoPagination
-        className="justify-end"
-        showJumpInput={false}
-        page={pagination.current}
-        {...pagination}
-      />
     </div>
   )
 }
