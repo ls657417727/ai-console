@@ -1,11 +1,10 @@
 import SearchForm, { type TableFormSearchConfig } from '@/components/table/table-form-search'
 import { useTranslation } from 'react-i18next'
-import AutoPagination from '@/components/pagination/auto-pagination'
 import TagTab from '@/components/common/tag-tab'
 import EmptyComp from '@/components/common/empty-comp'
 import { TableLayout } from '@/components/table/table-layout'
 import { useDict } from '@/hooks/use-dict'
-import { useTable } from '@/hooks/use-table'
+import { useInfiniteScroll } from '@/hooks/use-infinite-scroll'
 import {
   assistantModelToolsSquarePageGet,
   type AssistantModelToolsSquarePageGetParams,
@@ -17,6 +16,7 @@ import { Button, ScrollArea } from '@gce/ui'
 import { useToast } from '@/hooks/use-toast'
 import { useNavigate } from '@tanstack/react-router'
 import { cachePluginDetail } from '@/features/space/resource/plugin/utils'
+import Loading from "@/components/common/loading";
 
 const INTEGRATION_TYPES = [
   { value: '1', label: 'API' },
@@ -61,17 +61,18 @@ export default function RecommendPlugin() {
   })
 
   const {
-    pagination,
     data: pluginData,
     loading,
     search,
     searchParams,
     setSearchParams,
     reset,
-  } = useTable({
+    loadMoreSentinelRef,
+  } = useInfiniteScroll({
     pageSize: 9,
     apiParams: resetParams(),
     apiFn: assistantModelToolsSquarePageGet,
+    getItemKey: (item) => String((item as any).id ?? 'none'),
   })
 
   const handleDetail = (item: ModelToolsSquareResponse) => {
@@ -85,6 +86,8 @@ export default function RecommendPlugin() {
       search: { id: String(item.id) },
     })
   }
+
+  const showInitialLoading = loading && pluginData.length === 0
 
   return (
     <TableLayout
@@ -117,9 +120,8 @@ export default function RecommendPlugin() {
             options={tagOptions}
             value={searchParams?.tag_id}
             onChange={(val) => {
-              // 触发搜索，保留其他参数，更新 tag_id
               search({
-                ...(pagination as any).params,
+                ...(searchParams || {}),
                 tag_id: val
               })
             }}
@@ -129,24 +131,22 @@ export default function RecommendPlugin() {
     >
       <ScrollArea type='always' className="min-h-0 flex-1 box-border pl-1 pr-4 mb-4">
         {pluginData.length ? (
-          <div className="grid gap-[16px] grid-cols-[repeat(auto-fill,minmax(380px,1fr))]">
-            {pluginData.map((item) => (
-              <PluginSquareCard key={item.id} data={item as any} tagMap={tagMap} onDetail={() => handleDetail(item)} />
-            ))}
+          <div className="flex flex-col gap-4 pb-6">
+            <div className="grid gap-[16px] grid-cols-[repeat(auto-fill,minmax(380px,1fr))]">
+              {pluginData.map((item) => (
+                <PluginSquareCard key={item.id} data={item as any} tagMap={tagMap} onDetail={() => handleDetail(item)} />
+              ))}
+            </div>
+            <div ref={loadMoreSentinelRef} className='h-1 w-full' />
           </div>
         ) : (
           <div className="h-full w-full flex items-center justify-center">
-            <EmptyComp loading={loading} />
+            {showInitialLoading ? <Loading loading></Loading> : (
+              <EmptyComp loading={false} />
+            )}
           </div>
         )}
       </ScrollArea>
-
-      <AutoPagination
-        className="justify-end"
-        showJumpInput={false}
-        page={pagination.current}
-        {...pagination}
-      />
     </TableLayout>
   )
 }
